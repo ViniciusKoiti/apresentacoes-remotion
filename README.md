@@ -1,11 +1,15 @@
 # Apresentações — Remotion + React + TypeScript
 
-Monorepo de vídeos técnicos gerados com [Remotion](https://remotion.dev).
+Monorepo de vídeos técnicos curtos (LinkedIn / Instagram) gerados com
+[Remotion](https://remotion.dev). Cada apresentação é uma composição React
+animada frame a frame, montada a partir de uma biblioteca compartilhada de
+hooks, componentes e kits de visualização.
 
 ## Requisitos
 
 - Node.js >= 18
 - npm >= 9
+- Chromium/Chrome para renderizar (ver nota de ambiente abaixo)
 
 ## Instalação
 
@@ -16,141 +20,123 @@ npm install
 ## Comandos
 
 ```bash
-# Preview interativo no browser (Remotion Studio)
-npm run studio
+npm run studio   # Preview interativo no browser (Remotion Studio)
+npm run render   # Render da composição padrão
 
-# Renderizar um vídeo específico
+# Render de uma composição específica
 npm run render -- --composition=CapDatabaseChoiceVideo --output=out/cap-database-choice.mp4
 
-# Renderizar todos (usa o ID padrão da composição)
-npm run render
+# Variante Reels/Stories (9:16) — sufixo "Reel" no id
+npm run render -- --composition=VectorDbPerformanceVideoReel --output=out/vector-db-performance-reel.mp4
+
+# Verificar tipos (sem emitir)
+npx tsc --noEmit
 ```
+
+> **Ambiente (WSL2):** os scripts já embutem `--browser-executable=/usr/bin/chromium-browser`.
+> O Chrome Headless Shell baixado pelo Remotion não funciona neste ambiente (falta `libnspr4.so`).
 
 ## Apresentações
 
-### `CapDatabaseChoiceVideo`
+Todas em 1080×1350 (4:5), 30fps, com variante `…Reel` (1080×1920) registrada no `Root.tsx`.
 
-**Caminho:** `src/presentations/cap-database-choice/`
+| Composição | Tema | Duração |
+|-----------|------|---------|
+| `CapDatabaseChoiceVideo` | Teorema CAP — escolha de banco como decisão arquitetural | 30s |
+| `CheckoutCapVideo` | CAP aplicado a um checkout de e-commerce sob partição | 34s |
+| `DbInternalsVideo` | Propriedades ACID, uma a uma | 30s |
+| `VectorDbPerformanceVideo` | Força bruta O(N) vs índice HNSW O(log N) | 27s |
+| `PgvectorVsMilvusVideo` | Extensão embutida vs banco vetorial dedicado | 30s |
+| `AlgoritmoGeneticoVideo` | Algoritmo genético — evoluir soluções vs força bruta | 30s |
 
-Vídeo técnico de 30 segundos sobre escolha de banco de dados e Teorema CAP.
+O mapa de cenas, cores de tema e detalhes de áudio de cada vídeo estão em
+[`CLAUDE.md`](CLAUDE.md).
 
-- **Formato:** 1080×1350 (4:5, LinkedIn)
-- **Duração:** 30 segundos / 900 frames / 30fps
-- **Tema:** Por que escolher banco de dados é uma decisão arquitetural sobre comportamento em falhas, não popularidade
-
-**Cenas:**
-
-| Cena | Tempo | Conteúdo |
-|------|-------|----------|
-| 1 | 0–4s   | Ícones de banco de dados — "Não é escolher o mais popular" |
-| 2 | 4–8s   | Nós distribuídos — "É sobre como o sistema falha" |
-| 3 | 8–13s  | Replicação saudável — `pedido.status = "PAGO"` |
-| 4 | 13–18s | Partição de rede — dados divergem |
-| 5 | 18–25s | Trade-off: Consistência vs Disponibilidade |
-| 6 | 25–30s | Triângulo CAP — conclusão arquitetural |
-
-**Estrutura de arquivos:**
+## Estrutura
 
 ```
-src/presentations/cap-database-choice/
-  Composition.tsx          — composição principal com Sequence
-  theme.ts                 — cores e tokens visuais
-  databaseIcons.ts         — definição dos bancos (PostgreSQL, MongoDB, Redis, MySQL, Cassandra)
-  components/
-    SceneContainer.tsx     — wrapper de cena com fundo e padding
-    CaptionText.tsx        — texto animado com fade-in
-    DatabaseIconCard.tsx   — card de banco com ícone ou fallback textual
-    DatabaseIconCloud.tsx  — grid de cards com stagger
-    DistributedNodes.tsx   — SVG: nós conectados em rede saudável
-    NetworkPartition.tsx   — SVG: rede particionada com dados divergentes
-    TradeoffCards.tsx      — dois cards: Consistência vs Disponibilidade
-    CapTriangle.tsx        — triângulo CAP com vértices C, A, P
-  scenes/
-    Scene1Intro.tsx        — apresentação dos bancos
-    Scene2Failure.tsx      — comportamento em falha
-    Scene3Working.tsx      — sistema funcionando
-    Scene4Partition.tsx    — partição de rede
-    Scene5Tradeoffs.tsx    — trade-offs CAP
-    Scene6Cap.tsx          — conclusão
-```
-
-**Renderizar MP4:**
-
-```bash
-npm run render -- \
-  --composition=CapDatabaseChoiceVideo \
-  --output=out/cap-database-choice.mp4
+src/
+  index.ts                  ← registerRoot (entrypoint do Remotion)
+  Root.tsx                  ← registra todas as <Composition> (+ variantes Reel)
+  lib/                      ← primitivos reutilizáveis (ver COMPONENTS.md)
+  presentations/<nome>/     ← uma pasta por vídeo (Composition + scenes + theme)
+public/
+  sfx/                      ← SFX genéricos reutilizáveis
+  music/<nome>/             ← trilhas por apresentação
+out/                        ← MP4s e stills renderizados (não versionado)
+docs/                       ← documentação e plano de conteúdo
 ```
 
 ## Biblioteca compartilhada — `src/lib/`
 
-Primitivos para criar novos vídeos sem reimplementar animações do zero.
+Importar sempre de `../../lib` antes de reimplementar animações. API completa em
+[`src/lib/COMPONENTS.md`](src/lib/COMPONENTS.md).
 
 ### Hooks
 
-| Hook | Uso | Retorna |
-|------|-----|---------|
-| `useAnimateIn(delay?, duration?, distance?)` | Fade-in + slide-up | `{ opacity, translateY, style }` |
-| `useSpringIn(delay?, config?)` | Spring entrance | `number 0→1` |
-| `useStagger(count, gap?, startDelay?)` | Delays escalonados para listas | `number[]` |
+| Hook | Retorna |
+|------|---------|
+| `useAnimateIn(delay?, duration?, distance?)` | `{ opacity, translateY, style }` (fade-in + slide-up) |
+| `useSpringIn(delay?, config?)` | `number 0→1` com física de mola |
+| `useStagger(count, gap?, startDelay?)` | `number[]` de delays escalonados |
+| `useCountUp(delay, duration, from, to)` | `number` inteiro animado (HUDs/contadores) |
 
-### Componentes
+### Componentes de cena
 
-| Componente | Propósito |
-|-----------|-----------|
-| `<VideoScene title sub titleDelay>` | Layout completo: título animado + área de conteúdo |
-| `<AnimatedCard delay accentColor>` | Card com spring entrance e radial glow |
-| `<CodeBadge value color delay>` | Chip monospace para valores de dados |
-| `<SequenceBuilder scenes fps>` | Monta `<Sequence>` automaticamente |
+| Componente | Quando usar |
+|-----------|-------------|
+| `<SceneLayout>` | Container mínimo, layout 100% custom |
+| `<VideoScene title sub>` | Layout com título animado no topo |
+| `<CaptionText text sub size>` | Texto animado (headline/title/body) |
+| `<AnimatedCard delay accentColor>` | Card com spring + radial glow |
+| `<CodeBadge value color>` | Chip monospace para valores |
+| `<DatabaseCapCard db>` | Card de banco com ícone + classificação CAP |
+| `<SequenceBuilder scenes fps>` | Monta `<Sequence>` por duração em segundos |
+| `<ReelFrame>` | Enquadra uma composição 4:5 na área segura de Reels 9:16 |
+
+### Kits de visualização
+
+- **`graph/`** — grafos animados declarativos (`<AnimatedGraph nodes edges>`):
+  rede, replicação, partição, pacotes fluindo.
+- **`complexity/`** — `<ComplexityChart curves>`: comparação Big-O com draw-on,
+  labels anti-colisão e clipPath.
+- **`charts/`** — `<BarChart bars>`: barras animadas com count-up (vertical/horizontal).
+- **`genetic/`** — `<Chromosome genes>` (fita de genes) + `<Population individuals>`
+  (grade com stagger, ordenação e destaque de elite).
 
 ### Utils
 
-```typescript
-// Converte segundos → frames com `from` acumulado
+```ts
 const timeline = buildTimeline([
-  { id: 'intro',   durationSec: 4 },
-  { id: 'middle',  durationSec: 6 },
-  { id: 'final',   durationSec: 5 },
+  { id: 'intro',  durationSec: 4 },
+  { id: 'middle', durationSec: 6 },
 ]);
-// timeline[0] → { id:'intro',  from:0,   durationInFrames:120 }
-// timeline[1] → { id:'middle', from:120, durationInFrames:180 }
-// timeline[2] → { id:'final',  from:300, durationInFrames:150 }
-
-const total = totalFrames(timeline); // 450 frames = 15s
+// timeline[0] → { from: 0,   durationInFrames: 120 }
+// timeline[1] → { from: 120, durationInFrames: 180 }
+const total = totalFrames(timeline); // frames totais
 ```
-
-### Exemplo mínimo com a lib
-
-```tsx
-import { Composition } from 'remotion';
-import { SequenceBuilder, VideoScene, AnimatedCard, useAnimateIn } from '../../lib';
-
-const MyVideo: React.FC = () => (
-  <SequenceBuilder scenes={[
-    { id: 's1', durationSec: 5, component: (
-      <VideoScene title="Título da cena" sub="Subtítulo opcional">
-        <AnimatedCard delay={20} accentColor="#38bdf8">
-          Conteúdo do card
-        </AnimatedCard>
-      </VideoScene>
-    )},
-  ]} />
-);
-```
-
----
 
 ## Adicionando uma nova apresentação
 
-1. Criar `src/presentations/<nome>/Composition.tsx`
-2. Criar `src/presentations/<nome>/index.ts` exportando o componente e o objeto `meta`:
+1. Criar `src/presentations/<nome>/Composition.tsx`.
+2. Criar `src/presentations/<nome>/index.ts` exportando o componente e o `meta`:
    ```ts
+   export { MinhaComposicao } from './Composition';
    export const minhaMeta = {
-     id: 'MinhaApresentacao',
+     id: 'MinhaComposicao',   // único em Root.tsx
      fps: 30,
-     durationInFrames: 900,
+     durationInFrames: 900,   // 30s
      width: 1080,
-     height: 1350,
+     height: 1350,            // 4:5
    };
    ```
-3. Registrar a `<Composition>` em `src/Root.tsx`
+3. Registrar a `<Composition>` (e a variante Reel) em `src/Root.tsx`.
+
+As diretrizes editoriais para vídeos novos (estrutura narrativa, ritmo, áudio)
+estão em [`CLAUDE.md`](CLAUDE.md).
+
+## Documentação
+
+- [`CLAUDE.md`](CLAUDE.md) — guia completo: comandos, arquitetura, mapa de cenas de cada vídeo, diretrizes de conteúdo.
+- [`src/lib/COMPONENTS.md`](src/lib/COMPONENTS.md) — API detalhada da biblioteca.
+- [`docs/plano-conteudo-30-dias.md`](docs/plano-conteudo-30-dias.md) — plano editorial de 30 dias (LinkedIn × Instagram).
