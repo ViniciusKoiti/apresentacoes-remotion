@@ -1,0 +1,231 @@
+# `src/lib/` — API da biblioteca compartilhada
+
+Primitivos reutilizáveis entre apresentações. Importar sempre de `../../lib`.
+
+## Hooks
+
+| Hook | Assinatura | Retorna |
+|------|-----------|---------|
+| `useAnimateIn` | `(delay?, duration?, distance?)` | `{ opacity, translateY, style }` |
+| `useSpringIn` | `(delay?, config?)` | `number 0→1` com física de mola |
+| `useStagger` | `(count, gap?, startDelay?)` | `number[]` de delays em frames |
+| `useCountUp` | `(delay, duration, from, to)` | `number` inteiro animado — contadores/HUDs sincronizados com a cena |
+
+## Componentes de cena
+
+| Componente | Quando usar |
+|-----------|-------------|
+| `<SceneLayout justify bg font>` | Container mínimo sem título — layout 100% custom |
+| `<VideoScene title sub>` | Layout com título animado fixo no topo |
+| `<CaptionText text sub size>` | Texto animado (headline/title/body) em qualquer posição |
+| `<AnimatedCard delay accentColor>` | Card com spring entrance e radial glow |
+| `<CodeBadge value color delay>` | Chip monospace para valores de dados |
+| `<DatabaseCapCard db delay>` | Card de banco de dados com ícone e classificação CAP |
+| `<SequenceBuilder scenes fps>` | Monta `<Sequence>` automaticamente por duração em segundos |
+| `<ReelFrame top bottom bg>` | Enquadra uma composição 4:5 na área segura de Reels/Stories (9:16) |
+
+## Kit de grafos — `src/lib/graph/`
+
+Grafos animados declarativos para diagramas de rede, replicação e partição.
+Tudo em SVG, com entrada em spring, glow, pulso idle, pacotes fluindo nas
+arestas e quebra de partição ("//" vermelho + fade).
+
+### `<AnimatedGraph>` — uso típico
+
+```tsx
+import { AnimatedGraph } from '../../lib';
+
+<AnimatedGraph width={860} height={460}
+  nodes={[
+    { id: 'a', x: 430, y: 60,  label: 'Nó A', accent: '#34d399',
+      chip: { text: 'status = "PAGO"', delay: 30 } },
+    { id: 'b', x: 80,  y: 400, label: 'Nó B' },
+    { id: 'c', x: 780, y: 400, label: 'Nó C', shakeAt: 40 },
+  ]}
+  edges={[
+    { from: 'a', to: 'b', curve: 14, packets: true },         // dados fluindo
+    { from: 'a', to: 'c', breakAt: 40, breakLabel: 'Partição' }, // quebra
+    { from: 'b', to: 'c', dashed: true },
+  ]}
+/>
+```
+
+- Nós entram com stagger automático (`nodeStagger`, default 6 frames).
+- Arestas fazem draw-on com easing a partir de `edgeDelay` (default `delay + 10`).
+- `children` é renderizado dentro do `<svg>`, por cima — use para badges e legendas.
+- Todos os delays são em frames, relativos à cena (`<Sequence>`) atual.
+
+### Campos principais
+
+**`GraphNodeDef`** — `id`, `x`, `y`, `r?` (44), `label?`, `sublabel?`,
+`labelColor?`, `labelFont?: 'sans' | 'mono'`, `accent?` (borda colorida + glow),
+`pulse?` (true), `delay?`, `shakeAt?` (tremor na partição),
+`chip?: GraphChipDef`, `chipOffset?`.
+
+**`GraphEdgeDef`** — `from`, `to` (ids), `color?`, `strokeWidth?`, `dashed?`,
+`curve?` (px de curvatura; sinal controla o lado), `delay?`, `drawDuration?` (28),
+`packets?: boolean | { color?, count?, durationInFrames?, r?, delay? }`,
+`breakAt?` (frame da quebra), `breakMark?` (true), `breakLabel?`, `breakColor?`.
+
+**`GraphChipDef`** — `text`, `color?` (success), `textColor?`, `delay?`,
+`width?` (auto pelo texto), `fontSize?` (17), `mono?` (false).
+
+### Primitivos avulsos
+
+Para diagramas custom (árvores, anéis, pipelines) que não cabem no modelo
+nós+arestas, use os blocos diretamente dentro de um `<svg>`:
+
+| Export | O que é |
+|--------|---------|
+| `<GraphNode x y label …>` | Nó circular com spring, glow e pulso |
+| `<GraphEdge from={{x,y}} to={{x,y}} …>` | Aresta com draw-on, pacotes e quebra |
+| `<DataChip text …>` | Badge de dados centrado em (0,0) — posicionar com `<g transform>` |
+| `shakeOffset(frame, shakeAt)` | Deslocamento de tremor para sincronizar elementos custom |
+| `ringLayout(count, {cx, cy, r, startAngle?})` | Posições em círculo/polígono |
+| `columnsLayout({leftCount, rightCount, leftX, rightX, topY, bottomY})` | Duas colunas verticais |
+| `graphColors`, `GRAPH_FONT`, `GRAPH_MONO` | Paleta e fontes default do kit |
+
+A paleta default espelha o tema dark das apresentações; sobrescreva
+parcialmente com a prop `colors` quando o tema divergir.
+
+### Exemplos no repositório
+
+- `cap-database-choice/components/DistributedNodes.tsx` — triângulo com pacotes e chips
+- `cap-database-choice/components/NetworkPartition.tsx` — quebra de aresta + acento dinâmico por frame
+- `checkout-cap/components/DivergentNodes.tsx` — colunas CP/AP, `sublabel`, `children` com badges
+
+## Kit de complexidade — `src/lib/complexity/`
+
+Gráfico animado de comparação Big-O para cenas que precisam mostrar
+crescimento relativo de algoritmos (O(1), O(log n), O(n), O(n log n), O(n²), O(2^n)).
+
+### `<ComplexityChart>` — uso típico
+
+```tsx
+import { ComplexityChart } from '../../lib';
+
+<ComplexityChart
+  width={860} height={480}
+  axisDelay={0}
+  curves={[
+    { fn: 'O(log n)',   color: '#38bdf8', delay: 20  },
+    { fn: 'O(n)',       color: '#fbbf24', delay: 40  },
+    { fn: 'O(n log n)', color: '#f97316', delay: 60  },
+    { fn: 'O(n²)',      color: '#f87171', delay: 80  },
+  ]}
+/>
+```
+
+- Curvas desenhadas left-to-right com `pathLength + strokeDashoffset`.
+- Labels com spring de entrada e **resolução automática de colisão** no eixo Y.
+- Curvas que excedem o topo do gráfico são cortadas por `clipPath` SVG —
+  visualmente o ponto da comparação (O(n²) "explode" para fora do gráfico).
+- `yRef` controla qual curva preenche o topo: padrão automático é `O(n log n)`
+  se presente, senão `O(n)`, senão a mais lenta da lista.
+
+### Props principais
+
+| Prop | Default | O que faz |
+|------|---------|-----------|
+| `curves` | — | Lista de curvas a desenhar (obrigatório) |
+| `width / height` | 860 / 480 | Dimensões do SVG |
+| `nMax` | 10 | Valor de n no extremo direito — controla zoom horizontal |
+| `yRef` | auto | Complexidade que preenche o topo do eixo Y |
+| `axisDelay` | 0 | Frame em que os eixos começam a aparecer |
+| `axisDrawDuration` | 18 | Duração do draw-on dos eixos |
+| `strokeWidth` | 3 | Espessura das linhas |
+| `labelSize` | 22 | Tamanho da fonte dos rótulos |
+| `xLabel / yLabel` | `'n'` / `'operações'` | Rótulos dos eixos |
+| `id` | `'cmp-chart'` | Base do clipPath SVG (único por cena se houver múltiplos) |
+
+### Complexidades suportadas
+
+`'O(1)'` · `'O(log n)'` · `'O(n)'` · `'O(n log n)'` · `'O(n²)'` · `'O(2^n)'`
+
+## Kit de gráficos de barras — `src/lib/charts/`
+
+`<BarChart>` — comparação animada de valores discretos (latência, throughput,
+recall, fitness por indivíduo). Cada barra cresce do zero com spring escalonado
+e o valor "conta" até o número final.
+
+```tsx
+import { BarChart } from '../../lib';
+
+<BarChart
+  width={720} height={420}
+  unit="ms"
+  bars={[
+    { label: 'pgvector', value: 42, color: '#38bdf8' },
+    { label: 'Milvus',   value: 8,  color: '#a78bfa' },
+  ]}
+/>
+```
+
+| Prop | Default | O que faz |
+|------|---------|-----------|
+| `bars` | — | `{ label, value, color }[]` (obrigatório) |
+| `orientation` | `'vertical'` | `'horizontal'` para rankings / rótulos longos |
+| `unit` | `''` | Sufixo nos valores (`'ms'`, `'%'`, `'req/s'`) |
+| `decimals` | 0 | Casas decimais do valor |
+| `max` | auto | Teto da escala (default = maior × 1.15) |
+| `delay / stagger` | 0 / 8 | Frame inicial e espaçamento entre barras |
+| `growDuration` | 26 | Duração do crescimento de cada barra |
+| `showValues` | true | Mostra o valor (count-up) na ponta da barra |
+
+## Kit genético — `src/lib/genetic/`
+
+Visualização declarativa de algoritmos genéticos. O átomo é o **cromossomo**
+(uma fita de genes); a população compõe vários cromossomos.
+
+### `<Chromosome>` — átomo (fita de genes)
+
+```tsx
+import { Chromosome } from '../../lib';
+
+<Chromosome
+  label="#1"
+  genes={['#38bdf8', '#f87171', '#fbbf24', '#34d399']}
+  fitness={0.87}
+  accent="#34d399"   // glow de elite/selecionado
+  delay={10}
+/>
+```
+
+- `genes`: `'#hex'` (só cor) ou `{ color, label }` (ex: bit `'1'`, alelo `'A'`).
+- Cada gene "pop" com spring escalonado (`geneStagger`).
+- `fitness` (0→1) desenha uma barra fina sob a fita; `accent` envolve com glow.
+- `dim` esmaece a fita inteira (indivíduo eliminado).
+
+### `<Population>` — macro (lista/grade de cromossomos)
+
+```tsx
+import { Population } from '../../lib';
+
+<Population
+  columns={2}
+  sortByFitness
+  highlightTop={2}          // glow de elite nos 2 melhores
+  individuals={[
+    { genes: [...], fitness: 0.91, label: '#1' },
+    { genes: [...], fitness: 0.64, label: '#2' },
+    // ...
+  ]}
+/>
+```
+
+- Entrada com stagger (`rowStagger`), `columns` para grade.
+- `sortByFitness` ordena decrescente; `highlightTop` dá glow de elite ao top-N
+  e `dimOthers` esmaece o resto.
+- **Geração-a-geração:** renderize uma `<Population>` por geração em
+  `<Sequence>`s consecutivas, cada uma com `individuals` já recombinados.
+
+> Sinergia: `<BarChart>` serve de gráfico de convergência (fitness médio por
+> geração) ao lado da `<Population>`.
+
+## Utils
+
+| Export | O que faz |
+|--------|-----------|
+| `buildTimeline(scenes)` | Converte `durationSec` em `{ from, durationInFrames }` |
+| `totalFrames(timeline)` | Soma total de frames (para `durationInFrames` da `<Composition>`) |
+| `databases` | Dados dos bancos (id, label, abbr, cor, classificação CAP) |

@@ -1,0 +1,31 @@
+export const theme = {
+  colors: {
+    bg: '#111318',
+    card: '#1b1f2a',
+    cardBorder: 'rgba(255,255,255,0.08)',
+    textPrimary: '#f5f7fa',
+    textSecondary: '#aab2c0',
+    consistency: '#38bdf8',
+    availability: '#fbbf24',
+    partition: '#a78bfa',
+    success: '#34d399',
+    danger: '#f87171',
+    nodeBg: '#1e2535',
+    nodeBorder: 'rgba(255,255,255,0.12)',
+    line: 'rgba(255,255,255,0.15)',
+    // db-internals specific
+    btree:    '#38bdf8',
+    lsm:      '#a78bfa',
+    wal:      '#34d399',
+    memtable: '#fbbf24',
+    sstable:  '#818cf8',
+  },
+  font: 'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif',
+  mono: '"SF Mono", "Fira Code", "Cascadia Code", "Courier New", monospace',
+  radius: {
+    card: 20,
+    node: 60,
+    small: 10,
+    chip: 8,
+  },
+};

@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #14161c;
+        --bg2: #1b1e27;
+        --fg: #eceff4;
+        --muted: #b9c0cf;
+        --line: #2a2e3a;
+        --c: #54c7ec; /* Consistência */
+        --a: #f2b33d; /* Disponibilidade */
+        --p: #b58cff; /* Partição */
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #14161c;
+        font-family: "Archivo", sans-serif;
+        color: var(--fg);
+      }
+      .scene {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #14161c;
+      }
+      #s2,
+      #s3,
+      #s4,
+      #s5,
+      #s6,
+      #s7,
+      #s8,
+      #s9 {
+        opacity: 0;
+      }
+      .stage {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+      }
+      /* decoratives */
+      .glow {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(8px);
+        pointer-events: none;
+      }
+      .ghost {
+        position: absolute;
+        font-weight: 900;
+        color: #ffffff;
+        opacity: 0.04;
+        letter-spacing: -0.04em;
+        line-height: 0.8;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      .kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 500;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        font-size: 24px;
+        color: var(--muted);
+      }
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+      }
+      .node {
+        position: absolute;
+        width: 132px;
+        height: 132px;
+        border-radius: 22px;
+        background: #1b1e27;
+        border: 2px solid #2a2e3a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 6px;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+      }
+      .node .nlabel {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 19px;
+        color: var(--muted);
+        letter-spacing: 0.06em;
+      }
+      .node .ndot {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--c);
+        box-shadow: 0 0 16px var(--c);
+      }
+      .pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 22px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        border: 2px solid #2a2e3a;
+        background: #1b1e27;
+        color: var(--fg);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="97"
+    >
+      <!-- =========================== SCENE 1 — INTRO =========================== -->
+      <div id="s1" class="scene">
+        <div
+          class="glow s1-glow"
+          style="width: 900px; height: 900px; left: 510px; top: 90px; background: radial-gradient(circle, rgba(84, 199, 236, 0.20), rgba(84, 199, 236, 0) 65%);"
+        ></div>
+        <div class="ghost s1-ghost" style="left: -40px; bottom: -60px; font-size: 360px;">SISTEMAS DISTRIBUÍDOS</div>
+        <!-- orbiting nodes -->
+        <div id="s1-orbit" style="position: absolute; left: 960px; top: 430px; width: 0; height: 0;">
+          <div class="s1-on" style="position: absolute; left: 320px; top: -8px; width: 20px; height: 20px; border-radius: 50%; background: var(--c); box-shadow: 0 0 22px var(--c);"></div>
+          <div class="s1-on" style="position: absolute; left: -150px; top: 250px; width: 20px; height: 20px; border-radius: 50%; background: var(--a); box-shadow: 0 0 22px var(--a);"></div>
+          <div class="s1-on" style="position: absolute; left: -150px; top: -260px; width: 20px; height: 20px; border-radius: 50%; background: var(--p); box-shadow: 0 0 22px var(--p);"></div>
+        </div>
+        <div class="stage" style="justify-content: center; align-items: center; padding: 120px;">
+          <div class="kicker s1-kick" style="margin-bottom: 28px;">Fundamentos · Bancos de dados distribuídos</div>
+          <h1 class="s1-title" style="font-size: 200px; font-weight: 900; letter-spacing: -0.04em; line-height: 0.9;">Teorema CAP</h1>
+          <p class="s1-sub" style="font-size: 38px; font-weight: 300; color: var(--muted); margin-top: 30px; max-width: 1100px; text-align: center;">
+            Por que todo sistema distribuído precisa <span style="color: var(--fg); font-weight: 500;">escolher</span>.
+          </p>
+        </div>
+      </div>
+
+      <!-- =========================== SCENE 2 — O PROBLEMA =========================== -->
+      <div id="s2" class="scene">
+        <div class="glow" style="width: 760px; height: 760px; right: -160px; top: -160px; background: radial-gradient(circle, rgba(84, 199, 236, 0.14), rgba(84, 199, 236, 0) 65%);"></div>
+        <div class="ghost" style="right: 60px; top: 40px; font-size: 150px;">nós</div>
+        <div class="stage" style="padding: 110px 140px;">
+          <div class="kicker s2-kick">01 — O cenário</div>
+          <h2 class="s2-h" style="font-size: 84px; font-weight: 800; letter-spacing: -0.03em; margin-top: 22px; max-width: 1200px; line-height: 0.98;">
+            Os dados vivem em <span style="color: var(--c);">vários nós</span> ao mesmo tempo.
+          </h2>
+          <p class="s2-p" style="font-size: 34px; font-weight: 300; color: var(--muted); margin-top: 26px; max-width: 1040px;">
+            Réplicas em máquinas diferentes mantêm o sistema rápido e resistente a falhas — mas precisam conversar pela rede.
+          </p>
+          <!-- node graph -->
+          <div id="s2-graph" style="position: relative; flex: 1; margin-top: 30px;">
+            <svg id="s2-links" width="1640" height="380" viewBox="0 0 1640 380" style="position: absolute; left: 0; top: 20px; overflow: visible;">
+              <path class="s2-link" d="M300 110 L820 280" stroke="#2a2e3a" stroke-width="3" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+              <path class="s2-link" d="M1340 110 L820 280" stroke="#2a2e3a" stroke-width="3" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+              <path class="s2-link" d="M300 110 L1340 110" stroke="#2a2e3a" stroke-width="3" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+            </svg>
+            <div class="node s2-node" style="left: 234px; top: 64px;"><div class="ndot" style="background: var(--c); box-shadow: 0 0 16px var(--c);"></div><div class="nlabel">node A</div></div>
+            <div class="node s2-node" style="left: 1274px; top: 64px;"><div class="ndot" style="background: var(--a); box-shadow: 0 0 16px var(--a);"></div><div class="nlabel">node B</div></div>
+            <div class="node s2-node" style="left: 754px; top: 234px;"><div class="ndot" style="background: var(--p); box-shadow: 0 0 16px var(--p);"></div><div class="nlabel">node C</div></div>
+            <div id="s2-packet" style="position: absolute; left: 300px; top: 110px; width: 18px; height: 18px; border-radius: 50%; background: var(--c); box-shadow: 0 0 18px var(--c);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================== SCENE 3 — AS TRÊS GARANTIAS =========================== -->
+      <div id="s3" class="scene">
+        <div class="glow" style="width: 1200px; height: 700px; left: 360px; top: 200px; background: radial-gradient(circle, rgba(181, 140, 255, 0.10), rgba(181, 140, 255, 0) 60%);"></div>
+        <div class="stage" style="padding: 96px 130px;">
+          <div class="kicker s3-kick">02 — As três garantias</div>
+          <h2 class="s3-h" style="font-size: 76px; font-weight: 800; letter-spacing: -0.03em; margin-top: 18px; max-width: 1300px; line-height: 0.98;">
+            Três propriedades que todo sistema gostaria de ter.
+          </h2>
+          <div style="display: flex; gap: 36px; margin-top: 64px;">
+            <!-- C -->
+            <div class="s3-card" style="flex: 1; border: 2px solid #2a2e3a; border-top: 4px solid var(--c); border-radius: 20px; background: #1b1e27; padding: 48px 44px; min-height: 470px;">
+              <div class="mono" style="font-size: 22px; color: var(--c); letter-spacing: 0.1em;">C</div>
+              <div style="font-size: 52px; font-weight: 800; margin-top: 14px; letter-spacing: -0.02em;">Consistência</div>
+              <div style="height: 2px; background: #2a2e3a; margin: 26px 0;"></div>
+              <p style="font-size: 30px; font-weight: 300; color: var(--muted); line-height: 1.35;">Toda leitura enxerga a escrita mais recente — todos os nós concordam.</p>
+            </div>
+            <!-- A -->
+            <div class="s3-card" style="flex: 1; border: 2px solid #2a2e3a; border-top: 4px solid var(--a); border-radius: 20px; background: #1b1e27; padding: 48px 44px; min-height: 470px;">
+              <div class="mono" style="font-size: 22px; color: var(--a); letter-spacing: 0.1em;">A</div>
+              <div style="font-size: 52px; font-weight: 800; margin-top: 14px; letter-spacing: -0.02em;">Disponibilidade</div>
+              <div style="height: 2px; background: #2a2e3a; margin: 26px 0;"></div>
+              <p style="font-size: 30px; font-weight: 300; color: var(--muted); line-height: 1.35;">Toda requisição recebe uma resposta — o sistema nunca fica mudo.</p>
+            </div>
+            <!-- P -->
+            <div class="s3-card" style="flex: 1; border: 2px solid #2a2e3a; border-top: 4px solid var(--p); border-radius: 20px; background: #1b1e27; padding: 48px 44px; min-height: 470px;">
+              <div class="mono" style="font-size: 22px; color: var(--p); letter-spacing: 0.1em;">P</div>
+              <div style="font-size: 52px; font-weight: 800; margin-top: 14px; letter-spacing: -0.02em;">Tolerância à Partição</div>
+              <div style="height: 2px; background: #2a2e3a; margin: 26px 0;"></div>
+              <p style="font-size: 30px; font-weight: 300; color: var(--muted); line-height: 1.35;">O sistema continua mesmo se a rede entre os nós falhar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================== SCENE 4 — CONSISTÊNCIA =========================== -->
+      <div id="s4" class="scene">
+        <div class="glow" style="width: 820px; height: 820px; left: 1020px; top: 200px; background: radial-gradient(circle, rgba(84, 199, 236, 0.18), rgba(84, 199, 236, 0) 62%);"></div>
+        <div class="ghost" style="left: 60px; bottom: -40px; font-size: 300px; color: var(--c); opacity: 0.06;">C</div>
+        <div class="stage" style="padding: 110px 140px;">
+          <div class="kicker s4-kick" style="color: var(--c);">C — Consistência</div>
+          <h2 class="s4-h" style="font-size: 88px; font-weight: 800; letter-spacing: -0.03em; margin-top: 20px; max-width: 980px; line-height: 0.98;">
+            Todos leem o <span style="color: var(--c);">mesmo</span> valor.
+          </h2>
+          <p class="s4-p" style="font-size: 34px; font-weight: 300; color: var(--muted); margin-top: 26px; max-width: 920px;">
+            Depois de uma escrita, qualquer leitura — em qualquer nó — devolve o dado atualizado. Ou um erro, nunca um valor velho.
+          </p>
+          <div id="s4-diagram" style="position: absolute; right: 150px; top: 300px; width: 620px; height: 520px;">
+            <svg width="620" height="520" viewBox="0 0 620 520" style="position: absolute; left: 0; top: 0; overflow: visible;">
+              <path class="s4-link" d="M150 150 L470 150" stroke="#2a2e3a" stroke-width="3" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+            </svg>
+            <div class="node s4-node" style="left: 84px; top: 84px; width: 132px; height: 132px;"><div class="ndot" style="background: var(--c); box-shadow: 0 0 16px var(--c);"></div><div class="nlabel">node A</div></div>
+            <div class="node s4-node" style="left: 404px; top: 84px; width: 132px; height: 132px;"><div class="ndot" style="background: var(--c); box-shadow: 0 0 16px var(--c);"></div><div class="nlabel">node B</div></div>
+            <div id="s4-vA" class="mono s4-val" style="position: absolute; left: 84px; top: 244px; width: 132px; text-align: center; font-size: 30px; color: var(--c); font-weight: 500;">v = 42</div>
+            <div id="s4-vB" class="mono s4-val" style="position: absolute; left: 404px; top: 244px; width: 132px; text-align: center; font-size: 30px; color: var(--c); font-weight: 500;">v = 42</div>
+            <div id="s4-write" class="mono" style="position: absolute; left: 0; top: 360px; width: 620px; text-align: center; font-size: 26px; color: var(--muted);">PUT v=42 &nbsp;→&nbsp; replicado &nbsp;→&nbsp; <span style="color: var(--c);">GET = 42</span> em todos</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================== SCENE 5 — DISPONIBILIDADE =========================== -->
+      <div id="s5" class="scene">
+        <div class="glow" style="width: 820px; height: 820px; left: 1020px; top: 200px; background: radial-gradient(circle, rgba(242, 179, 61, 0.16), rgba(242, 179, 61, 0) 62%);"></div>
+        <div class="ghost" style="left: 60px; bottom: -40px; font-size: 300px; color: var(--a); opacity: 0.06;">A</div>
+        <div class="stage" style="padding: 110px 140px;">
+          <div class="kicker s5-kick" style="color: var(--a);">A — Disponibilidade</div>
+          <h2 class="s5-h" style="font-size: 88px; font-weight: 800; letter-spacing: -0.03em; margin-top: 20px; max-width: 980px; line-height: 0.98;">
+            <span style="color: var(--a);">Sempre</span> responde.
+          </h2>
+          <p class="s5-p" style="font-size: 34px; font-weight: 300; color: var(--muted); margin-top: 26px; max-width: 920px;">
+            Toda requisição a um nó saudável recebe resposta sem erro. A resposta talvez não seja a mais recente — mas existe.
+          </p>
+          <div id="s5-diagram" style="position: absolute; right: 150px; top: 300px; width: 620px; height: 520px;">
+            <div class="node s5-node" style="left: 244px; top: 60px; width: 140px; height: 140px;"><div class="ndot" style="background: var(--a); box-shadow: 0 0 16px var(--a);"></div><div class="nlabel">node</div></div>
+            <div id="s5-req" class="mono s5-msg" style="position: absolute; left: 30px; top: 250px; font-size: 26px; color: var(--muted);">→ GET /pedido/88</div>
+            <div id="s5-res" class="mono s5-msg" style="position: absolute; right: 20px; top: 330px; font-size: 30px; color: var(--a); font-weight: 500; text-align: right;">← 200 OK</div>
+            <div id="s5-note" class="s5-msg" style="position: absolute; left: 0; top: 430px; width: 620px; text-align: center; font-size: 25px; font-weight: 300; color: var(--muted);">nunca devolve <span class="mono" style="color: var(--fg);">timeout</span> nem <span class="mono" style="color: var(--fg);">503</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================== SCENE 6 — PARTIÇÃO =========================== -->
+      <div id="s6" class="scene">
+        <div class="glow" style="width: 900px; height: 900px; left: 510px; top: 140px; background: radial-gradient(circle, rgba(181, 140, 255, 0.16), rgba(181, 140, 255, 0) 62%);"></div>
+        <div class="ghost" style="right: 40px; bottom: -50px; font-size: 320px; color: var(--p); opacity: 0.06;">P</div>
+        <div class="stage" style="padding: 100px 140px;">
+          <div class="kicker s6-kick" style="color: var(--p);">P — Tolerância à Partição</div>
+          <h2 class="s6-h" style="font-size: 84px; font-weight: 800; letter-spacing: -0.03em; margin-top: 20px; max-width: 1240px; line-height: 0.98;">
+            A rede <span style="color: var(--p);">falha</span> — e o sistema continua.
+          </h2>
+          <p class="s6-p" style="font-size: 34px; font-weight: 300; color: var(--muted); margin-top: 24px; max-width: 1040px;">
+            Mensagens entre nós podem se perder ou atrasar. Tolerar partição é seguir operando mesmo com os lados isolados.
+          </p>
+          <div id="s6-diagram" style="position: relative; flex: 1; margin-top: 18px;">
+            <svg id="s6-svg" width="1640" height="320" viewBox="0 0 1640 320" style="position: absolute; left: 0; top: 40px; overflow: visible;">
+              <path id="s6-link" d="M360 150 L1280 150" stroke="#2a2e3a" stroke-width="4" fill="none" stroke-dasharray="14 14" />
+            </svg>
+            <div class="node s6-node" style="left: 280px; top: 116px; width: 150px; height: 150px;"><div class="ndot" style="background: var(--c); box-shadow: 0 0 16px var(--c);"></div><div class="nlabel">lado A</div></div>
+            <div class="node s6-node" style="left: 1210px; top: 116px; width: 150px; height: 150px;"><div class="ndot" style="background: var(--a); box-shadow: 0 0 16px var(--a);"></div><div class="nlabel">lado B</div></div>
+            <div id="s6-break" style="position: absolute; left: 792px; top: 150px; transform: translate(-50%, -50%); font-size: 76px;">⚡</div>
+            <div id="s6-cut" class="mono" style="position: absolute; left: 0; top: 250px; width: 1640px; text-align: center; font-size: 26px; color: var(--p);">conexão interrompida</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================== SCENE 7 — TRADE-OFF / TRIÂNGULO (PICO) =========================== -->
+      <div id="s7" class="scene">
+        <div class="glow s7-glow" style="width: 1100px; height: 1100px; left: 410px; top: -40px; background: radial-gradient(circle, rgba(84, 199, 236, 0.10), rgba(84, 199, 236, 0) 60%);"></div>
+        <div class="stage" style="flex-direction: row; align-items: center; padding: 80px 120px;">
+          <!-- left copy -->
+          <div style="width: 720px; padding-right: 40px;">
+            <div class="kicker s7-kick">03 — O trade-off</div>
+            <h2 class="s7-h" style="font-size: 100px; font-weight: 900; letter-spacing: -0.035em; margin-top: 18px; line-height: 0.9;">
+              Escolha 2<br />de 3.
+            </h2>
+            <p class="s7-p" style="font-size: 33px; font-weight: 300; color: var(--muted); margin-top: 28px; max-width: 640px;">
+              Durante uma partição é impossível ter <span style="color: var(--c);">consistência</span> e <span style="color: var(--a);">disponibilidade</span> ao mesmo tempo.
+            </p>
+            <p class="s7-p2 mono" style="font-size: 26px; color: var(--p); margin-top: 26px; max-width: 640px; line-height: 1.4;">A partição (P) não se negocia em rede real → resta escolher C ou A.</p>
+          </div>
+          <!-- triangle stage -->
+          <div id="s7-tri" style="position: relative; width: 760px; height: 660px; margin-left: 40px;">
+            <svg width="760" height="660" viewBox="0 0 760 660" style="position: absolute; left: 0; top: 0; overflow: visible;">
+              <path class="s7-edge" d="M380 80 L110 580" stroke="#54c7ec" stroke-width="4" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" opacity="0.85" />
+              <path class="s7-edge" d="M380 80 L650 580" stroke="#f2b33d" stroke-width="4" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" opacity="0.85" />
+              <path class="s7-edge" d="M110 580 L650 580" stroke="#b58cff" stroke-width="4" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" opacity="0.85" />
+            </svg>
+            <!-- vertices -->
+            <div class="s7-vertex" style="position: absolute; left: 380px; top: 80px; transform: translate(-50%, -50%);">
+              <div style="width: 116px; height: 116px; border-radius: 50%; background: #1b1e27; border: 3px solid var(--p); display: flex; align-items: center; justify-content: center; font-size: 60px; font-weight: 900; color: var(--p); box-shadow: 0 0 34px rgba(181, 140, 255, 0.45);">P</div>
+            </div>
+            <div class="s7-vertex" style="position: absolute; left: 110px; top: 580px; transform: translate(-50%, -50%);">
+              <div style="width: 116px; height: 116px; border-radius: 50%; background: #1b1e27; border: 3px solid var(--c); display: flex; align-items: center; justify-content: center; font-size: 60px; font-weight: 900; color: var(--c); box-shadow: 0 0 34px rgba(84, 199, 236, 0.45);">C</div>
+            </div>
+            <div class="s7-vertex" style="position: absolute; left: 650px; top: 580px; transform: translate(-50%, -50%);">
+              <div style="width: 116px; height: 116px; border-radius: 50%; background: #1b1e27; border: 3px solid var(--a); display: flex; align-items: center; justify-content: center; font-size: 60px; font-weight: 900; color: var(--a); box-shadow: 0 0 34px rgba(242, 179, 61, 0.45);">A</div>
+            </div>
+            <!-- edge labels -->
+            <div class="s7-elabel mono" style="position: absolute; left: 200px; top: 320px; transform: translate(-50%, -50%); font-size: 26px; color: var(--c); background: #14161c; padding: 4px 12px; border-radius: 8px;">CP</div>
+            <div class="s7-elabel mono" style="position: absolute; left: 560px; top: 320px; transform: translate(-50%, -50%); font-size: 26px; color: var(--a); background: #14161c; padding: 4px 12px; border-radius: 8px;">AP</div>
+            <div class="s7-elabel mono" style="position: absolute; left: 380px; top: 580px; transform: translate(-50%, -50%); font-size: 26px; color: var(--p); background: #14161c; padding: 4px 12px; border-radius: 8px;">CA</div>
+            <div id="s7-center" style="position: absolute; left: 380px; top: 420px; transform: translate(-50%, -50%); text-align: center; font-size: 30px; font-weight: 700; color: var(--fg); line-height: 1.1;">só 2<br /><span style="font-size: 19px; font-weight: 300; color: var(--muted);" class="mono">por vez</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================== SCENE 8 — CP vs AP NA PRÁTICA =========================== -->
+      <div id="s8" class="scene">
+        <div class="glow" style="width: 700px; height: 900px; left: 120px; top: 140px; background: radial-gradient(circle, rgba(84, 199, 236, 0.12), rgba(84, 199, 236, 0) 60%);"></div>
+        <div class="glow" style="width: 700px; height: 900px; right: 120px; top: 140px; background: radial-gradient(circle, rgba(242, 179, 61, 0.12), rgba(242, 179, 61, 0) 60%);"></div>
+        <div class="stage" style="padding: 86px 120px;">
+          <div class="kicker s8-kick">04 — Na prática, durante a partição</div>
+          <h2 class="s8-h" style="font-size: 72px; font-weight: 800; letter-spacing: -0.03em; margin-top: 16px; line-height: 0.98; max-width: 1500px;">Quando a rede quebra, qual lado você sacrifica?</h2>
+          <div style="display: flex; gap: 44px; margin-top: 54px;">
+            <!-- CP -->
+            <div class="s8-col" style="flex: 1; border: 2px solid #2a2e3a; border-left: 5px solid var(--c); border-radius: 20px; background: #1b1e27; padding: 44px 42px;">
+              <div class="mono" style="font-size: 22px; color: var(--c); letter-spacing: 0.14em;">CP — escolhe Consistência</div>
+              <p style="font-size: 31px; font-weight: 300; color: var(--fg); margin-top: 18px; line-height: 1.35;">Prefere recusar a resposta a devolver um dado errado. Pode ficar indisponível.</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px;">
+                <span class="pill s8-chip" style="color: var(--c); border-color: rgba(84,199,236,0.5);">MongoDB</span>
+                <span class="pill s8-chip" style="color: var(--c); border-color: rgba(84,199,236,0.5);">HBase</span>
+                <span class="pill s8-chip" style="color: var(--c); border-color: rgba(84,199,236,0.5);">etcd</span>
+                <span class="pill s8-chip" style="color: var(--c); border-color: rgba(84,199,236,0.5);">ZooKeeper</span>
+              </div>
+            </div>
+            <!-- AP -->
+            <div class="s8-col" style="flex: 1; border: 2px solid #2a2e3a; border-left: 5px solid var(--a); border-radius: 20px; background: #1b1e27; padding: 44px 42px;">
+              <div class="mono" style="font-size: 22px; color: var(--a); letter-spacing: 0.14em;">AP — escolhe Disponibilidade</div>
+              <p style="font-size: 31px; font-weight: 300; color: var(--fg); margin-top: 18px; line-height: 1.35;">Sempre responde, mesmo isolado. O dado pode estar desatualizado por um tempo.</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px;">
+                <span class="pill s8-chip" style="color: var(--a); border-color: rgba(242,179,61,0.5);">Cassandra</span>
+                <span class="pill s8-chip" style="color: var(--a); border-color: rgba(242,179,61,0.5);">DynamoDB</span>
+                <span class="pill s8-chip" style="color: var(--a); border-color: rgba(242,179,61,0.5);">Riak</span>
+                <span class="pill s8-chip" style="color: var(--a); border-color: rgba(242,179,61,0.5);">Couchbase</span>
+              </div>
+            </div>
+          </div>
+          <p id="s8-foot" class="mono" style="font-size: 25px; color: var(--muted); margin-top: 40px; max-width: 1500px;">
+            <span style="color: var(--p);">CA</span> sem P? Só existe num nó único, sem rede para particionar — ex.: um PostgreSQL standalone.
+          </p>
+        </div>
+      </div>
+
+      <!-- =========================== SCENE 9 — CONCLUSÃO =========================== -->
+      <div id="s9" class="scene">
+        <div class="glow s9-glow" style="width: 1000px; height: 1000px; left: 460px; top: 40px; background: radial-gradient(circle, rgba(181, 140, 255, 0.14), rgba(181, 140, 255, 0) 62%);"></div>
+        <div class="ghost" style="left: -30px; bottom: -70px; font-size: 300px;">CAP</div>
+        <div class="stage" style="justify-content: center; padding: 120px 160px;">
+          <div class="kicker s9-kick">Em resumo</div>
+          <h2 class="s9-h" style="font-size: 86px; font-weight: 800; letter-spacing: -0.03em; margin-top: 22px; max-width: 1360px; line-height: 1.0;">
+            Em rede real, partições <span style="color: var(--p);">acontecem</span>. P não é opcional.
+          </h2>
+          <p class="s9-p" style="font-size: 40px; font-weight: 300; color: var(--muted); margin-top: 34px; max-width: 1200px;">
+            A escolha real é entre <span style="color: var(--c); font-weight: 500;">Consistência</span> e <span style="color: var(--a); font-weight: 500;">Disponibilidade</span>.
+          </p>
+          <div class="s9-line" style="height: 3px; width: 460px; background: linear-gradient(90deg, #54c7ec, #b58cff, #f2b33d); margin-top: 46px; border-radius: 2px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+
+      // ---- helper: finite repeat count covering a time window ----
+      function rep(win, cycle) {
+        return Math.max(0, Math.ceil(win / cycle) - 1);
+      }
+
+      // ===================== SCENE 1 — INTRO (0 → 9) =====================
+      tl.fromTo(".s1-kick", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.2);
+      tl.fromTo(".s1-title", { opacity: 0, y: 70, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 1.0, ease: "expo.out" }, 0.45);
+      tl.fromTo(".s1-sub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.95);
+      tl.fromTo(".s1-on", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)", stagger: 0.12 }, 0.7);
+      tl.to("#s1-orbit", { rotation: 40, duration: 9, ease: "none" }, 0);
+      tl.to(".s1-glow", { scale: 1.12, opacity: 0.8, duration: 3.2, yoyo: true, repeat: rep(8.5, 3.2), ease: "sine.inOut" }, 0.3);
+
+      // ===================== TRANSITION 1 → 2 (push) @9.0 =====================
+      tl.to("#s1", { x: -1920, duration: 0.55, ease: "power3.inOut" }, 9.0);
+      tl.fromTo("#s2", { x: 1920, opacity: 1 }, { x: 0, duration: 0.55, ease: "power3.inOut" }, 9.0);
+
+      // ===================== SCENE 2 — O PROBLEMA (9 → 20.5) =====================
+      tl.fromTo(".s2-kick", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 9.35);
+      tl.fromTo(".s2-h", { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 9.55);
+      tl.fromTo(".s2-p", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 9.9);
+      tl.fromTo(".s2-link", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: "power1.inOut", stagger: 0.18 }, 10.4);
+      tl.fromTo(".s2-node", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.8)", stagger: 0.14 }, 10.6);
+      tl.fromTo("#s2-packet", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 11.6);
+      tl.fromTo("#s2-packet", { left: 300, top: 110 }, { left: 820, top: 280, duration: 1.5, ease: "power1.inOut" }, 11.6);
+      tl.to("#s2-packet", { left: 1340, top: 110, duration: 1.5, ease: "power1.inOut" }, 13.2);
+      tl.to("#s2-packet", { opacity: 0, duration: 0.3 }, 14.6);
+      tl.to(".s2-node .ndot", { scale: 1.5, duration: 0.9, yoyo: true, repeat: rep(8, 1.8), ease: "sine.inOut", stagger: 0.2 }, 11.0);
+
+      // ===================== TRANSITION 2 → 3 (push) @20.5 =====================
+      tl.to("#s2", { x: -1920, duration: 0.55, ease: "power3.inOut" }, 20.5);
+      tl.fromTo("#s3", { x: 1920, opacity: 1 }, { x: 0, duration: 0.55, ease: "power3.inOut" }, 20.5);
+
+      // ===================== SCENE 3 — AS TRÊS GARANTIAS (20.5 → 30.5) =====================
+      tl.fromTo(".s3-kick", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 20.85);
+      tl.fromTo(".s3-h", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 21.05);
+      tl.fromTo(".s3-card", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.7, ease: "back.out(1.4)", stagger: 0.18 }, 21.6);
+      tl.to(".s3-card", { y: -10, duration: 2.0, yoyo: true, repeat: rep(7, 4), ease: "sine.inOut", stagger: 0.25 }, 22.8);
+
+      // ===================== TRANSITION 3 → 4 (push) @30.5 =====================
+      tl.to("#s3", { x: -1920, duration: 0.55, ease: "power3.inOut" }, 30.5);
+      tl.fromTo("#s4", { x: 1920, opacity: 1 }, { x: 0, duration: 0.55, ease: "power3.inOut" }, 30.5);
+
+      // ===================== SCENE 4 — CONSISTÊNCIA (30.5 → 40.5) =====================
+      tl.fromTo(".s4-kick", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 30.85);
+      tl.fromTo(".s4-h", { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 31.05);
+      tl.fromTo(".s4-p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 31.45);
+      tl.fromTo(".s4-node", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.8)", stagger: 0.18 }, 31.7);
+      tl.fromTo("#s4-vA", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 32.4);
+      tl.fromTo(".s4-link", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 32.7);
+      tl.fromTo("#s4-vB", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 33.4);
+      tl.fromTo("#s4-write", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, 33.9);
+      tl.to(".s4-val", { scale: 1.12, duration: 1.0, yoyo: true, repeat: rep(6, 2), ease: "sine.inOut" }, 34.6);
+
+      // ===================== TRANSITION 4 → 5 (push) @40.5 =====================
+      tl.to("#s4", { x: -1920, duration: 0.55, ease: "power3.inOut" }, 40.5);
+      tl.fromTo("#s5", { x: 1920, opacity: 1 }, { x: 0, duration: 0.55, ease: "power3.inOut" }, 40.5);
+
+      // ===================== SCENE 5 — DISPONIBILIDADE (40.5 → 50.5) =====================
+      tl.fromTo(".s5-kick", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 40.85);
+      tl.fromTo(".s5-h", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.6)" }, 41.05);
+      tl.fromTo(".s5-p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 41.5);
+      tl.fromTo(".s5-node", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.8)" }, 41.8);
+      tl.fromTo("#s5-req", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 42.4);
+      tl.fromTo("#s5-res", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 42.9);
+      tl.fromTo("#s5-note", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 43.5);
+      tl.to(".s5-node .ndot", { scale: 1.6, duration: 0.7, yoyo: true, repeat: rep(7, 1.4), ease: "sine.inOut" }, 43.2);
+      tl.to("#s5-res", { opacity: 0.5, duration: 0.6, yoyo: true, repeat: rep(6, 1.2), ease: "sine.inOut" }, 44.4);
+
+      // ===================== TRANSITION 5 → 6 (push) @50.5 =====================
+      tl.to("#s5", { x: -1920, duration: 0.55, ease: "power3.inOut" }, 50.5);
+      tl.fromTo("#s6", { x: 1920, opacity: 1 }, { x: 0, duration: 0.55, ease: "power3.inOut" }, 50.5);
+
+      // ===================== SCENE 6 — PARTIÇÃO (50.5 → 61.5) =====================
+      tl.fromTo(".s6-kick", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 50.85);
+      tl.fromTo(".s6-h", { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 51.05);
+      tl.fromTo(".s6-p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 51.45);
+      tl.fromTo(".s6-node", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.8)", stagger: 0.16 }, 51.8);
+      tl.fromTo("#s6-link", { strokeDashoffset: 0 }, { strokeDashoffset: -56, duration: 1.6, ease: "none" }, 52.4);
+      tl.fromTo("#s6-break", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2.2)" }, 54.0);
+      tl.to("#s6-link", { opacity: 0.4, duration: 0.4, ease: "power2.out" }, 54.0);
+      tl.fromTo("#s6-cut", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 54.3);
+      tl.to("#s6-break", { scale: 1.25, rotation: 8, duration: 0.5, yoyo: true, repeat: rep(6.5, 1.0), ease: "sine.inOut" }, 54.6);
+      tl.to(".s6-node .ndot", { scale: 1.45, duration: 0.8, yoyo: true, repeat: rep(6, 1.6), ease: "sine.inOut", stagger: 0.3 }, 55.0);
+
+      // ===================== TRANSITION 6 → 7 (ZOOM THROUGH — peak) @61.5 =====================
+      tl.set("#s7", { transformOrigin: "50% 50%" }, 61.5);
+      tl.to("#s6", { scale: 2.4, opacity: 0, filter: "blur(8px)", duration: 0.5, ease: "power3.in" }, 61.5);
+      tl.fromTo("#s7", { scale: 0.55, opacity: 0, filter: "blur(8px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 61.65);
+
+      // ===================== SCENE 7 — TRIÂNGULO (61.5 → 75.5) =====================
+      tl.fromTo(".s7-kick", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 62.4);
+      tl.fromTo(".s7-h", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out" }, 62.6);
+      tl.fromTo(".s7-p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 63.1);
+      tl.fromTo(".s7-p2", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 63.5);
+      tl.fromTo(".s7-edge", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: "power1.inOut", stagger: 0.22 }, 63.0);
+      tl.fromTo(".s7-vertex", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)", stagger: 0.2 }, 63.4);
+      tl.fromTo(".s7-elabel", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)", stagger: 0.15 }, 64.6);
+      tl.fromTo("#s7-center", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, 65.4);
+      tl.to("#s7-tri", { scale: 1.03, duration: 2.4, yoyo: true, repeat: rep(9, 4.8), ease: "sine.inOut" }, 66.4);
+      tl.to(".s7-glow", { scale: 1.15, opacity: 0.85, duration: 3.0, yoyo: true, repeat: rep(13, 3), ease: "sine.inOut" }, 62.0);
+
+      // ===================== TRANSITION 7 → 8 (push) @75.5 =====================
+      tl.to("#s7", { x: -1920, scale: 1, duration: 0.55, ease: "power3.inOut" }, 75.5);
+      tl.fromTo("#s8", { x: 1920, opacity: 1 }, { x: 0, duration: 0.55, ease: "power3.inOut" }, 75.5);
+
+      // ===================== SCENE 8 — CP vs AP (75.5 → 87.5) =====================
+      tl.fromTo(".s8-kick", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 75.85);
+      tl.fromTo(".s8-h", { opacity: 0, y: 42 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 76.05);
+      tl.fromTo("#s8 .s8-col:nth-child(1)", { opacity: 0, x: -70 }, { opacity: 1, x: 0, duration: 0.7, ease: "expo.out" }, 76.6);
+      tl.fromTo("#s8 .s8-col:nth-child(2)", { opacity: 0, x: 70 }, { opacity: 1, x: 0, duration: 0.7, ease: "expo.out" }, 76.8);
+      tl.fromTo("#s8 .s8-col:nth-child(1) .s8-chip", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)", stagger: 0.09 }, 77.5);
+      tl.fromTo("#s8 .s8-col:nth-child(2) .s8-chip", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)", stagger: 0.09 }, 77.9);
+      tl.fromTo("#s8-foot", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 78.8);
+      tl.to("#s8 .s8-col:nth-child(1)", { y: -12, duration: 2.2, yoyo: true, repeat: rep(7.5, 4.4), ease: "sine.inOut" }, 79.6);
+      tl.to("#s8 .s8-col:nth-child(2)", { y: 12, duration: 2.2, yoyo: true, repeat: rep(7.5, 4.4), ease: "sine.inOut" }, 79.6);
+
+      // ===================== TRANSITION 8 → 9 (push) @87.5 =====================
+      tl.to("#s8", { x: -1920, duration: 0.55, ease: "power3.inOut" }, 87.5);
+      tl.fromTo("#s9", { x: 1920, opacity: 1 }, { x: 0, duration: 0.55, ease: "power3.inOut" }, 87.5);
+
+      // ===================== SCENE 9 — CONCLUSÃO (87.5 → 97) =====================
+      tl.fromTo(".s9-kick", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 87.9);
+      tl.fromTo(".s9-h", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.9, ease: "expo.out" }, 88.1);
+      tl.fromTo(".s9-p", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 88.8);
+      tl.fromTo(".s9-line", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.9, ease: "power2.inOut" }, 89.4);
+      tl.to(".s9-glow", { scale: 1.16, opacity: 0.85, duration: 3.0, yoyo: true, repeat: rep(5, 3), ease: "sine.inOut" }, 88.3);
+      // final fade out (only scene allowed to exit)
+      tl.to("#s9 .stage", { opacity: 0, duration: 1.0, ease: "power2.in" }, 95.6);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+// Hooks
+export { useAnimateIn } from './hooks/useAnimateIn';
+export { useSpringIn } from './hooks/useSpringIn';
+export { useStagger } from './hooks/useStagger';
+export { useCountUp } from './hooks/useCountUp';
+
+// Components
+export { VideoScene } from './components/VideoScene';
+export { SceneLayout } from './components/SceneLayout';
+export { CaptionText } from './components/CaptionText';
+export { AnimatedCard } from './components/AnimatedCard';
+export { CodeBadge } from './components/CodeBadge';
+export { SequenceBuilder } from './components/SequenceBuilder';
+export { ReelFrame } from './components/ReelFrame';
+export { DatabaseCapCard } from './components/DatabaseCapCard';
+
+// Graph kit — grafos animados (nós, arestas, pacotes, partição)
+export * from './graph';
+
+// Complexity kit — gráficos animados de comparação Big-O
+export { ComplexityChart } from './complexity';
+export type { ComplexityChartProps, CurveDef, ComplexityKey } from './complexity';
+
+// Charts kit — gráficos de barras animados
+export { BarChart } from './charts';
+export type { BarChartProps, BarDef } from './charts';
+
+// Genetic kit — visualização de algoritmos genéticos (cromossomos, população)
+export { Chromosome, Population } from './genetic';
+export type {
+  ChromosomeProps,
+  GeneInput,
+  PopulationProps,
+  Individual,
+} from './genetic';
+
+// Data
+export { databases } from './data/databases';
+export type { DatabaseDef } from './data/databases';
+
+// Utils
+export { buildTimeline, totalFrames } from './utils/sequences';
+export type { SceneDef, ResolvedScene } from './utils/sequences';

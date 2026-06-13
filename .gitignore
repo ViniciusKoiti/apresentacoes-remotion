@@ -1,0 +1,38 @@
+# Dependências
+node_modules/
+**/node_modules/
+
+# Saídas de render (MP4s, stills) — ver CLAUDE.md: "out/ não versionar"
+out/
+teorema-cap/renders/
+
+# Bundle gerado pelo Remotion
+build/
+.remotion/
+
+# Candidatos de música em avaliação (remover após escolher a trilha final)
+public/music/**/candidates/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# TypeScript
+*.tsbuildinfo
