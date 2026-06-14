@@ -26,6 +26,8 @@ Primitivos reutilizáveis entre apresentações. Importar sempre de `../../lib`.
 | `<SceneSlide enter exitAt>` | Push horizontal entre cenas (entra da direita / sai pela esquerda) — casa com o whoosh (diretriz 7) |
 | `<PayoffReveal oldValue newValue delay>` | Beat de payoff `~~velho~~ → novo` (valor riscado → virada) num beat só (diretriz 3) |
 | `<CtaScene question cta>` | Cena final padrão: pergunta de dois lados + fade pro fundo pro loop do Reel (diretriz 5) |
+| `<StampMark mark at color>` | Carimbo ✓/✗ com snap-spring sobre o conteúdo (hook invertido, diretriz 1) |
+| `<CodeBlock code highlight revealByLine>` | Bloco de código mono com reveal por linha e highlight de token opcionais |
 
 ### `<SceneSlide>` / `<PayoffReveal>` / `<CtaScene>` — props
 
@@ -47,7 +49,44 @@ Primitivos reutilizáveis entre apresentações. Importar sempre de `../../lib`.
   ctaColor="#fbbf24" size="title" fitWidth={920}
   fadeOutAt={46} fadeDuration={12} bg="#111318"
 />
+
+// Carimbo ✗/✓ sobre o conteúdo (envolve o que é carimbado)
+<StampMark mark="✗" at={10} color="#f87171" size={130} rotate={-12} shake>
+  <CodeBadge value='LIKE "%tênis%"' color="#f87171" fontSize={30} />
+</StampMark>
+
+// Bloco de código — highlight de tokens + reveal linha a linha opcionais
+<CodeBlock
+  code={`SELECT *\nFROM produtos\nORDER BY embedding <=> $1`}
+  highlight={[{ token: '<=>', color: '#38bdf8' }]}
+  revealByLine lineStagger={4} delay={8} fontSize={20}
+/>
 ```
+
+## Tema compartilhado — `palette` / `FONT` / `MONO`
+
+Os `theme.ts` de cada apresentação repetem os mesmos hex. Importe os tokens
+base da lib e dê nomes **semânticos** por apresentação via alias (o vídeo mantém
+o vocabulário próprio sem duplicar cor):
+
+```ts
+import { palette, FONT, MONO } from '../../lib';
+
+export const theme = {
+  colors: {
+    ...palette,            // bg, card, text, success, danger, nodeBg, line + rampa
+    pg: palette.cyan,      // alias semântico
+    milvus: palette.purple,
+    warn: palette.amber,
+  },
+  font: FONT,
+  mono: MONO,
+};
+```
+
+Rampa de acento (`HUES` / espalhada em `palette`): `cyan` `#38bdf8` · `purple`
+`#a78bfa` · `amber` `#fbbf24` · `green` `#34d399` · `red` `#f87171` · `indigo`
+`#818cf8`.
 
 ## Kit de grafos — `src/lib/graph/`
 

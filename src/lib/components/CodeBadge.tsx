@@ -6,6 +6,7 @@
  * Os defaults seguem o tema dark deste projeto.
  */
 import { useAnimateIn } from '../hooks/useAnimateIn';
+import { MONO, palette } from '../theme/palette';
 
 interface Props {
   /** Valor textual a exibir. Ex: `status = "PAGO"`, `200 OK`, `timeout`. */
@@ -33,8 +34,8 @@ interface Props {
  */
 export const CodeBadge: React.FC<Props> = ({
   value,
-  color = '#34d399',
-  bg = '#1e2535',
+  color = palette.green,
+  bg = palette.nodeBg,
   delay = 0,
   fontSize = 18,
 }) => {
@@ -49,8 +50,7 @@ export const CodeBadge: React.FC<Props> = ({
         borderRadius: 8,
         backgroundColor: bg,
         border: `1.5px solid ${color}55`,
-        fontFamily:
-          '"SF Mono", "Fira Code", "Cascadia Code", "Courier New", monospace',
+        fontFamily: MONO,
         fontSize,
         fontWeight: 600,
         color,

@@ -1,7 +1,5 @@
 import { AbsoluteFill } from 'remotion';
-
-const FONT_DEFAULT =
-  'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
+import { FONT as FONT_DEFAULT } from '../theme/palette';
 
 interface Props {
   children: React.ReactNode;

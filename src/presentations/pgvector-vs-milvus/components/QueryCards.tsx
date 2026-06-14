@@ -3,7 +3,7 @@
  * cláusula SQL convivendo com WHERE/JOIN; no Milvus é uma API dedicada
  * com filtro escalar próprio.
  */
-import { AnimatedCard } from '../../../lib';
+import { AnimatedCard, CodeBlock } from '../../../lib';
 import { theme } from '../theme';
 
 const PG_SQL = `SELECT *
@@ -38,22 +38,7 @@ const CodeCard: React.FC<{
       >
         {title}
       </span>
-      <pre
-        style={{
-          margin: 0,
-          padding: '20px 22px',
-          borderRadius: 12,
-          backgroundColor: '#10141d',
-          border: `1px solid ${theme.colors.cardBorder}`,
-          fontFamily: theme.mono,
-          fontSize: 20,
-          lineHeight: 1.55,
-          color: theme.colors.textPrimary,
-          whiteSpace: 'pre',
-        }}
-      >
-        {code}
-      </pre>
+      <CodeBlock code={code} fontSize={20} />
       <span
         style={{
           fontSize: 20,

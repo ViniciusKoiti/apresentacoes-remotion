@@ -16,6 +16,11 @@ export { DatabaseCapCard } from './components/DatabaseCapCard';
 export { SceneSlide } from './components/SceneSlide';
 export { PayoffReveal } from './components/PayoffReveal';
 export { CtaScene } from './components/CtaScene';
+export { StampMark } from './components/StampMark';
+export { CodeBlock } from './components/CodeBlock';
+
+// Tema — paleta e tokens base compartilhados entre apresentações
+export { palette, HUES, FONT, MONO } from './theme/palette';
 
 // i18n kit — infra para apresentações multi-idioma (locale, provider, FitText)
 export {
