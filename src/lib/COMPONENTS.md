@@ -338,6 +338,51 @@ Render por idioma (ID/saída posicionais — `--composition=` cai no seletor int
 `npx remotion render src/index.ts MeuVideo out/en/meu-video.mp4 --props='{"locale":"en"}' --browser-executable=/usr/bin/chromium-browser`
 ou, para todos de uma vez: `npm run render:i18n -- MeuVideo meu-video`
 
+## Kit nearest — `src/lib/nearest/`
+
+Busca por vizinho mais próximo (k-NN) num espaço 2D — o visual definitivo de
+vector search. Pontos em coordenadas normalizadas (proximidade = similaridade),
+a query brilha no centro e um anel de sonar expande até capturar os k vizinhos,
+que dão pop pra verde com a linha de distância desenhada.
+
+```tsx
+import { NeighborSearch } from '../../lib';
+
+<NeighborSearch
+  query={{ x: 0.47, y: 0.5, label: '"tênis de corrida"' }}
+  points={[{ x: 0.56, y: 0.41, label: '"sapato esportivo"' }, { x: 0.1, y: 0.9 }, …]}
+  k={3} width={980} height={900}
+  pointsDelay={6} scanStart={36} scanDuration={54}
+/>
+```
+
+Preview: composição `NeighborSearchDemo` (registrada no `Root.tsx`).
+
+## Kit fx — `src/lib/fx/`
+
+Polimento visual genérico, aplicável a qualquer cena. Pense em camadas:
+**fundo** (`SceneBackground`) → conteúdo → **acabamento** (`FilmGrain`).
+
+| Componente | O que faz |
+|-----------|-----------|
+| `<SceneBackground variant>` | Atmosfera atrás da cena: `dots` (grid c/ parallax), `particles` (flutuando), `aurora` (blobs desfocados) + vinheta |
+| `<GlitchText text>` | Texto com glitch (RGB-split + fatias) em bursts periódicos |
+| `<FilmGrain>` | Grão de filme animado + vinheta — última camada da composição |
+
+```tsx
+import { SceneBackground, GlitchText, FilmGrain } from '../../lib';
+
+<AbsoluteFill>
+  <SceneBackground variant="aurora" />            {/* atrás de tudo */}
+  <SceneLayout bg="transparent">…</SceneLayout>   {/* conteúdo, fundo transparente */}
+  <FilmGrain />                                    {/* por cima de tudo */}
+</AbsoluteFill>
+
+<GlitchText text="VECTOR SEARCH" fontSize={92} intensity={6} burstEvery={60} />
+```
+
+Preview: composição `FxShowcase` (registrada no `Root.tsx`).
+
 ## Utils
 
 | Export | O que faz |

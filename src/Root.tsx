@@ -30,6 +30,8 @@ import {
   AlgoritmoGeneticoVideo,
   algoritmoGeneticoMeta,
 } from './presentations/algoritmo-genetico';
+import { NeighborSearchDemo } from './lib/nearest/NeighborSearchDemo';
+import { FxShowcase } from './lib/fx/FxShowcase';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -126,6 +128,26 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
         />
       ))}
+
+      {/* Demo/preview do kit nearest (NeighborSearch) — não publicável */}
+      <Composition
+        id="NeighborSearchDemo"
+        component={NeighborSearchDemo}
+        durationInFrames={150}
+        fps={30}
+        width={1080}
+        height={1350}
+      />
+
+      {/* Demo/preview do kit fx (SceneBackground, GlitchText, FilmGrain) */}
+      <Composition
+        id="FxShowcase"
+        component={FxShowcase}
+        durationInFrames={150}
+        fps={30}
+        width={1080}
+        height={1350}
+      />
 
       {/* Comparações temporárias Antes | Depois do kit de grafos */}
       <Composition

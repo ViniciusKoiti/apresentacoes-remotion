@@ -22,6 +22,18 @@ export { CodeBlock } from './components/CodeBlock';
 // Tema — paleta e tokens base compartilhados entre apresentações
 export { palette, HUES, FONT, MONO } from './theme/palette';
 
+// Nearest kit — busca por vizinho mais próximo (espaço 2D + sonar)
+export { NeighborSearch } from './nearest';
+export type { NeighborSearchProps, NeighborPoint } from './nearest';
+
+// FX kit — atmosfera, glitch e acabamento (genéricos a qualquer cena)
+export { SceneBackground, GlitchText, FilmGrain } from './fx';
+export type {
+  SceneBackgroundProps,
+  GlitchTextProps,
+  FilmGrainProps,
+} from './fx';
+
 // i18n kit — infra para apresentações multi-idioma (locale, provider, FitText)
 export {
   LOCALES,
