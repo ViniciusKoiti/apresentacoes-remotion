@@ -56,8 +56,8 @@ export const PARENT_B = genes('G B G G A B'); // #5
  * com um gene mutado para verde (índice 5).
  */
 export const CHILD: GeneInput[] = [
-  ...genes('B G R').slice(0, 3),       // metade de A
-  ...genes('G A').slice(0, 2),         // parte de B
+  ...genes('B G R').slice(0, 3), // metade de A
+  ...genes('G A').slice(0, 2), // parte de B
   { color: theme.colors.correct, label: '↺' }, // gene mutado → verde
 ];
 /** Índices herdados de cada pai, para colorir o "corte" do crossover. */

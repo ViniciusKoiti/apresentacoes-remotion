@@ -30,7 +30,7 @@ const edges: GraphEdgeDef[] = ring.map(
       r: 4,
       delay: 48 + i * 3,
     },
-  })
+  }),
 );
 
 export const BruteForceGraph: React.FC = () => {
@@ -61,7 +61,7 @@ export const BruteForceGraph: React.FC = () => {
         accent: theme.colors.vector,
         glow: false,
         delay: 8 + i * 3,
-      })
+      }),
     ),
   ];
   return <AnimatedGraph width={W} height={H} nodes={nodes} edges={edges} />;

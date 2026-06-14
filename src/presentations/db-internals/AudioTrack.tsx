@@ -20,18 +20,19 @@ export const AudioTrack: React.FC = () => {
         src={staticFile('music/db-internals/main.mp3')}
         startFrom={2280}
         volume={(frame) =>
-          interpolate(
-            frame,
-            [0, 30, 840, 900],
-            [0, 0.50, 0.50, 0],
-            { extrapolateRight: 'clamp' }
-          )
+          interpolate(frame, [0, 30, 840, 900], [0, 0.5, 0.5, 0], {
+            extrapolateRight: 'clamp',
+          })
         }
       />
 
       {/* Whoosh em cada troca de cena */}
       {SCENE_STARTS.map((start) => (
-        <Sequence key={`whoosh-${start}`} from={start - 3} durationInFrames={30}>
+        <Sequence
+          key={`whoosh-${start}`}
+          from={start - 3}
+          durationInFrames={30}
+        >
           <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.32} />
         </Sequence>
       ))}

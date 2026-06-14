@@ -17,14 +17,18 @@ const nodes: GraphNodeDef[] = [
   // ── pgvector: app → um único Postgres ─────────────────────────────
   {
     id: 'app-pg',
-    x: LEFT_X, y: 130, r: 32,
+    x: LEFT_X,
+    y: 130,
+    r: 32,
     label: 'app',
     glow: false,
     delay: 0,
   },
   {
     id: 'pg',
-    x: LEFT_X, y: 360, r: 66,
+    x: LEFT_X,
+    y: 360,
+    r: 66,
     label: 'PG',
     sublabel: 'PostgreSQL',
     labelFont: 'mono',
@@ -43,62 +47,92 @@ const nodes: GraphNodeDef[] = [
   // ── Milvus: cluster com papéis separados ──────────────────────────
   {
     id: 'app-mv',
-    x: RIGHT_X, y: 90, r: 28,
+    x: RIGHT_X,
+    y: 90,
+    r: 28,
     label: 'app',
     glow: false,
     delay: 0,
   },
   {
     id: 'proxy',
-    x: RIGHT_X, y: 230, r: 40,
+    x: RIGHT_X,
+    y: 230,
+    r: 40,
     label: 'proxy',
     accent: theme.colors.milvus,
     delay: 12,
   },
   {
     id: 'query1',
-    x: RIGHT_X - 130, y: 370, r: 38,
+    x: RIGHT_X - 130,
+    y: 370,
+    r: 38,
     label: 'query',
-    accent: theme.colors.milvus, glow: false,
+    accent: theme.colors.milvus,
+    glow: false,
     delay: 20,
   },
   {
     id: 'query2',
-    x: RIGHT_X + 130, y: 370, r: 38,
+    x: RIGHT_X + 130,
+    y: 370,
+    r: 38,
     label: 'query',
-    accent: theme.colors.milvus, glow: false,
+    accent: theme.colors.milvus,
+    glow: false,
     delay: 26,
   },
   {
     id: 'data',
-    x: RIGHT_X - 130, y: 510, r: 38,
+    x: RIGHT_X - 130,
+    y: 510,
+    r: 38,
     label: 'data',
-    accent: theme.colors.milvus, glow: false,
+    accent: theme.colors.milvus,
+    glow: false,
     delay: 32,
   },
   {
     id: 'index',
-    x: RIGHT_X + 130, y: 510, r: 38,
+    x: RIGHT_X + 130,
+    y: 510,
+    r: 38,
     label: 'index',
-    accent: theme.colors.milvus, glow: false,
+    accent: theme.colors.milvus,
+    glow: false,
     delay: 38,
   },
 ];
 
 const edges: GraphEdgeDef[] = [
   {
-    from: 'app-pg', to: 'pg',
+    from: 'app-pg',
+    to: 'pg',
     color: 'rgba(56,189,248,0.45)',
     strokeWidth: 2.5,
-    delay: 15, drawDuration: 18,
-    packets: { color: theme.colors.pg, count: 2, durationInFrames: 50, delay: 40 },
+    delay: 15,
+    drawDuration: 18,
+    packets: {
+      color: theme.colors.pg,
+      count: 2,
+      durationInFrames: 50,
+      delay: 40,
+    },
   },
   {
-    from: 'app-mv', to: 'proxy',
+    from: 'app-mv',
+    to: 'proxy',
     color: 'rgba(167,139,250,0.45)',
     strokeWidth: 2.5,
-    delay: 15, drawDuration: 18,
-    packets: { color: theme.colors.milvus, count: 2, durationInFrames: 45, delay: 40 },
+    delay: 15,
+    drawDuration: 18,
+    packets: {
+      color: theme.colors.milvus,
+      count: 2,
+      durationInFrames: 45,
+      delay: 40,
+    },
   },
   { from: 'proxy', to: 'query1', delay: 30, drawDuration: 14 },
   { from: 'proxy', to: 'query2', delay: 36, drawDuration: 14 },
@@ -108,16 +142,30 @@ const edges: GraphEdgeDef[] = [
 ];
 
 const HeaderBadge: React.FC<{ x: number; color: string; label: string }> = ({
-  x, color, label,
+  x,
+  color,
+  label,
 }) => (
   <>
     <rect
-      x={x - 70} y={4} width={140} height={30} rx={6}
-      fill={`${color}18`} stroke={`${color}55`} strokeWidth={1.5}
+      x={x - 70}
+      y={4}
+      width={140}
+      height={30}
+      rx={6}
+      fill={`${color}18`}
+      stroke={`${color}55`}
+      strokeWidth={1.5}
     />
     <text
-      x={x} y={19} textAnchor="middle" dominantBaseline="middle"
-      fontSize={17} fontWeight={800} fill={color} fontFamily={GRAPH_MONO}
+      x={x}
+      y={19}
+      textAnchor="middle"
+      dominantBaseline="middle"
+      fontSize={17}
+      fontWeight={800}
+      fill={color}
+      fontFamily={GRAPH_MONO}
     >
       {label}
     </text>

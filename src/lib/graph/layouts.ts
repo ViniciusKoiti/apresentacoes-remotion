@@ -17,7 +17,7 @@ import type { Point } from './types';
  */
 export function ringLayout(
   count: number,
-  opts: { cx: number; cy: number; r: number; startAngle?: number }
+  opts: { cx: number; cy: number; r: number; startAngle?: number },
 ): Point[] {
   const { cx, cy, r, startAngle = -90 } = opts;
   return Array.from({ length: count }, (_, i) => {
@@ -48,7 +48,10 @@ export function columnsLayout(opts: {
   const column = (count: number, x: number): Point[] =>
     Array.from({ length: count }, (_, i) => ({
       x,
-      y: count === 1 ? (topY + bottomY) / 2 : topY + (i / (count - 1)) * (bottomY - topY),
+      y:
+        count === 1
+          ? (topY + bottomY) / 2
+          : topY + (i / (count - 1)) * (bottomY - topY),
     }));
   return { left: column(leftCount, leftX), right: column(rightCount, rightX) };
 }

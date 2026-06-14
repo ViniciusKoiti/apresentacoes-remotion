@@ -23,7 +23,7 @@ export function useCountUp(
   delay: number,
   duration: number,
   from: number,
-  to: number
+  to: number,
 ): number {
   const frame = useCurrentFrame();
   return Math.round(
@@ -31,6 +31,6 @@ export function useCountUp(
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
       easing: Easing.out(Easing.cubic),
-    })
+    }),
   );
 }

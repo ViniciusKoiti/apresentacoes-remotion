@@ -8,8 +8,10 @@
 import { spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { DatabaseDef } from '../data/databases';
 
-const FONT = 'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
-const MONO = '"SF Mono", "Fira Code", "Cascadia Code", "Courier New", monospace';
+const FONT =
+  'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
+const MONO =
+  '"SF Mono", "Fira Code", "Cascadia Code", "Courier New", monospace';
 const BG = '#1b1f2a';
 const TEXT_PRIMARY = '#f5f7fa';
 const TEXT_SECONDARY = '#aab2c0';
@@ -39,7 +41,12 @@ interface Props {
  * import { databases } from '../../lib/data/databases';
  * <DatabaseCapCard db={databases[0]} delay={8} width={460} />
  */
-export const DatabaseCapCard: React.FC<Props> = ({ db, delay = 0, width = 460, horizontal = false }) => {
+export const DatabaseCapCard: React.FC<Props> = ({
+  db,
+  delay = 0,
+  width = 460,
+  horizontal = false,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -110,7 +117,14 @@ export const DatabaseCapCard: React.FC<Props> = ({ db, delay = 0, width = 460, h
             {db.Icon ? (
               <db.Icon size={30} color={db.color} />
             ) : (
-              <span style={{ fontSize: 16, fontWeight: 800, color: db.color, fontFamily: FONT }}>
+              <span
+                style={{
+                  fontSize: 16,
+                  fontWeight: 800,
+                  color: db.color,
+                  fontFamily: FONT,
+                }}
+              >
                 {db.abbr}
               </span>
             )}
@@ -166,7 +180,14 @@ export const DatabaseCapCard: React.FC<Props> = ({ db, delay = 0, width = 460, h
             position: 'relative',
           }}
         >
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 3 }}>
+          <div
+            style={{
+              flex: 1,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 3,
+            }}
+          >
             <span
               style={{
                 fontSize: 12,
@@ -192,7 +213,14 @@ export const DatabaseCapCard: React.FC<Props> = ({ db, delay = 0, width = 460, h
             </span>
           </div>
 
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 3 }}>
+          <div
+            style={{
+              flex: 1,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 3,
+            }}
+          >
             <span
               style={{
                 fontSize: 12,
@@ -331,7 +359,14 @@ export const DatabaseCapCard: React.FC<Props> = ({ db, delay = 0, width = 460, h
       />
 
       {/* Garante */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 4, position: 'relative' }}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 4,
+          position: 'relative',
+        }}
+      >
         <span
           style={{
             fontSize: 14,
@@ -358,7 +393,14 @@ export const DatabaseCapCard: React.FC<Props> = ({ db, delay = 0, width = 460, h
       </div>
 
       {/* Sacrifica */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 4, position: 'relative' }}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 4,
+          position: 'relative',
+        }}
+      >
         <span
           style={{
             fontSize: 14,

@@ -17,12 +17,12 @@ import { Scene6Conclusion } from './scenes/Scene6Conclusion';
 //   payoff       630–779  trade-off decisivo (ToolCards)
 //   cta          780–899  pergunta de 2 lados + fade pro loop
 const SCENES = [
-  { id: 'hook',         durationSec: 4, component: <Scene1Hook /> },
+  { id: 'hook', durationSec: 4, component: <Scene1Hook /> },
   { id: 'architecture', durationSec: 6, component: <Scene2Architecture /> },
-  { id: 'query',        durationSec: 5, component: <Scene3Query /> },
-  { id: 'scale',        durationSec: 6, component: <Scene4Scale /> },
-  { id: 'payoff',       durationSec: 5, component: <Scene5Tradeoff /> },
-  { id: 'cta',          durationSec: 4, component: <Scene6Conclusion /> },
+  { id: 'query', durationSec: 5, component: <Scene3Query /> },
+  { id: 'scale', durationSec: 6, component: <Scene4Scale /> },
+  { id: 'payoff', durationSec: 5, component: <Scene5Tradeoff /> },
+  { id: 'cta', durationSec: 4, component: <Scene6Conclusion /> },
 ];
 
 interface Props {

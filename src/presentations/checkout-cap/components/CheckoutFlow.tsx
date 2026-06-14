@@ -15,31 +15,24 @@ export const CheckoutFlow: React.FC = () => {
   });
 
   // Click dip at frame 20: scale briefly drops to 0.95
-  const clickScale = 1 - interpolate(
-    Math.max(0, frame - 20),
-    [0, 3, 7],
-    [0, 0.05, 0],
-    { extrapolateRight: 'clamp' }
-  );
+  const clickScale =
+    1 -
+    interpolate(Math.max(0, frame - 20), [0, 3, 7], [0, 0.05, 0], {
+      extrapolateRight: 'clamp',
+    });
 
-  const arrowOpacity = interpolate(
-    Math.max(0, frame - 20),
-    [0, 14],
-    [0, 1],
-    { extrapolateRight: 'clamp' }
-  );
+  const arrowOpacity = interpolate(Math.max(0, frame - 20), [0, 14], [0, 1], {
+    extrapolateRight: 'clamp',
+  });
 
-  const breakOpacity = interpolate(
-    Math.max(0, frame - 40),
-    [0, 14],
-    [0, 1],
-    { extrapolateRight: 'clamp' }
-  );
+  const breakOpacity = interpolate(Math.max(0, frame - 40), [0, 14], [0, 1], {
+    extrapolateRight: 'clamp',
+  });
   const breakTranslateY = interpolate(
     Math.max(0, frame - 40),
     [0, 14],
     [16, 0],
-    { extrapolateRight: 'clamp' }
+    { extrapolateRight: 'clamp' },
   );
 
   return (
@@ -64,7 +57,11 @@ export const CheckoutFlow: React.FC = () => {
       >
         {/* Pagar button */}
         <div style={{ transform: `scale(${clickScale})` }}>
-          <AnimatedCard delay={0} width={260} accentColor={theme.colors.consistency}>
+          <AnimatedCard
+            delay={0}
+            width={260}
+            accentColor={theme.colors.consistency}
+          >
             <div
               style={{
                 display: 'flex',
@@ -114,7 +111,7 @@ export const CheckoutFlow: React.FC = () => {
         {/* Gateway badge */}
         <div style={{ opacity: arrowOpacity }}>
           <CodeBadge
-            value='gateway: autorizado ✓'
+            value="gateway: autorizado ✓"
             color={theme.colors.success}
             fontSize={24}
             delay={0}

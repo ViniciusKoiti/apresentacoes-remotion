@@ -1,5 +1,10 @@
 import { AbsoluteFill } from 'remotion';
-import { SequenceBuilder, LocaleProvider, DEFAULT_LOCALE, type Locale } from '../../lib';
+import {
+  SequenceBuilder,
+  LocaleProvider,
+  DEFAULT_LOCALE,
+  type Locale,
+} from '../../lib';
 import { dictionaries } from './i18n';
 import { theme } from './theme';
 import { AudioTrack } from './AudioTrack';
@@ -11,12 +16,12 @@ import { Scene5Tradeoff } from './scenes/Scene5Tradeoff';
 import { Scene6Cta } from './scenes/Scene6Cta';
 
 const SCENES = [
-  { id: 'hook',       durationSec: 3, component: <Scene1Hook /> },
+  { id: 'hook', durationSec: 3, component: <Scene1Hook /> },
   { id: 'embeddings', durationSec: 5, component: <Scene2Embeddings /> },
   { id: 'bruteforce', durationSec: 6, component: <Scene3BruteForce /> },
-  { id: 'hnsw',       durationSec: 6, component: <Scene4Hnsw /> },
-  { id: 'tradeoff',   durationSec: 5, component: <Scene5Tradeoff /> },
-  { id: 'cta',        durationSec: 2, component: <Scene6Cta /> },
+  { id: 'hnsw', durationSec: 6, component: <Scene4Hnsw /> },
+  { id: 'tradeoff', durationSec: 5, component: <Scene5Tradeoff /> },
+  { id: 'cta', durationSec: 2, component: <Scene6Cta /> },
 ];
 
 interface Props {

@@ -13,7 +13,9 @@ interface Props {
   breakDelay?: number;
 }
 
-export const NetworkPartitionLegacy: React.FC<Props> = ({ breakDelay = 20 }) => {
+export const NetworkPartitionLegacy: React.FC<Props> = ({
+  breakDelay = 20,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -28,16 +30,14 @@ export const NetworkPartitionLegacy: React.FC<Props> = ({ breakDelay = 20 }) => 
     Math.max(0, frame - breakDelay),
     [0, 25],
     [0, 1],
-    { extrapolateRight: 'clamp' }
+    { extrapolateRight: 'clamp' },
   );
 
-  const shakeX = breakProgress > 0.5
-    ? interpolate(
-        frame % 8,
-        [0, 2, 4, 6, 8],
-        [-3, 3, -2, 2, 0]
-      ) * (1 - breakProgress)
-    : 0;
+  const shakeX =
+    breakProgress > 0.5
+      ? interpolate(frame % 8, [0, 2, 4, 6, 8], [-3, 3, -2, 2, 0]) *
+        (1 - breakProgress)
+      : 0;
 
   const leftX = 150;
   const rightX = W - 150;
@@ -55,7 +55,7 @@ export const NetworkPartitionLegacy: React.FC<Props> = ({ breakDelay = 20 }) => 
     Math.max(0, frame - breakDelay - 10),
     [0, 20],
     [0, 1],
-    { extrapolateRight: 'clamp' }
+    { extrapolateRight: 'clamp' },
   );
 
   return (
@@ -123,7 +123,10 @@ export const NetworkPartitionLegacy: React.FC<Props> = ({ breakDelay = 20 }) => 
       )}
 
       {/* Left node */}
-      <g transform={`translate(${leftX + shakeX}, ${centerY})`} opacity={nodeProgress}>
+      <g
+        transform={`translate(${leftX + shakeX}, ${centerY})`}
+        opacity={nodeProgress}
+      >
         <circle
           r={R}
           fill={theme.colors.nodeBg}
@@ -144,22 +147,41 @@ export const NetworkPartitionLegacy: React.FC<Props> = ({ breakDelay = 20 }) => 
 
         {/* Data chip - PAGO */}
         <g opacity={dataOpacity} transform={`translate(0, ${R + 26})`}>
-          <rect x={-90} y={-18} width={180} height={36} rx={8}
-            fill={theme.colors.nodeBg} stroke={theme.colors.success} strokeWidth={1.5} />
-          <text y={1} textAnchor="middle" dominantBaseline="middle"
-            fontSize={17} fontWeight={700} fill={theme.colors.success}
-            fontFamily={theme.font}>
+          <rect
+            x={-90}
+            y={-18}
+            width={180}
+            height={36}
+            rx={8}
+            fill={theme.colors.nodeBg}
+            stroke={theme.colors.success}
+            strokeWidth={1.5}
+          />
+          <text
+            y={1}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            fontSize={17}
+            fontWeight={700}
+            fill={theme.colors.success}
+            fontFamily={theme.font}
+          >
             status = "PAGO"
           </text>
         </g>
       </g>
 
       {/* Right node */}
-      <g transform={`translate(${rightX - shakeX * 0.5}, ${centerY})`} opacity={nodeProgress}>
+      <g
+        transform={`translate(${rightX - shakeX * 0.5}, ${centerY})`}
+        opacity={nodeProgress}
+      >
         <circle
           r={R}
           fill={theme.colors.nodeBg}
-          stroke={breakProgress > 0.5 ? theme.colors.danger : theme.colors.nodeBorder}
+          stroke={
+            breakProgress > 0.5 ? theme.colors.danger : theme.colors.nodeBorder
+          }
           strokeWidth={breakProgress > 0.5 ? 2 : 1.5}
         />
         <text
@@ -176,14 +198,33 @@ export const NetworkPartitionLegacy: React.FC<Props> = ({ breakDelay = 20 }) => 
 
         {/* Data chip - CANCELADO */}
         <g opacity={dataOpacity} transform={`translate(0, ${R + 26})`}>
-          <rect x={-112} y={-18} width={224} height={36} rx={8}
+          <rect
+            x={-112}
+            y={-18}
+            width={224}
+            height={36}
+            rx={8}
             fill={theme.colors.nodeBg}
-            stroke={breakProgress > 0.5 ? theme.colors.danger : theme.colors.nodeBorder}
-            strokeWidth={1.5} />
-          <text y={1} textAnchor="middle" dominantBaseline="middle"
-            fontSize={17} fontWeight={700}
-            fill={breakProgress > 0.5 ? theme.colors.danger : theme.colors.textSecondary}
-            fontFamily={theme.font}>
+            stroke={
+              breakProgress > 0.5
+                ? theme.colors.danger
+                : theme.colors.nodeBorder
+            }
+            strokeWidth={1.5}
+          />
+          <text
+            y={1}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            fontSize={17}
+            fontWeight={700}
+            fill={
+              breakProgress > 0.5
+                ? theme.colors.danger
+                : theme.colors.textSecondary
+            }
+            fontFamily={theme.font}
+          >
             status = "CANCELADO"
           </text>
         </g>

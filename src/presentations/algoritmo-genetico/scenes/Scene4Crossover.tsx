@@ -7,7 +7,10 @@ import { SceneLayout, CaptionText, Chromosome } from '../../../lib';
 import { theme } from '../theme';
 import { PARENT_A, PARENT_B, CHILD } from '../data';
 
-const Connector: React.FC<{ symbol: string; delay: number }> = ({ symbol, delay }) => {
+const Connector: React.FC<{ symbol: string; delay: number }> = ({
+  symbol,
+  delay,
+}) => {
   const frame = useCurrentFrame();
   const opacity = interpolate(frame, [delay, delay + 12], [0, 1], {
     extrapolateLeft: 'clamp',

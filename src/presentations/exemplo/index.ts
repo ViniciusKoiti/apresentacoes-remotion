@@ -1,7 +1,7 @@
-export { ExemploPresentation } from "./Composition";
+export { ExemploPresentation } from './Composition';
 
 export const exemploMeta = {
-  id: "Exemplo",
+  id: 'Exemplo',
   fps: 30,
   durationInFrames: 150,
   width: 1920,

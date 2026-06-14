@@ -7,7 +7,8 @@ interface Props {
   large?: boolean;
 }
 
-const FONT = 'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
+const FONT =
+  'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
 const BG = '#1e2535';
 
 export const WALFlow: React.FC<Props> = ({ delay = 0, large = false }) => {
@@ -28,19 +29,16 @@ export const WALFlow: React.FC<Props> = ({ delay = 0, large = false }) => {
   const arrowOpacity = (d: number) =>
     interpolate(frame, [d, d + 10], [0, 1], { extrapolateRight: 'clamp' });
 
-  const pulseOpacity = interpolate(
-    frame % 40,
-    [0, 20, 40],
-    [0.65, 1, 0.65],
-    { extrapolateRight: 'clamp' }
-  );
+  const pulseOpacity = interpolate(frame % 40, [0, 20, 40], [0.65, 1, 0.65], {
+    extrapolateRight: 'clamp',
+  });
 
   const block = (
     label: string,
     color: string,
     progress: number,
     sublabel?: string,
-    pulse = false
+    pulse = false,
   ) => (
     <div
       style={{
@@ -62,10 +60,26 @@ export const WALFlow: React.FC<Props> = ({ delay = 0, large = false }) => {
           boxShadow: `0 0 16px ${color}18`,
         }}
       >
-        <span style={{ fontSize: labelSize, fontWeight: 700, color, fontFamily: FONT }}>{label}</span>
+        <span
+          style={{
+            fontSize: labelSize,
+            fontWeight: 700,
+            color,
+            fontFamily: FONT,
+          }}
+        >
+          {label}
+        </span>
       </div>
       {sublabel && (
-        <span style={{ fontSize: subSize, color: '#aab2c0', fontFamily: FONT, marginLeft: 4 }}>
+        <span
+          style={{
+            fontSize: subSize,
+            color: '#aab2c0',
+            fontFamily: FONT,
+            marginLeft: 4,
+          }}
+        >
           {sublabel}
         </span>
       )}
@@ -73,13 +87,27 @@ export const WALFlow: React.FC<Props> = ({ delay = 0, large = false }) => {
   );
 
   const arrow = (d: number) => (
-    <span style={{ fontSize: arrowSize, color: '#aab2c0', opacity: arrowOpacity(d), marginLeft: 14 }}>
+    <span
+      style={{
+        fontSize: arrowSize,
+        color: '#aab2c0',
+        opacity: arrowOpacity(d),
+        marginLeft: 14,
+      }}
+    >
       ↓
     </span>
   );
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap }}>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'flex-start',
+        gap,
+      }}
+    >
       {block('Write', '#f5f7fa', p0)}
       {arrow(delay + 8)}
       {block('WAL Log', '#34d399', p1, 'gravado antes do dado', true)}

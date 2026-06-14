@@ -1,4 +1,11 @@
-import { SceneLayout, CaptionText, CodeBadge, useCountUp, useLocale, INTL_LOCALE } from '../../../lib';
+import {
+  SceneLayout,
+  CaptionText,
+  CodeBadge,
+  useCountUp,
+  useLocale,
+  INTL_LOCALE,
+} from '../../../lib';
 import { BruteForceGraph } from '../components/BruteForceGraph';
 import { useStrings } from '../i18n';
 import { theme } from '../theme';

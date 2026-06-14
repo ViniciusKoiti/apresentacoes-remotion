@@ -14,8 +14,8 @@ export const theme = {
 
     // Gene correto (alvo) e destaque de elite/seleção
     correct: '#34d399', // verde — gene certo
-    elite: '#34d399',   // glow nos selecionados (mesmo verde: "os bons")
-    danger: '#f87171',  // vermelho — força bruta / dor
+    elite: '#34d399', // glow nos selecionados (mesmo verde: "os bons")
+    danger: '#f87171', // vermelho — força bruta / dor
 
     // Alelos "errados" — paleta de genes fora do alvo
     geneRed: '#f87171',

@@ -71,7 +71,7 @@ export const CapTriangle: React.FC = () => {
           Math.max(0, frame - v.delay),
           [0, 18],
           [0, 1],
-          { extrapolateRight: 'clamp' }
+          { extrapolateRight: 'clamp' },
         );
 
         return (
@@ -125,7 +125,9 @@ export const CapTriangle: React.FC = () => {
         fontWeight={500}
         fill={theme.colors.textSecondary}
         fontFamily={theme.font}
-        opacity={interpolate(frame, [30, 50], [0, 1], { extrapolateRight: 'clamp' })}
+        opacity={interpolate(frame, [30, 50], [0, 1], {
+          extrapolateRight: 'clamp',
+        })}
       >
         Escolha 2 em momentos de falha
       </text>

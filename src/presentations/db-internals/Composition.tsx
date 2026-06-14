@@ -20,12 +20,12 @@ import { Scene6Conclusion } from './scenes/Scene6Conclusion';
 //   Total: 30s = 900 frames
 
 const SCENES = [
-  { id: 'overview',    durationSec: 4,   component: <SceneAcidOverview /> },
-  { id: 'atomicity',   durationSec: 5.5, component: <SceneAtomicity /> },
+  { id: 'overview', durationSec: 4, component: <SceneAcidOverview /> },
+  { id: 'atomicity', durationSec: 5.5, component: <SceneAtomicity /> },
   { id: 'consistency', durationSec: 5.5, component: <SceneConsistency /> },
-  { id: 'isolation',   durationSec: 5.5, component: <SceneIsolation /> },
-  { id: 'durability',  durationSec: 5.5, component: <SceneDurability /> },
-  { id: 'conclusion',  durationSec: 4,   component: <Scene6Conclusion /> },
+  { id: 'isolation', durationSec: 5.5, component: <SceneIsolation /> },
+  { id: 'durability', durationSec: 5.5, component: <SceneDurability /> },
+  { id: 'conclusion', durationSec: 4, component: <Scene6Conclusion /> },
 ];
 
 export const DbInternalsVideo: React.FC = () => {

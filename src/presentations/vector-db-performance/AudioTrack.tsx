@@ -43,12 +43,9 @@ export const AudioTrack: React.FC<Props> = ({ music = true }) => {
             src={staticFile('music/vector-db-performance/tension.mp3')}
             startFrom={240}
             volume={(f) =>
-              interpolate(
-                f,
-                [0, 12, 396, 419],
-                [0, 1.0, 1.0, 0.12],
-                { extrapolateRight: 'clamp' }
-              )
+              interpolate(f, [0, 12, 396, 419], [0, 1.0, 1.0, 0.12], {
+                extrapolateRight: 'clamp',
+              })
             }
           />
         </Sequence>
@@ -65,7 +62,7 @@ export const AudioTrack: React.FC<Props> = ({ music = true }) => {
                 f,
                 [0, 57, 125, 160, 350, 389],
                 [0.7, 0.5, 0.5, 0.7, 0.7, 0],
-                { extrapolateRight: 'clamp' }
+                { extrapolateRight: 'clamp' },
               )
             }
           />

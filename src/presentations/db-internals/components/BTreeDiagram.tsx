@@ -8,8 +8,10 @@ interface Props {
   large?: boolean;
 }
 
-const FONT = 'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
-const MONO = '"SF Mono", "Fira Code", "Cascadia Code", "Courier New", monospace';
+const FONT =
+  'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
+const MONO =
+  '"SF Mono", "Fira Code", "Cascadia Code", "Courier New", monospace';
 const NODE_BG = '#1e2535';
 const NODE_BORDER = 'rgba(255,255,255,0.15)';
 const TEXT = '#f5f7fa';
@@ -53,7 +55,11 @@ function TreeNode({ x, y, width, height, keys, color, progress }: NodeProps) {
   );
 }
 
-export const BTreeDiagram: React.FC<Props> = ({ delay = 0, highlight, large = false }) => {
+export const BTreeDiagram: React.FC<Props> = ({
+  delay = 0,
+  highlight,
+  large = false,
+}) => {
   const frame = useCurrentFrame();
 
   // Stagger delays for levels: root=delay, level2=delay+12, leaves=delay+24
@@ -76,7 +82,7 @@ export const BTreeDiagram: React.FC<Props> = ({ delay = 0, highlight, large = fa
     frame,
     [lineStartFrame, lineStartFrame + 30],
     [0, 1],
-    { extrapolateRight: 'clamp' }
+    { extrapolateRight: 'clamp' },
   );
 
   // Node split animation for "write" mode
@@ -85,7 +91,7 @@ export const BTreeDiagram: React.FC<Props> = ({ delay = 0, highlight, large = fa
     frame,
     [splitFrame, splitFrame + 20],
     [0, 1],
-    { extrapolateRight: 'clamp' }
+    { extrapolateRight: 'clamp' },
   );
 
   // Fixed coordinate system; SVG element scales via viewBox
@@ -110,13 +116,31 @@ export const BTreeDiagram: React.FC<Props> = ({ delay = 0, highlight, large = fa
   const pathX3 = VW / 2 + 150;
   const pathY3 = leafY;
 
-  const lineY = interpolate(lineProgress, [0, 0.5, 1], [pathY1, pathY2, pathY3]);
-  const lineX = interpolate(lineProgress, [0, 0.5, 1], [pathX1, pathX2, pathX3]);
+  const lineY = interpolate(
+    lineProgress,
+    [0, 0.5, 1],
+    [pathY1, pathY2, pathY3],
+  );
+  const lineX = interpolate(
+    lineProgress,
+    [0, 0.5, 1],
+    [pathX1, pathX2, pathX3],
+  );
 
-  const labelText = highlight === 'read' ? 'O(log n) — leitura consistente' : 'insert in-place — rebalanceia';
+  const labelText =
+    highlight === 'read'
+      ? 'O(log n) — leitura consistente'
+      : 'insert in-place — rebalanceia';
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: 10,
+      }}
+    >
       <svg
         width={renderW}
         height={renderH}
@@ -124,40 +148,131 @@ export const BTreeDiagram: React.FC<Props> = ({ delay = 0, highlight, large = fa
         style={{ overflow: 'visible' }}
       >
         {/* Connector lines - level 1 to 2 */}
-        <line x1={VW / 2} y1={rootY + 18} x2={VW / 2 - 110} y2={level2Y - 18}
-          stroke={NODE_BORDER} strokeWidth={1.5} opacity={level2Progresses[0]} />
-        <line x1={VW / 2} y1={rootY + 18} x2={VW / 2} y2={level2Y - 18}
-          stroke={NODE_BORDER} strokeWidth={1.5} opacity={level2Progresses[1]} />
-        <line x1={VW / 2} y1={rootY + 18} x2={VW / 2 + 110} y2={level2Y - 18}
-          stroke={NODE_BORDER} strokeWidth={1.5} opacity={level2Progresses[2]} />
+        <line
+          x1={VW / 2}
+          y1={rootY + 18}
+          x2={VW / 2 - 110}
+          y2={level2Y - 18}
+          stroke={NODE_BORDER}
+          strokeWidth={1.5}
+          opacity={level2Progresses[0]}
+        />
+        <line
+          x1={VW / 2}
+          y1={rootY + 18}
+          x2={VW / 2}
+          y2={level2Y - 18}
+          stroke={NODE_BORDER}
+          strokeWidth={1.5}
+          opacity={level2Progresses[1]}
+        />
+        <line
+          x1={VW / 2}
+          y1={rootY + 18}
+          x2={VW / 2 + 110}
+          y2={level2Y - 18}
+          stroke={NODE_BORDER}
+          strokeWidth={1.5}
+          opacity={level2Progresses[2]}
+        />
 
         {/* Connector lines - level 2 to leaves */}
-        <line x1={VW / 2 - 110} y1={level2Y + 18} x2={VW / 2 - 150} y2={leafY - 18}
-          stroke={NODE_BORDER} strokeWidth={1.5} opacity={leafProgresses[0]} />
-        <line x1={VW / 2 - 110} y1={level2Y + 18} x2={VW / 2 - 50} y2={leafY - 18}
-          stroke={NODE_BORDER} strokeWidth={1.5} opacity={leafProgresses[1]} />
-        <line x1={VW / 2 + 110} y1={level2Y + 18} x2={VW / 2 + 50} y2={leafY - 18}
-          stroke={NODE_BORDER} strokeWidth={1.5} opacity={leafProgresses[2]} />
-        <line x1={VW / 2 + 110} y1={level2Y + 18} x2={VW / 2 + 150} y2={leafY - 18}
-          stroke={NODE_BORDER} strokeWidth={1.5} opacity={leafProgresses[3]} />
+        <line
+          x1={VW / 2 - 110}
+          y1={level2Y + 18}
+          x2={VW / 2 - 150}
+          y2={leafY - 18}
+          stroke={NODE_BORDER}
+          strokeWidth={1.5}
+          opacity={leafProgresses[0]}
+        />
+        <line
+          x1={VW / 2 - 110}
+          y1={level2Y + 18}
+          x2={VW / 2 - 50}
+          y2={leafY - 18}
+          stroke={NODE_BORDER}
+          strokeWidth={1.5}
+          opacity={leafProgresses[1]}
+        />
+        <line
+          x1={VW / 2 + 110}
+          y1={level2Y + 18}
+          x2={VW / 2 + 50}
+          y2={leafY - 18}
+          stroke={NODE_BORDER}
+          strokeWidth={1.5}
+          opacity={leafProgresses[2]}
+        />
+        <line
+          x1={VW / 2 + 110}
+          y1={level2Y + 18}
+          x2={VW / 2 + 150}
+          y2={leafY - 18}
+          stroke={NODE_BORDER}
+          strokeWidth={1.5}
+          opacity={leafProgresses[3]}
+        />
 
         {/* Root */}
-        <TreeNode x={VW / 2} y={rootY} width={100} height={36} keys="30 | 60"
-          color={nodeColor} progress={rootProgress} />
+        <TreeNode
+          x={VW / 2}
+          y={rootY}
+          width={100}
+          height={36}
+          keys="30 | 60"
+          color={nodeColor}
+          progress={rootProgress}
+        />
 
         {/* Level 2 */}
-        <TreeNode x={VW / 2 - 110} y={level2Y} width={88} height={34} keys="10,20"
-          color={nodeColor} progress={level2Progresses[0]} />
-        <TreeNode x={VW / 2} y={level2Y} width={88} height={34} keys="40,50"
-          color={nodeColor} progress={level2Progresses[1]} />
-        <TreeNode x={VW / 2 + 110} y={level2Y} width={88} height={34} keys="70,80"
-          color={nodeColor} progress={level2Progresses[2]} />
+        <TreeNode
+          x={VW / 2 - 110}
+          y={level2Y}
+          width={88}
+          height={34}
+          keys="10,20"
+          color={nodeColor}
+          progress={level2Progresses[0]}
+        />
+        <TreeNode
+          x={VW / 2}
+          y={level2Y}
+          width={88}
+          height={34}
+          keys="40,50"
+          color={nodeColor}
+          progress={level2Progresses[1]}
+        />
+        <TreeNode
+          x={VW / 2 + 110}
+          y={level2Y}
+          width={88}
+          height={34}
+          keys="70,80"
+          color={nodeColor}
+          progress={level2Progresses[2]}
+        />
 
         {/* Leaves */}
-        <TreeNode x={VW / 2 - 150} y={leafY} width={80} height={32} keys="id=1"
-          color={nodeColor} progress={leafProgresses[0]} />
-        <TreeNode x={VW / 2 - 50} y={leafY} width={80} height={32} keys="id=3"
-          color={nodeColor} progress={leafProgresses[1]} />
+        <TreeNode
+          x={VW / 2 - 150}
+          y={leafY}
+          width={80}
+          height={32}
+          keys="id=1"
+          color={nodeColor}
+          progress={leafProgresses[0]}
+        />
+        <TreeNode
+          x={VW / 2 - 50}
+          y={leafY}
+          width={80}
+          height={32}
+          keys="id=3"
+          color={nodeColor}
+          progress={leafProgresses[1]}
+        />
 
         {/* Write mode: split animation */}
         {highlight === 'write' ? (
@@ -183,10 +298,24 @@ export const BTreeDiagram: React.FC<Props> = ({ delay = 0, highlight, large = fa
           </>
         ) : (
           <>
-            <TreeNode x={VW / 2 + 50} y={leafY} width={80} height={32} keys="id=7"
-              color={nodeColor} progress={leafProgresses[2]} />
-            <TreeNode x={VW / 2 + 150} y={leafY} width={80} height={32} keys="id=9"
-              color={nodeColor} progress={leafProgresses[3]} />
+            <TreeNode
+              x={VW / 2 + 50}
+              y={leafY}
+              width={80}
+              height={32}
+              keys="id=7"
+              color={nodeColor}
+              progress={leafProgresses[2]}
+            />
+            <TreeNode
+              x={VW / 2 + 150}
+              y={leafY}
+              width={80}
+              height={32}
+              keys="id=9"
+              color={nodeColor}
+              progress={leafProgresses[3]}
+            />
           </>
         )}
 
@@ -199,8 +328,10 @@ export const BTreeDiagram: React.FC<Props> = ({ delay = 0, highlight, large = fa
           opacity={lineProgress > 0 ? 0.9 : 0}
         />
         <line
-          x1={pathX1} y1={pathY1}
-          x2={lineX} y2={lineY}
+          x1={pathX1}
+          y1={pathY1}
+          x2={lineX}
+          y2={lineY}
           stroke={highlightColor}
           strokeWidth={2}
           strokeDasharray="4 3"
@@ -213,7 +344,9 @@ export const BTreeDiagram: React.FC<Props> = ({ delay = 0, highlight, large = fa
           fontSize: 18,
           color: '#aab2c0',
           fontFamily: FONT,
-          opacity: interpolate(frame, [delay + 50, delay + 65], [0, 1], { extrapolateRight: 'clamp' }),
+          opacity: interpolate(frame, [delay + 50, delay + 65], [0, 1], {
+            extrapolateRight: 'clamp',
+          }),
         }}
       >
         {labelText}

@@ -33,7 +33,11 @@ export * from './graph';
 
 // Complexity kit — gráficos animados de comparação Big-O
 export { ComplexityChart } from './complexity';
-export type { ComplexityChartProps, CurveDef, ComplexityKey } from './complexity';
+export type {
+  ComplexityChartProps,
+  CurveDef,
+  ComplexityKey,
+} from './complexity';
 
 // Charts kit — gráficos de barras animados
 export { BarChart } from './charts';

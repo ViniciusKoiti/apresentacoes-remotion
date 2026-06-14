@@ -31,7 +31,7 @@ const DEFAULT_CONFIG: SpringConfig = {
  */
 export function useSpringIn(
   delay = 0,
-  config: Partial<SpringConfig> = {}
+  config: Partial<SpringConfig> = {},
 ): number {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();

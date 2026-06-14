@@ -12,7 +12,14 @@ export const Scene1Intro: React.FC = () => {
           delayIn={0}
         />
       </div>
-      <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div
+        style={{
+          flex: 1,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
         <DatabaseIconCloud startDelay={14} size="normal" />
       </div>
     </SceneLayout>

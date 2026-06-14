@@ -55,8 +55,14 @@ export const GraphEdge: React.FC<GraphEdgeProps> = ({
   const uy = dy / len;
 
   // Pontas aparadas pela borda dos nós (+2px de respiro)
-  const p0: Point = { x: from.x + ux * (trimStart + 2), y: from.y + uy * (trimStart + 2) };
-  const p1: Point = { x: to.x - ux * (trimEnd + 2), y: to.y - uy * (trimEnd + 2) };
+  const p0: Point = {
+    x: from.x + ux * (trimStart + 2),
+    y: from.y + uy * (trimStart + 2),
+  };
+  const p1: Point = {
+    x: to.x - ux * (trimEnd + 2),
+    y: to.y - uy * (trimEnd + 2),
+  };
   const mid: Point = { x: (p0.x + p1.x) / 2, y: (p0.y + p1.y) / 2 };
   const ctrl: Point = { x: mid.x - uy * curve, y: mid.y + ux * curve };
   const apex = pointOnQuadratic(p0, ctrl, p1, 0.5);
@@ -67,11 +73,16 @@ export const GraphEdge: React.FC<GraphEdgeProps> = ({
       ? `M ${p0.x} ${p0.y} Q ${ctrl.x} ${ctrl.y} ${p1.x} ${p1.y}`
       : `M ${p0.x} ${p0.y} L ${p1.x} ${p1.y}`;
 
-  const drawProgress = interpolate(frame, [delay, delay + drawDuration], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-    easing: Easing.out(Easing.cubic),
-  });
+  const drawProgress = interpolate(
+    frame,
+    [delay, delay + drawDuration],
+    [0, 1],
+    {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: Easing.out(Easing.cubic),
+    },
+  );
 
   const breakProgress =
     breakAt !== undefined
@@ -123,7 +134,9 @@ export const GraphEdge: React.FC<GraphEdgeProps> = ({
       {packetFlowOpacity > 0 &&
         Array.from({ length: packetCount }, (_, i) => {
           const t =
-            (((frame - packetStart) / packetDuration + i / packetCount) % 1 + 1) % 1;
+            ((((frame - packetStart) / packetDuration + i / packetCount) % 1) +
+              1) %
+            1;
           const pos = pointOnQuadratic(p0, ctrl, p1, t);
           // Fade nas pontas para o pacote não "pipocar" sobre os nós
           const edgeFade = Math.min(1, Math.sin(Math.PI * t) * 1.6);
@@ -143,10 +156,24 @@ export const GraphEdge: React.FC<GraphEdgeProps> = ({
       {breakAt !== undefined && breakMark && breakProgress > 0.05 && (
         <g opacity={markOpacity}>
           <g transform={`translate(${apex.x}, ${apex.y}) rotate(${angleDeg})`}>
-            <line x1={-36} y1={-20} x2={-8} y2={20}
-              stroke={ruptureColor} strokeWidth={3} strokeLinecap="round" />
-            <line x1={8} y1={-20} x2={36} y2={20}
-              stroke={ruptureColor} strokeWidth={3} strokeLinecap="round" />
+            <line
+              x1={-36}
+              y1={-20}
+              x2={-8}
+              y2={20}
+              stroke={ruptureColor}
+              strokeWidth={3}
+              strokeLinecap="round"
+            />
+            <line
+              x1={8}
+              y1={-20}
+              x2={36}
+              y2={20}
+              stroke={ruptureColor}
+              strokeWidth={3}
+              strokeLinecap="round"
+            />
           </g>
           {breakLabel && (
             <text

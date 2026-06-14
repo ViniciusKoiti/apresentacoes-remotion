@@ -64,7 +64,7 @@ export const AnimatedGraph: React.FC<AnimatedGraphProps> = ({
         const to = byId.get(edge.to);
         if (!from || !to) {
           throw new Error(
-            `AnimatedGraph: aresta ${edge.from}→${edge.to} referencia nó inexistente`
+            `AnimatedGraph: aresta ${edge.from}→${edge.to} referencia nó inexistente`,
           );
         }
         return (

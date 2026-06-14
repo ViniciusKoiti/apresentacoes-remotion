@@ -36,9 +36,9 @@ export const AudioTrack: React.FC = () => {
         volume={(frame) =>
           interpolate(
             frame,
-            [0,  30, 120, 390, 540, 860, 900],
-            [0, 0.45, 0.65, 0.65, 0.48, 0.48,  0],
-            { extrapolateRight: 'clamp' }
+            [0, 30, 120, 390, 540, 860, 900],
+            [0, 0.45, 0.65, 0.65, 0.48, 0.48, 0],
+            { extrapolateRight: 'clamp' },
           )
         }
       />

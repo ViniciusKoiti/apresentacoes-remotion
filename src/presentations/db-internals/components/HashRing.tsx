@@ -7,7 +7,8 @@ interface Props {
   large?: boolean;
 }
 
-const FONT = 'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
+const FONT =
+  'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
 const NODE_COLORS = ['#38bdf8', '#34d399', '#a78bfa', '#fbbf24', '#f87171'];
 const NODE_LABELS = ['A', 'B', 'C', 'D', 'E'];
 
@@ -33,22 +34,16 @@ export const HashRing: React.FC<Props> = ({ delay = 0, large = false }) => {
     frame,
     [keyArrowDelay, keyArrowDelay + 20],
     [0, 1],
-    { extrapolateRight: 'clamp' }
+    { extrapolateRight: 'clamp' },
   );
 
-  const labelOpacity = interpolate(
-    frame,
-    [delay + 60, delay + 75],
-    [0, 1],
-    { extrapolateRight: 'clamp' }
-  );
+  const labelOpacity = interpolate(frame, [delay + 60, delay + 75], [0, 1], {
+    extrapolateRight: 'clamp',
+  });
 
-  const tunable = interpolate(
-    frame,
-    [delay + 44, delay + 56],
-    [0, 1],
-    { extrapolateRight: 'clamp' }
-  );
+  const tunable = interpolate(frame, [delay + 44, delay + 56], [0, 1], {
+    extrapolateRight: 'clamp',
+  });
 
   // 5 nodes evenly distributed on the ring
   const nodes = NODE_LABELS.map((label, i) => {
@@ -65,8 +60,22 @@ export const HashRing: React.FC<Props> = ({ delay = 0, large = false }) => {
   const targetNode = nodes[2];
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'row', gap: 20, alignItems: 'flex-start' }}>
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'row',
+        gap: 20,
+        alignItems: 'flex-start',
+      }}
+    >
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: 8,
+        }}
+      >
         <svg width={svgSize} height={svgSize} style={{ overflow: 'visible' }}>
           {/* Ring */}
           <circle
@@ -83,7 +92,14 @@ export const HashRing: React.FC<Props> = ({ delay = 0, large = false }) => {
           {/* Nodes */}
           {nodes.map((node, i) => (
             <g key={node.label} opacity={nodeProgresses[i]}>
-              <circle cx={node.x} cy={node.y} r={nodeR} fill="#1e2535" stroke={node.color} strokeWidth={2} />
+              <circle
+                cx={node.x}
+                cy={node.y}
+                r={nodeR}
+                fill="#1e2535"
+                stroke={node.color}
+                strokeWidth={2}
+              />
               <text
                 x={node.x}
                 y={node.y}
@@ -109,7 +125,13 @@ export const HashRing: React.FC<Props> = ({ delay = 0, large = false }) => {
             strokeWidth={2}
             opacity={keyProgress}
           />
-          <circle cx={CX} cy={CY} r={5} fill="#a78bfa" opacity={keyProgress * 0.9} />
+          <circle
+            cx={CX}
+            cy={CY}
+            r={5}
+            fill="#a78bfa"
+            opacity={keyProgress * 0.9}
+          />
         </svg>
 
         <span
@@ -127,8 +149,23 @@ export const HashRing: React.FC<Props> = ({ delay = 0, large = false }) => {
       </div>
 
       {/* Tunable consistency badges */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, paddingTop: 20 }}>
-        <span style={{ fontSize: 14, fontWeight: 700, color: '#aab2c0', fontFamily: FONT, opacity: tunable }}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 8,
+          paddingTop: 20,
+        }}
+      >
+        <span
+          style={{
+            fontSize: 14,
+            fontWeight: 700,
+            color: '#aab2c0',
+            fontFamily: FONT,
+            opacity: tunable,
+          }}
+        >
           tunable consistency
         </span>
         <CodeBadge value="W=1" color="#fbbf24" delay={delay + 48} />

@@ -1,7 +1,9 @@
 import { SceneLayout, useAnimateIn } from '../../../lib';
 
-const FONT = 'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
-const MONO = '"SF Mono", "Fira Code", "Cascadia Code", "Courier New", monospace';
+const FONT =
+  'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
+const MONO =
+  '"SF Mono", "Fira Code", "Cascadia Code", "Courier New", monospace';
 
 const ACID_COLOR = '#38bdf8';
 

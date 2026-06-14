@@ -34,10 +34,10 @@ interface ResolvedEntry extends SceneEntry {
  * @example — fps diferente
  * <SequenceBuilder scenes={scenes} fps={60} />
  */
-export const SequenceBuilder: React.FC<{ scenes: SceneEntry[]; fps?: number }> = ({
-  scenes,
-  fps = 30,
-}) => {
+export const SequenceBuilder: React.FC<{
+  scenes: SceneEntry[];
+  fps?: number;
+}> = ({ scenes, fps = 30 }) => {
   const timeline = buildTimeline(scenes, fps) as ResolvedEntry[];
 
   return (

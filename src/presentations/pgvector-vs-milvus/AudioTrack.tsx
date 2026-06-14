@@ -33,12 +33,9 @@ export const AudioTrack: React.FC<Props> = ({ music = true }) => {
           <Audio
             src={staticFile('music/pgvector-vs-milvus/tension.mp3')}
             volume={(f) =>
-              interpolate(
-                f,
-                [0, 14, 426, 449],
-                [0, 1.0, 1.0, 0.12],
-                { extrapolateRight: 'clamp' },
-              )
+              interpolate(f, [0, 14, 426, 449], [0, 1.0, 1.0, 0.12], {
+                extrapolateRight: 'clamp',
+              })
             }
           />
         </Sequence>

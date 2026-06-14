@@ -9,8 +9,10 @@
  */
 import { interpolate, useCurrentFrame, useVideoConfig, spring } from 'remotion';
 
-const FONT = 'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
-const MONO = '"SF Mono", "Fira Code", "Cascadia Code", "Courier New", monospace';
+const FONT =
+  'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
+const MONO =
+  '"SF Mono", "Fira Code", "Cascadia Code", "Courier New", monospace';
 
 /** Um gene: só a cor, ou cor + rótulo (ex: bit `'1'`, alelo `'A'`). */
 export type GeneInput = string | { color?: string; label?: string };
@@ -117,7 +119,8 @@ export const Chromosome: React.FC<ChromosomeProps> = ({
           }}
         >
           {genes.map((g, i) => {
-            const color = typeof g === 'string' ? g : g.color ?? defaultGeneColor;
+            const color =
+              typeof g === 'string' ? g : (g.color ?? defaultGeneColor);
             const geneLabel = typeof g === 'string' ? undefined : g.label;
             const geneDelay = delay + i * geneStagger;
             const pop = spring({

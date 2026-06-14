@@ -25,10 +25,6 @@
  * @example — gap menor para lista longa
  * const delays = useStagger(items.length, 6);
  */
-export function useStagger(
-  count: number,
-  gap = 10,
-  startDelay = 0
-): number[] {
+export function useStagger(count: number, gap = 10, startDelay = 0): number[] {
   return Array.from({ length: count }, (_, i) => startDelay + i * gap);
 }

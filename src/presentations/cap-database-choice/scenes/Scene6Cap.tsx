@@ -20,8 +20,12 @@ const FadingLine: React.FC<FadingLineProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const f = Math.max(0, frame - startFrame);
-  const opacity = interpolate(f, [0, 20], [0, 1], { extrapolateRight: 'clamp' });
-  const translateY = interpolate(f, [0, 20], [20, 0], { extrapolateRight: 'clamp' });
+  const opacity = interpolate(f, [0, 20], [0, 1], {
+    extrapolateRight: 'clamp',
+  });
+  const translateY = interpolate(f, [0, 20], [20, 0], {
+    extrapolateRight: 'clamp',
+  });
 
   return (
     <p

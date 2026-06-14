@@ -1,4 +1,9 @@
-import { SceneLayout, CaptionText, DatabaseCapCard, databases } from '../../../lib';
+import {
+  SceneLayout,
+  CaptionText,
+  DatabaseCapCard,
+  databases,
+} from '../../../lib';
 
 export const Scene8CassandraCard: React.FC = () => {
   return (

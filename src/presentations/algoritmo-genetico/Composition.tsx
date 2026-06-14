@@ -17,12 +17,12 @@ import { Scene6Cta } from './scenes/Scene6Cta';
 //   cta        795– 899  (3.5s)  → pergunta + fade
 //   Total: 30s = 900 frames
 const SCENES = [
-  { id: 'hook',       durationSec: 4,   component: <Scene1Hook /> },
+  { id: 'hook', durationSec: 4, component: <Scene1Hook /> },
   { id: 'population', durationSec: 5.5, component: <Scene2Population /> },
-  { id: 'selection',  durationSec: 5,   component: <Scene3Selection /> },
-  { id: 'crossover',  durationSec: 6,   component: <Scene4Crossover /> },
-  { id: 'converge',   durationSec: 6,   component: <Scene5Convergence /> },
-  { id: 'cta',        durationSec: 3.5, component: <Scene6Cta /> },
+  { id: 'selection', durationSec: 5, component: <Scene3Selection /> },
+  { id: 'crossover', durationSec: 6, component: <Scene4Crossover /> },
+  { id: 'converge', durationSec: 6, component: <Scene5Convergence /> },
+  { id: 'cta', durationSec: 3.5, component: <Scene6Cta /> },
 ];
 
 export const AlgoritmoGeneticoVideo: React.FC = () => {

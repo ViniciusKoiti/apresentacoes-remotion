@@ -1,6 +1,14 @@
-import { SceneLayout, CaptionText, DatabaseCapCard, databases, useStagger } from '../../../lib';
+import {
+  SceneLayout,
+  CaptionText,
+  DatabaseCapCard,
+  databases,
+  useStagger,
+} from '../../../lib';
 
-const DBS = databases.filter((d) => ['postgresql', 'mysql', 'cassandra', 'mongodb'].includes(d.id));
+const DBS = databases.filter((d) =>
+  ['postgresql', 'mysql', 'cassandra', 'mongodb'].includes(d.id),
+);
 
 export const Scene5BankMatters: React.FC = () => {
   const delays = useStagger(4, 20, 8);
@@ -36,7 +44,12 @@ export const Scene5BankMatters: React.FC = () => {
           }}
         >
           {DBS.map((db, i) => (
-            <DatabaseCapCard key={db.id} db={db} delay={delays[i]} width={460} />
+            <DatabaseCapCard
+              key={db.id}
+              db={db}
+              delay={delays[i]}
+              width={460}
+            />
           ))}
         </div>
       </div>

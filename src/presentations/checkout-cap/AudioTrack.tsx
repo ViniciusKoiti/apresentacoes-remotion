@@ -25,12 +25,9 @@ export const AudioTrack: React.FC = () => {
         src={staticFile('music/checkout-cap/main.mp3')}
         startFrom={2100}
         volume={(frame) =>
-          interpolate(
-            frame,
-            [0, 30, 960, 1020],
-            [0, 0.50, 0.50, 0],
-            { extrapolateRight: 'clamp' }
-          )
+          interpolate(frame, [0, 30, 960, 1020], [0, 0.5, 0.5, 0], {
+            extrapolateRight: 'clamp',
+          })
         }
       />
 

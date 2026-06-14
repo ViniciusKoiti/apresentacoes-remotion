@@ -16,9 +16,14 @@ import { DataChip } from './DataChip';
  * Amplitude decai a zero conforme a quebra (janela de 25 frames) se completa.
  */
 export function shakeOffset(frame: number, shakeAt: number): number {
-  const breakProgress = interpolate(Math.max(0, frame - shakeAt), [0, 25], [0, 1], {
-    extrapolateRight: 'clamp',
-  });
+  const breakProgress = interpolate(
+    Math.max(0, frame - shakeAt),
+    [0, 25],
+    [0, 1],
+    {
+      extrapolateRight: 'clamp',
+    },
+  );
   if (breakProgress <= 0.5) return 0;
   return (
     interpolate(frame % 8, [0, 2, 4, 6, 8], [-3, 3, -2, 2, 0]) *

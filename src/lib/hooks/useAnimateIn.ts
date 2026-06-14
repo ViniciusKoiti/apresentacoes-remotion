@@ -31,7 +31,7 @@ interface AnimateInResult {
 export function useAnimateIn(
   delay = 0,
   duration = 18,
-  distance = 24
+  distance = 24,
 ): AnimateInResult {
   const frame = useCurrentFrame();
   const f = Math.max(0, frame - delay);

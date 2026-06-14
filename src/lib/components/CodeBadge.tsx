@@ -49,7 +49,8 @@ export const CodeBadge: React.FC<Props> = ({
         borderRadius: 8,
         backgroundColor: bg,
         border: `1.5px solid ${color}55`,
-        fontFamily: '"SF Mono", "Fira Code", "Cascadia Code", "Courier New", monospace',
+        fontFamily:
+          '"SF Mono", "Fira Code", "Cascadia Code", "Courier New", monospace',
         fontSize,
         fontWeight: 600,
         color,

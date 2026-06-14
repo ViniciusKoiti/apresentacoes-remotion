@@ -1,5 +1,11 @@
 import { interpolate, useCurrentFrame } from 'remotion';
-import { SceneLayout, CaptionText, CodeBadge, useLocale, INTL_LOCALE } from '../../../lib';
+import {
+  SceneLayout,
+  CaptionText,
+  CodeBadge,
+  useLocale,
+  INTL_LOCALE,
+} from '../../../lib';
 import {
   HnswGraph,
   PATH_START,
@@ -22,17 +28,22 @@ export const Scene4Hnsw: React.FC = () => {
     0,
     Math.min(
       HOP_COUNT,
-      Math.floor((frame - PATH_START - HOP_DRAW) / HOP_GAP) + 1
-    )
+      Math.floor((frame - PATH_START - HOP_DRAW) / HOP_GAP) + 1,
+    ),
   );
   const comparisons = hopsDone * COMPARISONS_PER_HOP;
 
   // Payoff: o 1M da cena anterior fica congelado e riscado enquanto o
   // contador novo sobe em degraus — o contraste inteiro num beat só.
-  const strikeOpacity = interpolate(frame, [PATH_START, PATH_START + 12], [0.35, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const strikeOpacity = interpolate(
+    frame,
+    [PATH_START, PATH_START + 12],
+    [0.35, 1],
+    {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    },
+  );
 
   return (
     <SceneSlide exitAt={172}>

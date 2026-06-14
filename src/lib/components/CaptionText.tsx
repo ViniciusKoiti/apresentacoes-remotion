@@ -3,8 +3,8 @@ import { fitTextOnNLines } from '@remotion/layout-utils';
 
 const sizeMap = {
   headline: { fontSize: 72, lineHeight: 1.15, fontWeight: 800 },
-  title:    { fontSize: 52, lineHeight: 1.20, fontWeight: 700 },
-  body:     { fontSize: 36, lineHeight: 1.40, fontWeight: 500 },
+  title: { fontSize: 52, lineHeight: 1.2, fontWeight: 700 },
+  body: { fontSize: 36, lineHeight: 1.4, fontWeight: 500 },
 };
 
 /** Stack medida/renderizada quando `fitWidth` está ativo (igual à das cenas). */
@@ -73,10 +73,18 @@ export const CaptionText: React.FC<Props> = ({
   const frame = useCurrentFrame();
   const f = Math.max(0, frame - delayIn);
 
-  const opacity     = interpolate(f, [0, 18], [0, 1], { extrapolateRight: 'clamp' });
-  const translateY  = interpolate(f, [0, 18], [24, 0], { extrapolateRight: 'clamp' });
-  const subOpacity  = interpolate(f, [12, 28], [0, 1], { extrapolateRight: 'clamp' });
-  const subTranslateY = interpolate(f, [12, 28], [16, 0], { extrapolateRight: 'clamp' });
+  const opacity = interpolate(f, [0, 18], [0, 1], {
+    extrapolateRight: 'clamp',
+  });
+  const translateY = interpolate(f, [0, 18], [24, 0], {
+    extrapolateRight: 'clamp',
+  });
+  const subOpacity = interpolate(f, [12, 28], [0, 1], {
+    extrapolateRight: 'clamp',
+  });
+  const subTranslateY = interpolate(f, [12, 28], [16, 0], {
+    extrapolateRight: 'clamp',
+  });
 
   const typography = sizeMap[size];
 

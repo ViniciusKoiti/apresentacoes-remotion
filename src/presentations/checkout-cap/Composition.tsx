@@ -10,12 +10,12 @@ import { Scene5BankMatters } from './scenes/Scene5BankMatters';
 import { Scene6Conclusion } from './scenes/Scene6Conclusion';
 
 const SCENES = [
-  { id: 'hook',        durationSec: 4,  component: <Scene1Hook /> },
-  { id: 'checkout',    durationSec: 6,  component: <Scene2Checkout /> },
-  { id: 'partition',   durationSec: 6,  component: <Scene3Partition /> },
-  { id: 'decision',    durationSec: 6,  component: <Scene4Decision /> },
-  { id: 'bank',        durationSec: 8,  component: <Scene5BankMatters /> },
-  { id: 'conclusion',  durationSec: 4,  component: <Scene6Conclusion /> },
+  { id: 'hook', durationSec: 4, component: <Scene1Hook /> },
+  { id: 'checkout', durationSec: 6, component: <Scene2Checkout /> },
+  { id: 'partition', durationSec: 6, component: <Scene3Partition /> },
+  { id: 'decision', durationSec: 6, component: <Scene4Decision /> },
+  { id: 'bank', durationSec: 8, component: <Scene5BankMatters /> },
+  { id: 'conclusion', durationSec: 4, component: <Scene6Conclusion /> },
 ];
 
 export const CheckoutCapVideo: React.FC = () => {

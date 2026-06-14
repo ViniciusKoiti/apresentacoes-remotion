@@ -53,48 +53,86 @@ const apChip: GraphChipDef = {
 };
 
 const nodes: GraphNodeDef[] = [
-  ...CP_DBS.map((db, i): GraphNodeDef => ({
-    id: `cp${i}`,
-    ...left[i],
-    r: 46,
-    label: db.abbr,
-    sublabel: db.label,
-    labelColor: db.color,
-    labelFont: 'mono',
-    accent: CP_COLOR,
-    shakeAt: BREAK_DELAY,
-    chip: cpChip,
-  })),
-  ...AP_DBS.map((db, i): GraphNodeDef => ({
-    id: `ap${i}`,
-    ...right[i],
-    r: 46,
-    label: db.abbr,
-    sublabel: db.label,
-    labelColor: db.color,
-    labelFont: 'mono',
-    accent: AP_COLOR,
-    chip: apChip,
-  })),
+  ...CP_DBS.map(
+    (db, i): GraphNodeDef => ({
+      id: `cp${i}`,
+      ...left[i],
+      r: 46,
+      label: db.abbr,
+      sublabel: db.label,
+      labelColor: db.color,
+      labelFont: 'mono',
+      accent: CP_COLOR,
+      shakeAt: BREAK_DELAY,
+      chip: cpChip,
+    }),
+  ),
+  ...AP_DBS.map(
+    (db, i): GraphNodeDef => ({
+      id: `ap${i}`,
+      ...right[i],
+      r: 46,
+      label: db.abbr,
+      sublabel: db.label,
+      labelColor: db.color,
+      labelFont: 'mono',
+      accent: AP_COLOR,
+      chip: apChip,
+    }),
+  ),
 ];
 
 const edges: GraphEdgeDef[] = [
   { from: 'cp0', to: 'ap0', breakAt: BREAK_DELAY },
   { from: 'cp1', to: 'ap1', breakAt: BREAK_DELAY },
-  { from: 'cp0', to: 'cp1', dashed: true, strokeWidth: 1.5, breakAt: BREAK_DELAY, breakMark: false },
-  { from: 'ap0', to: 'ap1', dashed: true, strokeWidth: 1.5, breakAt: BREAK_DELAY, breakMark: false },
+  {
+    from: 'cp0',
+    to: 'cp1',
+    dashed: true,
+    strokeWidth: 1.5,
+    breakAt: BREAK_DELAY,
+    breakMark: false,
+  },
+  {
+    from: 'ap0',
+    to: 'ap1',
+    dashed: true,
+    strokeWidth: 1.5,
+    breakAt: BREAK_DELAY,
+    breakMark: false,
+  },
 ];
 
-function HeaderBadge({ x, color, label }: { x: number; color: string; label: string }) {
+function HeaderBadge({
+  x,
+  color,
+  label,
+}: {
+  x: number;
+  color: string;
+  label: string;
+}) {
   return (
     <>
       <rect
-        x={x - 26} y={18} width={52} height={24} rx={5}
-        fill={`${color}18`} stroke={`${color}55`} strokeWidth={1.5}
+        x={x - 26}
+        y={18}
+        width={52}
+        height={24}
+        rx={5}
+        fill={`${color}18`}
+        stroke={`${color}55`}
+        strokeWidth={1.5}
       />
       <text
-        x={x} y={30} textAnchor="middle" dominantBaseline="middle"
-        fontSize={15} fontWeight={800} fill={color} fontFamily={GRAPH_MONO}
+        x={x}
+        y={30}
+        textAnchor="middle"
+        dominantBaseline="middle"
+        fontSize={15}
+        fontWeight={800}
+        fill={color}
+        fontFamily={GRAPH_MONO}
       >
         {label}
       </text>
@@ -111,7 +149,7 @@ export const DivergentNodes: React.FC = () => {
     Math.max(0, frame - BREAK_DELAY),
     [0, 25],
     [0, 1],
-    { extrapolateRight: 'clamp' }
+    { extrapolateRight: 'clamp' },
   );
   const partitionLabelOpacity = interpolate(breakProgress, [0.3, 0.7], [0, 1], {
     extrapolateLeft: 'clamp',
@@ -132,9 +170,15 @@ export const DivergentNodes: React.FC = () => {
       </g>
 
       <text
-        x={MID_X} y={MID_Y} textAnchor="middle" dominantBaseline="middle"
-        fontSize={18} fontWeight={700} fill={theme.colors.danger}
-        fontFamily={GRAPH_FONT} opacity={partitionLabelOpacity}
+        x={MID_X}
+        y={MID_Y}
+        textAnchor="middle"
+        dominantBaseline="middle"
+        fontSize={18}
+        fontWeight={700}
+        fill={theme.colors.danger}
+        fontFamily={GRAPH_FONT}
+        opacity={partitionLabelOpacity}
       >
         Partição
       </text>

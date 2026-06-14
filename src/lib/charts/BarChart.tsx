@@ -12,8 +12,10 @@
 import { interpolate, useCurrentFrame, useVideoConfig, spring } from 'remotion';
 import { useCountUp } from '../hooks/useCountUp';
 
-const FONT = 'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
-const MONO = '"SF Mono", "Fira Code", "Cascadia Code", "Courier New", monospace';
+const FONT =
+  'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
+const MONO =
+  '"SF Mono", "Fira Code", "Cascadia Code", "Courier New", monospace';
 
 export interface BarDef {
   /** Rótulo da categoria (eixo). */
@@ -93,8 +95,22 @@ interface VBarProps {
 }
 
 const VBar: React.FC<VBarProps> = ({
-  x, barW, baselineY, topPad, value, max, color, label,
-  delay, growDuration, unit, decimals, showValue, labelColor, labelSize, radius,
+  x,
+  barW,
+  baselineY,
+  topPad,
+  value,
+  max,
+  color,
+  label,
+  delay,
+  growDuration,
+  unit,
+  decimals,
+  showValue,
+  labelColor,
+  labelSize,
+  radius,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -180,8 +196,22 @@ interface HBarProps {
 }
 
 const HBar: React.FC<HBarProps> = ({
-  y, barH, baseX, plotW, value, max, color, label,
-  delay, growDuration, unit, decimals, showValue, labelColor, labelSize, radius,
+  y,
+  barH,
+  baseX,
+  plotW,
+  value,
+  max,
+  color,
+  label,
+  delay,
+  growDuration,
+  unit,
+  decimals,
+  showValue,
+  labelColor,
+  labelSize,
+  radius,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -214,7 +244,9 @@ const HBar: React.FC<HBarProps> = ({
         fontWeight={600}
         fill={labelColor}
         fontFamily={FONT}
-        opacity={interpolate(grow, [0, 0.4], [0, 1], { extrapolateRight: 'clamp' })}
+        opacity={interpolate(grow, [0, 0.4], [0, 1], {
+          extrapolateRight: 'clamp',
+        })}
       >
         {label}
       </text>
@@ -287,9 +319,13 @@ export const BarChart: React.FC<BarChartProps> = ({
       <svg width={width} height={height}>
         {/* Eixo vertical (base das barras) */}
         <line
-          x1={baseX} y1={pad.top}
-          x2={baseX} y2={pad.top + plotH * axisP}
-          stroke={axisColor} strokeWidth={2} strokeLinecap="round"
+          x1={baseX}
+          y1={pad.top}
+          x2={baseX}
+          y2={pad.top + plotH * axisP}
+          stroke={axisColor}
+          strokeWidth={2}
+          strokeLinecap="round"
         />
         {bars.map((b, i) => (
           <HBar
@@ -327,9 +363,13 @@ export const BarChart: React.FC<BarChartProps> = ({
     <svg width={width} height={height}>
       {/* Linha de base (eixo X) */}
       <line
-        x1={pad.left} y1={baselineY}
-        x2={pad.left + plotW * axisP} y2={baselineY}
-        stroke={axisColor} strokeWidth={2} strokeLinecap="round"
+        x1={pad.left}
+        y1={baselineY}
+        x2={pad.left + plotW * axisP}
+        y2={baselineY}
+        stroke={axisColor}
+        strokeWidth={2}
+        strokeLinecap="round"
       />
       {bars.map((b, i) => (
         <VBar

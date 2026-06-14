@@ -5,11 +5,11 @@ export const theme = {
     cardBorder: 'rgba(255,255,255,0.08)',
     textPrimary: '#f5f7fa',
     textSecondary: '#aab2c0',
-    query: '#38bdf8',      // azul/ciano — vetor de consulta
-    vector: '#a78bfa',     // roxo — vetores armazenados
-    fast: '#34d399',       // verde — caminho indexado / velocidade
-    slow: '#f87171',       // vermelho — força bruta / custo
-    recall: '#fbbf24',     // âmbar — precisão (recall)
+    query: '#38bdf8', // azul/ciano — vetor de consulta
+    vector: '#a78bfa', // roxo — vetores armazenados
+    fast: '#34d399', // verde — caminho indexado / velocidade
+    slow: '#f87171', // vermelho — força bruta / custo
+    recall: '#fbbf24', // âmbar — precisão (recall)
     success: '#34d399',
     danger: '#f87171',
     nodeBg: '#1e2535',

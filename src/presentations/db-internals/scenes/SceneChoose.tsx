@@ -1,8 +1,15 @@
 import { interpolate, useCurrentFrame } from 'remotion';
-import { SceneLayout, CaptionText, AnimatedCard, useStagger } from '../../../lib';
+import {
+  SceneLayout,
+  CaptionText,
+  AnimatedCard,
+  useStagger,
+} from '../../../lib';
 
-const FONT = 'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
-const MONO = '"SF Mono", "Fira Code", "Cascadia Code", "Courier New", monospace';
+const FONT =
+  'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
+const MONO =
+  '"SF Mono", "Fira Code", "Cascadia Code", "Courier New", monospace';
 
 const ACID_COLOR = '#38bdf8';
 const BASE_COLOR = '#a78bfa';
@@ -10,7 +17,12 @@ const BASE_COLOR = '#a78bfa';
 const ACID_CASES = ['Dinheiro', 'Estoque', 'Reservas'];
 const BASE_CASES = ['Feed', 'Carrinho', 'Métricas', 'Logs'];
 
-function UseCaseList({ title, cases, color, delays }: {
+function UseCaseList({
+  title,
+  cases,
+  color,
+  delays,
+}: {
   title: string;
   cases: string[];
   color: string;
@@ -20,14 +32,26 @@ function UseCaseList({ title, cases, color, delays }: {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-      <span style={{ fontSize: 26, fontWeight: 800, color, fontFamily: MONO, letterSpacing: '0.08em' }}>
+      <span
+        style={{
+          fontSize: 26,
+          fontWeight: 800,
+          color,
+          fontFamily: MONO,
+          letterSpacing: '0.08em',
+        }}
+      >
         {title}
       </span>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {cases.map((c, i) => {
           const f = Math.max(0, frame - delays[i]);
-          const opacity = interpolate(f, [0, 14], [0, 1], { extrapolateRight: 'clamp' });
-          const translateX = interpolate(f, [0, 14], [-12, 0], { extrapolateRight: 'clamp' });
+          const opacity = interpolate(f, [0, 14], [0, 1], {
+            extrapolateRight: 'clamp',
+          });
+          const translateX = interpolate(f, [0, 14], [-12, 0], {
+            extrapolateRight: 'clamp',
+          });
           return (
             <span
               key={c}
@@ -73,12 +97,32 @@ export const SceneChoose: React.FC = () => {
           width: '100%',
         }}
       >
-        <AnimatedCard delay={8} accentColor={ACID_COLOR} width={400} style={{ padding: '28px 32px' }}>
-          <UseCaseList title="ACID" cases={ACID_CASES} color={ACID_COLOR} delays={acidDelays} />
+        <AnimatedCard
+          delay={8}
+          accentColor={ACID_COLOR}
+          width={400}
+          style={{ padding: '28px 32px' }}
+        >
+          <UseCaseList
+            title="ACID"
+            cases={ACID_CASES}
+            color={ACID_COLOR}
+            delays={acidDelays}
+          />
         </AnimatedCard>
 
-        <AnimatedCard delay={20} accentColor={BASE_COLOR} width={400} style={{ padding: '28px 32px' }}>
-          <UseCaseList title="BASE" cases={BASE_CASES} color={BASE_COLOR} delays={baseDelays} />
+        <AnimatedCard
+          delay={20}
+          accentColor={BASE_COLOR}
+          width={400}
+          style={{ padding: '28px 32px' }}
+        >
+          <UseCaseList
+            title="BASE"
+            cases={BASE_CASES}
+            color={BASE_COLOR}
+            delays={baseDelays}
+          />
         </AnimatedCard>
       </div>
 

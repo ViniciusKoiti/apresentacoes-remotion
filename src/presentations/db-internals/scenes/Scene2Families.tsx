@@ -1,6 +1,12 @@
-import { SceneLayout, CaptionText, AnimatedCard, CodeBadge } from '../../../lib';
+import {
+  SceneLayout,
+  CaptionText,
+  AnimatedCard,
+  CodeBadge,
+} from '../../../lib';
 
-const FONT = 'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
+const FONT =
+  'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
 
 export const Scene2Families: React.FC = () => {
   return (
@@ -25,9 +31,23 @@ export const Scene2Families: React.FC = () => {
       >
         {/* B-Tree card */}
         <AnimatedCard delay={8} accentColor="#38bdf8" width={430}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'flex-start' }}>
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 14,
+              alignItems: 'flex-start',
+            }}
+          >
             <CodeBadge value="B-Tree" color="#38bdf8" fontSize={28} delay={8} />
-            <span style={{ fontSize: 26, fontWeight: 600, color: '#f5f7fa', fontFamily: FONT }}>
+            <span
+              style={{
+                fontSize: 26,
+                fontWeight: 600,
+                color: '#f5f7fa',
+                fontFamily: FONT,
+              }}
+            >
               leitura otimizada
             </span>
             <span style={{ fontSize: 22, color: '#aab2c0', fontFamily: FONT }}>
@@ -41,9 +61,28 @@ export const Scene2Families: React.FC = () => {
 
         {/* LSM-Tree card */}
         <AnimatedCard delay={28} accentColor="#a78bfa" width={430}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'flex-start' }}>
-            <CodeBadge value="LSM-Tree" color="#a78bfa" fontSize={28} delay={28} />
-            <span style={{ fontSize: 26, fontWeight: 600, color: '#f5f7fa', fontFamily: FONT }}>
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 14,
+              alignItems: 'flex-start',
+            }}
+          >
+            <CodeBadge
+              value="LSM-Tree"
+              color="#a78bfa"
+              fontSize={28}
+              delay={28}
+            />
+            <span
+              style={{
+                fontSize: 26,
+                fontWeight: 600,
+                color: '#f5f7fa',
+                fontFamily: FONT,
+              }}
+            >
               escrita otimizada
             </span>
             <span style={{ fontSize: 22, color: '#aab2c0', fontFamily: FONT }}>

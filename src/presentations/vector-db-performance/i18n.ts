@@ -13,7 +13,12 @@ import { defineStrings, type Locale } from '../../lib';
  * leitura.
  */
 export interface VectorDbStrings {
-  terms: { query: string; neighbor: string; distant: string; yourSearch: string };
+  terms: {
+    query: string;
+    neighbor: string;
+    distant: string;
+    yourSearch: string;
+  };
   /** Prefixo do HUD de contagem (o número é formatado por `Intl`, não aqui). */
   comparisons: string;
   scene1: { like: string; notFound: string; question: string };
@@ -31,12 +36,30 @@ export interface VectorDbStrings {
 }
 
 const TERMS: Record<Locale, VectorDbStrings['terms']> = {
-  pt: { query: '"tênis de corrida"',          neighbor: '"sapato esportivo"', distant: '"notebook gamer"',  yourSearch: 'sua busca' },
-  en: { query: '"running shoes"',             neighbor: '"athletic shoe"',    distant: '"gaming laptop"',   yourSearch: 'your search' },
-  es: { query: '"zapatillas para correr"',    neighbor: '"zapato deportivo"', distant: '"laptop gamer"',    yourSearch: 'tu búsqueda' },
+  pt: {
+    query: '"tênis de corrida"',
+    neighbor: '"sapato esportivo"',
+    distant: '"notebook gamer"',
+    yourSearch: 'sua busca',
+  },
+  en: {
+    query: '"running shoes"',
+    neighbor: '"athletic shoe"',
+    distant: '"gaming laptop"',
+    yourSearch: 'your search',
+  },
+  es: {
+    query: '"zapatillas para correr"',
+    neighbor: '"zapato deportivo"',
+    distant: '"laptop gamer"',
+    yourSearch: 'tu búsqueda',
+  },
 };
 
-const build = (locale: Locale, t: VectorDbStrings['terms']): VectorDbStrings => {
+const build = (
+  locale: Locale,
+  t: VectorDbStrings['terms'],
+): VectorDbStrings => {
   const dict: Record<Locale, VectorDbStrings> = {
     pt: {
       terms: t,
@@ -66,7 +89,10 @@ const build = (locale: Locale, t: VectorDbStrings['terms']): VectorDbStrings => 
       },
       cards: {
         speedTitle: 'Velocidade',
-        speedLines: ['Busca aproximada (ANN)', 'milissegundos, mesmo com bilhões de vetores'],
+        speedLines: [
+          'Busca aproximada (ANN)',
+          'milissegundos, mesmo com bilhões de vetores',
+        ],
         recallTitle: 'Precisão (recall)',
         recallLines: ['~95–99% dos vizinhos certos'],
       },
@@ -99,7 +125,10 @@ const build = (locale: Locale, t: VectorDbStrings['terms']): VectorDbStrings => 
       },
       cards: {
         speedTitle: 'Speed',
-        speedLines: ['Approximate search (ANN)', 'milliseconds, even with billions of vectors'],
+        speedLines: [
+          'Approximate search (ANN)',
+          'milliseconds, even with billions of vectors',
+        ],
         recallTitle: 'Precision (recall)',
         recallLines: ['~95–99% of the right neighbors'],
       },
@@ -132,7 +161,10 @@ const build = (locale: Locale, t: VectorDbStrings['terms']): VectorDbStrings => 
       },
       cards: {
         speedTitle: 'Velocidad',
-        speedLines: ['Búsqueda aproximada (ANN)', 'milisegundos, incluso con miles de millones de vectores'],
+        speedLines: [
+          'Búsqueda aproximada (ANN)',
+          'milisegundos, incluso con miles de millones de vectores',
+        ],
         recallTitle: 'Precisión (recall)',
         recallLines: ['~95–99% de los vecinos correctos'],
       },

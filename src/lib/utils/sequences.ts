@@ -14,8 +14,9 @@ export interface SceneDef<TMeta = Record<string, unknown>> {
 }
 
 /** Cena com `from` e `durationInFrames` calculados. */
-export interface ResolvedScene<TMeta = Record<string, unknown>>
-  extends SceneDef<TMeta> {
+export interface ResolvedScene<
+  TMeta = Record<string, unknown>,
+> extends SceneDef<TMeta> {
   from: number;
   durationInFrames: number;
 }
@@ -46,7 +47,7 @@ export interface ResolvedScene<TMeta = Record<string, unknown>>
  */
 export function buildTimeline<TMeta = Record<string, unknown>>(
   scenes: SceneDef<TMeta>[],
-  fps = 30
+  fps = 30,
 ): ResolvedScene<TMeta>[] {
   let from = 0;
   return scenes.map((s) => {

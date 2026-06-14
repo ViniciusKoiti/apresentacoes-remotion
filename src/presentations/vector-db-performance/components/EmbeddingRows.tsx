@@ -13,7 +13,11 @@ type Item = { text: string; vector: string; accent: string; tag?: string };
 
 // Vetores e cores são fixos; o texto vem do dicionário (protagonista da
 // narrativa: query ciano + vizinho roxo + distante cinza).
-const VECTORS = ['[ 0.82, -0.41, 0.20, … ]', '[ 0.79, -0.38, 0.24, … ]', '[-0.55, 0.91, -0.67, … ]'];
+const VECTORS = [
+  '[ 0.82, -0.41, 0.20, … ]',
+  '[ 0.79, -0.38, 0.24, … ]',
+  '[-0.55, 0.91, -0.67, … ]',
+];
 
 const Row: React.FC<{
   text: string;
@@ -71,7 +75,12 @@ const Row: React.FC<{
         )}
       </div>
       <span style={{ color: accent, fontSize: 30, fontWeight: 700 }}>→</span>
-      <CodeBadge value={vector} color={accent} delay={delay + 8} fontSize={22} />
+      <CodeBadge
+        value={vector}
+        color={accent}
+        delay={delay + 8}
+        fontSize={22}
+      />
     </div>
   );
 };
@@ -79,9 +88,18 @@ const Row: React.FC<{
 export const EmbeddingRows: React.FC = () => {
   const t = useStrings();
   const items: Item[] = [
-    { text: t.terms.query,    vector: VECTORS[0], accent: theme.colors.query,        tag: t.terms.yourSearch },
+    {
+      text: t.terms.query,
+      vector: VECTORS[0],
+      accent: theme.colors.query,
+      tag: t.terms.yourSearch,
+    },
     { text: t.terms.neighbor, vector: VECTORS[1], accent: theme.colors.vector },
-    { text: t.terms.distant,  vector: VECTORS[2], accent: theme.colors.textSecondary },
+    {
+      text: t.terms.distant,
+      vector: VECTORS[2],
+      accent: theme.colors.textSecondary,
+    },
   ];
   const delays = useStagger(items.length, 14, 10);
 

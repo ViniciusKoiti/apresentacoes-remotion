@@ -25,59 +25,64 @@ export const Scene4Scale: React.FC = () => {
         <div
           style={{
             marginTop: 32,
-          width: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: 18,
-        }}
-      >
-        <CaptionText
-          text="Aí o tamanho do dado decide."
-          size="title"
-          delayIn={0}
-          fitWidth={920}
-        />
-        {/* Payoff do protagonista: 1M → 1B no mesmo beat do drop */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-          <div
-            style={{
-              textDecoration: 'line-through',
-              textDecorationColor: theme.colors.danger,
-              textDecorationThickness: 3,
-              opacity: strike * 0.7,
-            }}
-          >
-            <CodeBadge value="1.000.000" color={theme.colors.pg} delay={0} fontSize={22} />
-          </div>
-          <span
-            style={{
-              color: theme.colors.milvus,
-              fontSize: 30,
-              fontWeight: 800,
-              opacity: strike,
-            }}
-          >
-            →
-          </span>
-          <CodeBadge
-            value="1.000.000.000 vetores"
-            color={theme.colors.milvus}
-            delay={6}
-            fontSize={22}
+            width: '100%',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: 18,
+          }}
+        >
+          <CaptionText
+            text="Aí o tamanho do dado decide."
+            size="title"
+            delayIn={0}
+            fitWidth={920}
           />
+          {/* Payoff do protagonista: 1M → 1B no mesmo beat do drop */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+            <div
+              style={{
+                textDecoration: 'line-through',
+                textDecorationColor: theme.colors.danger,
+                textDecorationThickness: 3,
+                opacity: strike * 0.7,
+              }}
+            >
+              <CodeBadge
+                value="1.000.000"
+                color={theme.colors.pg}
+                delay={0}
+                fontSize={22}
+              />
+            </div>
+            <span
+              style={{
+                color: theme.colors.milvus,
+                fontSize: 30,
+                fontWeight: 800,
+                opacity: strike,
+              }}
+            >
+              →
+            </span>
+            <CodeBadge
+              value="1.000.000.000 vetores"
+              color={theme.colors.milvus}
+              delay={6}
+              fontSize={22}
+            />
+          </div>
         </div>
-      </div>
-      <div
-        style={{
-          flex: 1,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        <ScaleGraph />
-      </div>
+        <div
+          style={{
+            flex: 1,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <ScaleGraph />
+        </div>
       </SceneLayout>
     </SceneSlide>
   );

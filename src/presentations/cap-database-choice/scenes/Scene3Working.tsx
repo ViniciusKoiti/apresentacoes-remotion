@@ -6,7 +6,7 @@ export const Scene3Working: React.FC = () => {
     <SceneLayout justify="space-between">
       <div style={{ marginTop: 40, width: '100%' }}>
         <CaptionText
-          text='Quando tudo funciona, quase todo banco parece bom.'
+          text="Quando tudo funciona, quase todo banco parece bom."
           size="title"
           align="center"
           delayIn={0}

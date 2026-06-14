@@ -44,24 +44,36 @@ const Panel: React.FC<{
   </div>
 );
 
-const CompareFill: React.FC<{ before: React.ReactNode; after: React.ReactNode }> = ({
-  before,
-  after,
-}) => (
+const CompareFill: React.FC<{
+  before: React.ReactNode;
+  after: React.ReactNode;
+}> = ({ before, after }) => (
   <AbsoluteFill style={{ backgroundColor: '#111318', flexDirection: 'row' }}>
-    <Panel label="Antes" accent="#aab2c0">{before}</Panel>
+    <Panel label="Antes" accent="#aab2c0">
+      {before}
+    </Panel>
     <div style={{ width: 2, background: 'rgba(255,255,255,0.08)' }} />
-    <Panel label="Depois (kit)" accent="#34d399">{after}</Panel>
+    <Panel label="Depois (kit)" accent="#34d399">
+      {after}
+    </Panel>
   </AbsoluteFill>
 );
 
 export const CompareDistributed: React.FC = () => (
   <CompareFill
     before={
-      <DistributedNodesLegacy showData dataLabel='pedido.status = "PAGO"' dataDelay={35} />
+      <DistributedNodesLegacy
+        showData
+        dataLabel='pedido.status = "PAGO"'
+        dataDelay={35}
+      />
     }
     after={
-      <DistributedNodes showData dataLabel='pedido.status = "PAGO"' dataDelay={35} />
+      <DistributedNodes
+        showData
+        dataLabel='pedido.status = "PAGO"'
+        dataDelay={35}
+      />
     }
   />
 );
@@ -74,8 +86,5 @@ export const ComparePartition: React.FC = () => (
 );
 
 export const CompareDivergent: React.FC = () => (
-  <CompareFill
-    before={<DivergentNodesLegacy />}
-    after={<DivergentNodes />}
-  />
+  <CompareFill before={<DivergentNodesLegacy />} after={<DivergentNodes />} />
 );

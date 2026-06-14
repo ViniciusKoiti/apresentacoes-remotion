@@ -42,10 +42,15 @@ export function LocaleProvider<T>({
   children,
 }: LocaleProviderProps<T>) {
   const value = useMemo<LocaleContextValue>(
-    () => ({ locale, dict: dictionaries[locale] ?? dictionaries[DEFAULT_LOCALE] }),
+    () => ({
+      locale,
+      dict: dictionaries[locale] ?? dictionaries[DEFAULT_LOCALE],
+    }),
     [locale, dictionaries],
   );
-  return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
+  return (
+    <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>
+  );
 }
 
 function useLocaleContext(): LocaleContextValue {

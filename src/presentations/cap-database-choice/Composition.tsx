@@ -10,12 +10,12 @@ import { Scene5Tradeoffs } from './scenes/Scene5Tradeoffs';
 import { Scene6Cap } from './scenes/Scene6Cap';
 
 const SCENES = [
-  { id: 'intro',     durationSec: 4,  component: <Scene1Intro /> },
-  { id: 'failure',   durationSec: 4,  component: <Scene2Failure /> },
-  { id: 'working',   durationSec: 5,  component: <Scene3Working /> },
-  { id: 'partition', durationSec: 5,  component: <Scene4Partition /> },
-  { id: 'tradeoffs', durationSec: 7,  component: <Scene5Tradeoffs /> },
-  { id: 'cap',       durationSec: 5,  component: <Scene6Cap /> },
+  { id: 'intro', durationSec: 4, component: <Scene1Intro /> },
+  { id: 'failure', durationSec: 4, component: <Scene2Failure /> },
+  { id: 'working', durationSec: 5, component: <Scene3Working /> },
+  { id: 'partition', durationSec: 5, component: <Scene4Partition /> },
+  { id: 'tradeoffs', durationSec: 7, component: <Scene5Tradeoffs /> },
+  { id: 'cap', durationSec: 5, component: <Scene6Cap /> },
 ];
 
 export const CapDatabaseChoiceVideo: React.FC = () => {

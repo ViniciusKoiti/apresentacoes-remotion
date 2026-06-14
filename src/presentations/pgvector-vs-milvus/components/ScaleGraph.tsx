@@ -30,7 +30,9 @@ const SHARDS: GraphNodeDef[] = [
 const nodes: GraphNodeDef[] = [
   {
     id: 'pg',
-    x: LEFT_X, y: 230, r: 84,
+    x: LEFT_X,
+    y: 230,
+    r: 84,
     label: 'PG',
     sublabel: 'um nó, mais máquina',
     labelFont: 'mono',
@@ -60,15 +62,23 @@ export const ScaleGraph: React.FC = () => {
       {/* Setas de direção do crescimento */}
       <g opacity={arrowOpacity}>
         <text
-          x={LEFT_X} y={92} textAnchor="middle"
-          fontSize={42} fontWeight={800} fill={theme.colors.pg}
+          x={LEFT_X}
+          y={92}
+          textAnchor="middle"
+          fontSize={42}
+          fontWeight={800}
+          fill={theme.colors.pg}
           fontFamily={GRAPH_FONT}
         >
           ↑
         </text>
         <text
-          x={RIGHT_X + 218} y={238} textAnchor="middle"
-          fontSize={42} fontWeight={800} fill={theme.colors.milvus}
+          x={RIGHT_X + 218}
+          y={238}
+          textAnchor="middle"
+          fontSize={42}
+          fontWeight={800}
+          fill={theme.colors.milvus}
           fontFamily={GRAPH_FONT}
         >
           →

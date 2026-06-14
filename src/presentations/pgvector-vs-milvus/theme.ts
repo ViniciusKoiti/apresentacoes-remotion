@@ -5,8 +5,8 @@ export const theme = {
     cardBorder: 'rgba(255,255,255,0.08)',
     textPrimary: '#f5f7fa',
     textSecondary: '#aab2c0',
-    pg: '#38bdf8',         // azul/ciano — pgvector (PostgreSQL)
-    milvus: '#a78bfa',     // roxo — Milvus
+    pg: '#38bdf8', // azul/ciano — pgvector (PostgreSQL)
+    milvus: '#a78bfa', // roxo — Milvus
     success: '#34d399',
     danger: '#f87171',
     warn: '#fbbf24',

@@ -8,7 +8,8 @@ interface Props {
   large?: boolean;
 }
 
-const FONT = 'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
+const FONT =
+  'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
 const BG = '#1e2535';
 
 export const LSMPipeline: React.FC<Props> = ({ delay = 0, large = false }) => {
@@ -29,10 +30,19 @@ export const LSMPipeline: React.FC<Props> = ({ delay = 0, large = false }) => {
   const arrowOp = (d: number) =>
     interpolate(frame, [d, d + 10], [0, 1], { extrapolateRight: 'clamp' });
 
-  const writeOpacity = interpolate(frame, [delay, delay + 14], [0, 1], { extrapolateRight: 'clamp' });
-  const readOpacity = interpolate(frame, [delay + 56, delay + 70], [0, 1], { extrapolateRight: 'clamp' });
+  const writeOpacity = interpolate(frame, [delay, delay + 14], [0, 1], {
+    extrapolateRight: 'clamp',
+  });
+  const readOpacity = interpolate(frame, [delay + 56, delay + 70], [0, 1], {
+    extrapolateRight: 'clamp',
+  });
 
-  const pipe = (label: string, color: string, progress: number, sublabel?: string) => (
+  const pipe = (
+    label: string,
+    color: string,
+    progress: number,
+    sublabel?: string,
+  ) => (
     <div
       style={{
         opacity: progress,
@@ -52,10 +62,26 @@ export const LSMPipeline: React.FC<Props> = ({ delay = 0, large = false }) => {
           boxShadow: `0 0 14px ${color}18`,
         }}
       >
-        <span style={{ fontSize: labelSize, fontWeight: 700, color, fontFamily: FONT }}>{label}</span>
+        <span
+          style={{
+            fontSize: labelSize,
+            fontWeight: 700,
+            color,
+            fontFamily: FONT,
+          }}
+        >
+          {label}
+        </span>
       </div>
       {sublabel && (
-        <span style={{ fontSize: subSize, color: '#aab2c0', fontFamily: FONT, marginLeft: 4 }}>
+        <span
+          style={{
+            fontSize: subSize,
+            color: '#aab2c0',
+            fontFamily: FONT,
+            marginLeft: 4,
+          }}
+        >
           {sublabel}
         </span>
       )}
@@ -63,17 +89,57 @@ export const LSMPipeline: React.FC<Props> = ({ delay = 0, large = false }) => {
   );
 
   const arrow = (d: number, label?: string) => (
-    <div style={{ opacity: arrowOp(d), marginLeft: 12, display: 'flex', alignItems: 'center', gap: 6 }}>
+    <div
+      style={{
+        opacity: arrowOp(d),
+        marginLeft: 12,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 6,
+      }}
+    >
       <span style={{ fontSize: arrowSize, color: '#aab2c0' }}>↓</span>
-      {label && <span style={{ fontSize: arrowLabelSize, color: '#aab2c0', fontFamily: FONT }}>{label}</span>}
+      {label && (
+        <span
+          style={{
+            fontSize: arrowLabelSize,
+            color: '#aab2c0',
+            fontFamily: FONT,
+          }}
+        >
+          {label}
+        </span>
+      )}
     </div>
   );
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6, opacity: writeOpacity, marginBottom: 4 }}>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'flex-start',
+        gap,
+      }}
+    >
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 6,
+          opacity: writeOpacity,
+          marginBottom: 4,
+        }}
+      >
         <FiZap size={large ? 20 : 16} color="#fbbf24" />
-        <span style={{ fontSize: large ? 18 : 15, fontWeight: 700, color: '#fbbf24', fontFamily: FONT }}>
+        <span
+          style={{
+            fontSize: large ? 18 : 15,
+            fontWeight: 700,
+            color: '#fbbf24',
+            fontFamily: FONT,
+          }}
+        >
           write: O(1)
         </span>
       </div>

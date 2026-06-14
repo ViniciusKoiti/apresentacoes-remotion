@@ -6,7 +6,13 @@
  * labels com spring de entrada e resolução automática de colisão.
  * Curvas que excedem o eixo Y são cortadas por clipPath SVG.
  */
-import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import {
+  Easing,
+  interpolate,
+  spring,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
 
 export type ComplexityKey =
   | 'O(1)'
@@ -17,17 +23,22 @@ export type ComplexityKey =
   | 'O(2^n)';
 
 const CURVE_FNS: Record<ComplexityKey, (n: number) => number> = {
-  'O(1)':        ()  => 1,
-  'O(log n)':    (n) => Math.log2(n),
-  'O(n)':        (n) => n,
-  'O(n log n)':  (n) => n * Math.log2(n),
-  'O(n²)':       (n) => n * n,
-  'O(2^n)':      (n) => Math.pow(2, n),
+  'O(1)': () => 1,
+  'O(log n)': (n) => Math.log2(n),
+  'O(n)': (n) => n,
+  'O(n log n)': (n) => n * Math.log2(n),
+  'O(n²)': (n) => n * n,
+  'O(2^n)': (n) => Math.pow(2, n),
 };
 
 // Ordem crescente de custo — usada para escolher yRef automático.
 const COMPLEXITY_ORDER: ComplexityKey[] = [
-  'O(1)', 'O(log n)', 'O(n)', 'O(n log n)', 'O(n²)', 'O(2^n)',
+  'O(1)',
+  'O(log n)',
+  'O(n)',
+  'O(n log n)',
+  'O(n²)',
+  'O(2^n)',
 ];
 
 export interface CurveDef {
@@ -119,7 +130,9 @@ function resolveCollisions(ys: number[], gap: number): number[] {
     }
   }
   const result = new Array<number>(ys.length).fill(0);
-  indexed.forEach(({ y, i }) => { result[i] = y; });
+  indexed.forEach(({ y, i }) => {
+    result[i] = y;
+  });
   return result;
 }
 
@@ -128,9 +141,9 @@ function resolveCollisions(ys: number[], gap: number): number[] {
 interface CurveLayerProps {
   curveDef: CurveDef;
   path: string;
-  dotY: number;    // y do ponto final visível da curva (borda direita do plot)
-  labelY: number;  // y do rótulo (pós-resolução de colisão)
-  labelX: number;  // x do início dos rótulos (borda direita)
+  dotY: number; // y do ponto final visível da curva (borda direita do plot)
+  labelY: number; // y do rótulo (pós-resolução de colisão)
+  labelX: number; // x do início dos rótulos (borda direita)
   labelSize: number;
   strokeWidth: number;
   clipId: string;
@@ -150,17 +163,27 @@ const CurveLayer: React.FC<CurveLayerProps> = ({
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const drawProgress = interpolate(frame, [delay, delay + drawDuration], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-    easing: Easing.out(Easing.cubic),
-  });
+  const drawProgress = interpolate(
+    frame,
+    [delay, delay + drawDuration],
+    [0, 1],
+    {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: Easing.out(Easing.cubic),
+    },
+  );
 
   // Label aparece ligeiramente antes do fim do draw para parecer simultâneo
   const labelP = spring({
     fps,
     frame: Math.max(0, frame - (delay + drawDuration - 6)),
-    config: { damping: 20, stiffness: 100, mass: 0.9, overshootClamping: false },
+    config: {
+      damping: 20,
+      stiffness: 100,
+      mass: 0.9,
+      overshootClamping: false,
+    },
     durationInFrames: 30,
   });
 
@@ -253,7 +276,7 @@ export const ComplexityChart: React.FC<ComplexityChartProps> = ({
   const pad = { ...DEFAULT_PAD, ...padding };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
-  const ox = pad.left;           // x da origem
+  const ox = pad.left; // x da origem
   const oy = height - pad.bottom; // y da origem (bottom do plot)
 
   // Escolhe yRef: O(n log n) → O(n) → mais lenta presente
@@ -261,7 +284,9 @@ export const ComplexityChart: React.FC<ComplexityChartProps> = ({
   const refKey: ComplexityKey =
     yRef ??
     (['O(n log n)', 'O(n)'] as ComplexityKey[]).find((k) => keys.includes(k)) ??
-    ([...COMPLEXITY_ORDER].reverse().find((k) => keys.includes(k)) as ComplexityKey);
+    ([...COMPLEXITY_ORDER]
+      .reverse()
+      .find((k) => keys.includes(k)) as ComplexityKey);
 
   const yScale = plotH / CURVE_FNS[refKey](nMax);
 
@@ -281,11 +306,16 @@ export const ComplexityChart: React.FC<ComplexityChartProps> = ({
   );
 
   // Animação dos eixos
-  const axisP = interpolate(frame, [axisDelay, axisDelay + axisDrawDuration], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-    easing: Easing.out(Easing.quad),
-  });
+  const axisP = interpolate(
+    frame,
+    [axisDelay, axisDelay + axisDrawDuration],
+    [0, 1],
+    {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: Easing.out(Easing.quad),
+    },
+  );
 
   const axisLabelOpacity = interpolate(axisP, [0.65, 1], [0, 1], {
     extrapolateLeft: 'clamp',
@@ -300,15 +330,24 @@ export const ComplexityChart: React.FC<ComplexityChartProps> = ({
       <defs>
         {/* Curvas que excedem o topo são cortadas aqui */}
         <clipPath id={clipId}>
-          <rect x={ox - 1} y={pad.top - 1} width={plotW + 2} height={plotH + 2} />
+          <rect
+            x={ox - 1}
+            y={pad.top - 1}
+            width={plotW + 2}
+            height={plotH + 2}
+          />
         </clipPath>
       </defs>
 
       {/* ── Eixo Y ── */}
       <line
-        x1={ox} y1={oy}
-        x2={ox} y2={oy - plotH * axisP}
-        stroke={axisColor} strokeWidth={2} strokeLinecap="round"
+        x1={ox}
+        y1={oy}
+        x2={ox}
+        y2={oy - plotH * axisP}
+        stroke={axisColor}
+        strokeWidth={2}
+        strokeLinecap="round"
       />
       {axisP > 0.95 && (
         <polygon
@@ -324,9 +363,13 @@ export const ComplexityChart: React.FC<ComplexityChartProps> = ({
 
       {/* ── Eixo X ── */}
       <line
-        x1={ox} y1={oy}
-        x2={ox + plotW * axisP} y2={oy}
-        stroke={axisColor} strokeWidth={2} strokeLinecap="round"
+        x1={ox}
+        y1={oy}
+        x2={ox + plotW * axisP}
+        y2={oy}
+        stroke={axisColor}
+        strokeWidth={2}
+        strokeLinecap="round"
       />
       {axisP > 0.95 && (
         <polygon
