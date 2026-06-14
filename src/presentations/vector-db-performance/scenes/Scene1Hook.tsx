@@ -1,6 +1,6 @@
 import { interpolate, useCurrentFrame } from 'remotion';
 import { SceneLayout, CaptionText, CodeBadge, useSpringIn } from '../../../lib';
-import { SceneSlide } from '../components/SceneSlide';
+import { SceneSlide } from '../../../lib';
 import { useStrings } from '../i18n';
 import { theme } from '../theme';
 

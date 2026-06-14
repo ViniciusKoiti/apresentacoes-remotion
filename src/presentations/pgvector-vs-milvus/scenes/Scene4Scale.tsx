@@ -1,6 +1,9 @@
-import { interpolate, useCurrentFrame } from 'remotion';
-import { SceneLayout, CaptionText, CodeBadge } from '../../../lib';
-import { SceneSlide } from '../components/SceneSlide';
+import {
+  SceneLayout,
+  CaptionText,
+  PayoffReveal,
+  SceneSlide,
+} from '../../../lib';
 import { ScaleGraph } from '../components/ScaleGraph';
 import { theme } from '../theme';
 
@@ -12,13 +15,6 @@ import { theme } from '../theme';
  * + drop, não um wipe; sai deslizando para o payoff.
  */
 export const Scene4Scale: React.FC = () => {
-  const frame = useCurrentFrame();
-  // O 1M fica riscado enquanto o 1B sobe — contraste inteiro num frame.
-  const strike = interpolate(frame, [6, 18], [0.35, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-
   return (
     <SceneSlide exitAt={172}>
       <SceneLayout justify="space-between">
@@ -39,39 +35,17 @@ export const Scene4Scale: React.FC = () => {
             fitWidth={920}
           />
           {/* Payoff do protagonista: 1M → 1B no mesmo beat do drop */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-            <div
-              style={{
-                textDecoration: 'line-through',
-                textDecorationColor: theme.colors.danger,
-                textDecorationThickness: 3,
-                opacity: strike * 0.7,
-              }}
-            >
-              <CodeBadge
-                value="1.000.000"
-                color={theme.colors.pg}
-                delay={0}
-                fontSize={22}
-              />
-            </div>
-            <span
-              style={{
-                color: theme.colors.milvus,
-                fontSize: 30,
-                fontWeight: 800,
-                opacity: strike,
-              }}
-            >
-              →
-            </span>
-            <CodeBadge
-              value="1.000.000.000 vetores"
-              color={theme.colors.milvus}
-              delay={6}
-              fontSize={22}
-            />
-          </div>
+          <PayoffReveal
+            oldValue="1.000.000"
+            newValue="1.000.000.000 vetores"
+            delay={6}
+            oldColor={theme.colors.pg}
+            newColor={theme.colors.milvus}
+            strikeColor={theme.colors.danger}
+            fontSize={22}
+            arrowSize={30}
+            gap={18}
+          />
         </div>
         <div
           style={{

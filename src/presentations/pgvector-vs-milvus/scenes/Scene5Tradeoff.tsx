@@ -1,5 +1,5 @@
 import { SceneLayout, CaptionText } from '../../../lib';
-import { SceneSlide } from '../components/SceneSlide';
+import { SceneSlide } from '../../../lib';
 import { ToolCards } from '../components/ToolCards';
 
 /**

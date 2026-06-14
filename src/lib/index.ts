@@ -13,6 +13,9 @@ export { CodeBadge } from './components/CodeBadge';
 export { SequenceBuilder } from './components/SequenceBuilder';
 export { ReelFrame } from './components/ReelFrame';
 export { DatabaseCapCard } from './components/DatabaseCapCard';
+export { SceneSlide } from './components/SceneSlide';
+export { PayoffReveal } from './components/PayoffReveal';
+export { CtaScene } from './components/CtaScene';
 
 // i18n kit — infra para apresentações multi-idioma (locale, provider, FitText)
 export {

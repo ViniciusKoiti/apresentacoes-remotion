@@ -1,5 +1,5 @@
 import { SceneLayout, CaptionText } from '../../../lib';
-import { SceneSlide } from '../components/SceneSlide';
+import { SceneSlide } from '../../../lib';
 import { ArchitectureGraph } from '../components/ArchitectureGraph';
 
 export const Scene2Architecture: React.FC = () => {

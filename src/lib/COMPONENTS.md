@@ -23,6 +23,31 @@ Primitivos reutilizáveis entre apresentações. Importar sempre de `../../lib`.
 | `<DatabaseCapCard db delay>` | Card de banco de dados com ícone e classificação CAP |
 | `<SequenceBuilder scenes fps>` | Monta `<Sequence>` automaticamente por duração em segundos |
 | `<ReelFrame top bottom bg>` | Enquadra uma composição 4:5 na área segura de Reels/Stories (9:16) |
+| `<SceneSlide enter exitAt>` | Push horizontal entre cenas (entra da direita / sai pela esquerda) — casa com o whoosh (diretriz 7) |
+| `<PayoffReveal oldValue newValue delay>` | Beat de payoff `~~velho~~ → novo` (valor riscado → virada) num beat só (diretriz 3) |
+| `<CtaScene question cta>` | Cena final padrão: pergunta de dois lados + fade pro fundo pro loop do Reel (diretriz 5) |
+
+### `<SceneSlide>` / `<PayoffReveal>` / `<CtaScene>` — props
+
+```tsx
+// Transição: entra deslizando da direita, sai pela esquerda no frame exitAt
+<SceneSlide enter exitAt={172}>…</SceneSlide>
+// props: enter? (bool), exitAt? (frame), distance? (px, default 70)
+
+// Payoff concentrado — reusa <CodeBadge>; para contar, anime newValue com useCountUp
+<PayoffReveal
+  oldValue="1.000.000" newValue="20" delay={PATH_START}
+  oldColor="#f87171" newColor="#34d399" strikeColor="#f87171"
+  arrow="→" fontSize={24} arrowSize={30} gap={20}
+/>
+
+// CTA final — reusa <SceneLayout> + <CaptionText>; fade pro fundo no fim
+<CtaScene
+  question="Postgres ou banco dedicado?" cta="Comenta aí 👇"
+  ctaColor="#fbbf24" size="title" fitWidth={920}
+  fadeOutAt={46} fadeDuration={12} bg="#111318"
+/>
+```
 
 ## Kit de grafos — `src/lib/graph/`
 

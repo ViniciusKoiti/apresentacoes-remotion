@@ -1,6 +1,6 @@
 import { SceneLayout, CaptionText } from '../../../lib';
 import { EmbeddingRows } from '../components/EmbeddingRows';
-import { SceneSlide } from '../components/SceneSlide';
+import { SceneSlide } from '../../../lib';
 import { useStrings } from '../i18n';
 import { theme } from '../theme';
 

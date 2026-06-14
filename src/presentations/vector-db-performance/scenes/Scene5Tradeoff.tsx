@@ -1,6 +1,6 @@
 import { SceneLayout, CaptionText, CodeBadge, useStagger } from '../../../lib';
 import { PerformanceCards } from '../components/PerformanceCards';
-import { SceneSlide } from '../components/SceneSlide';
+import { SceneSlide } from '../../../lib';
 import { useStrings } from '../i18n';
 import { theme } from '../theme';
 

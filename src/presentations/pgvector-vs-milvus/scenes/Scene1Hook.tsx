@@ -6,7 +6,7 @@ import {
   useCountUp,
   useSpringIn,
 } from '../../../lib';
-import { SceneSlide } from '../components/SceneSlide';
+import { SceneSlide } from '../../../lib';
 import { theme } from '../theme';
 
 /**

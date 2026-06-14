@@ -1,8 +1,10 @@
-import { interpolate, useCurrentFrame } from 'remotion';
+import { useCurrentFrame } from 'remotion';
 import {
   SceneLayout,
   CaptionText,
   CodeBadge,
+  PayoffReveal,
+  SceneSlide,
   useLocale,
   INTL_LOCALE,
 } from '../../../lib';
@@ -13,7 +15,6 @@ import {
   HOP_DRAW,
   HOP_COUNT,
 } from '../components/HnswGraph';
-import { SceneSlide } from '../components/SceneSlide';
 import { useStrings } from '../i18n';
 import { theme } from '../theme';
 
@@ -32,18 +33,6 @@ export const Scene4Hnsw: React.FC = () => {
     ),
   );
   const comparisons = hopsDone * COMPARISONS_PER_HOP;
-
-  // Payoff: o 1M da cena anterior fica congelado e riscado enquanto o
-  // contador novo sobe em degraus — o contraste inteiro num beat só.
-  const strikeOpacity = interpolate(
-    frame,
-    [PATH_START, PATH_START + 12],
-    [0.35, 1],
-    {
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-    },
-  );
 
   return (
     <SceneSlide exitAt={172}>
@@ -75,45 +64,17 @@ export const Scene4Hnsw: React.FC = () => {
             marginBottom: 16,
           }}
         >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 20,
-            }}
-          >
-            <div
-              style={{
-                textDecoration: 'line-through',
-                textDecorationColor: theme.colors.danger,
-                textDecorationThickness: 3,
-                opacity: strikeOpacity * 0.75,
-              }}
-            >
-              <CodeBadge
-                value={(1_000_000).toLocaleString(INTL_LOCALE[locale])}
-                color={theme.colors.slow}
-                delay={0}
-                fontSize={24}
-              />
-            </div>
-            <span
-              style={{
-                color: theme.colors.fast,
-                fontSize: 30,
-                fontWeight: 800,
-                opacity: strikeOpacity,
-              }}
-            >
-              →
-            </span>
-            <CodeBadge
-              value={`${t.comparisons}${comparisons}`}
-              color={theme.colors.fast}
-              delay={PATH_START}
-              fontSize={24}
-            />
-          </div>
+          {/* Payoff: o 1M congela e é riscado enquanto o contador novo sobe
+              em degraus — o contraste inteiro num beat só. */}
+          <PayoffReveal
+            oldValue={(1_000_000).toLocaleString(INTL_LOCALE[locale])}
+            newValue={`${t.comparisons}${comparisons}`}
+            delay={PATH_START}
+            oldColor={theme.colors.slow}
+            newColor={theme.colors.fast}
+            strikeColor={theme.colors.danger}
+            fontSize={24}
+          />
           <CodeBadge
             value={t.scene4.complexity}
             color={theme.colors.fast}
