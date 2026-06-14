@@ -30,7 +30,18 @@ npx remotion render src/index.ts VectorDbPerformanceVideoReel out/vector-db-perf
 
 # Verificar tipos TypeScript (sem emitir arquivos)
 npx tsc --noEmit
+
+# Quality gate
+npm run typecheck    # tsc --noEmit
+npm run lint         # ESLint (lint:fix para auto-corrigir)
+npm run format       # Prettier --write (format:check só verifica)
+npm run check        # typecheck + lint + format:check (tudo de uma vez)
 ```
+
+> **Slash commands** (`.claude/commands/`): `/check` roda o quality gate e corrige
+> o que der; `/publicar-dia <N>` orquestra o pipeline de agents (roteirista →
+> engenheiro-remotion → check → sonoplasta → revisor + peças irmãs) para um dia
+> do plano de conteúdo, parando antes do render.
 
 > **Importante:** o `npm run render` (sem args) embute `--browser-executable`, mas
 > para uma composição específica chame `npx remotion render` direto, passando

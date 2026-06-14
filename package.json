@@ -9,6 +9,12 @@
     "render:i18n": "bash scripts/render-i18n.sh",
     "music:gen": "node --env-file=.env scripts/gen-music.mjs",
     "music:fx": "bash scripts/transform-music.sh",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx}\"",
+    "check": "npm run typecheck && npm run lint && npm run format:check",
     "upgrade": "remotion upgrade"
   },
   "dependencies": {
@@ -22,8 +28,16 @@
     "remotion": "^4.0.0"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.4",
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
-    "typescript": "^5.0.0"
+    "eslint": "^9.39.4",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.3",
+    "globals": "^17.6.0",
+    "prettier": "^3.8.4",
+    "typescript": "^5.0.0",
+    "typescript-eslint": "^8.61.0"
   }
 }
