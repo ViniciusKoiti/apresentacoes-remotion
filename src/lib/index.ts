@@ -14,6 +14,20 @@ export { SequenceBuilder } from './components/SequenceBuilder';
 export { ReelFrame } from './components/ReelFrame';
 export { DatabaseCapCard } from './components/DatabaseCapCard';
 
+// i18n kit — infra para apresentações multi-idioma (locale, provider, FitText)
+export {
+  LOCALES,
+  DEFAULT_LOCALE,
+  localeSchema,
+  LOCALE_LABEL,
+  INTL_LOCALE,
+  LocaleProvider,
+  useLocale,
+  defineStrings,
+  FitText,
+} from './i18n';
+export type { Locale, LocaleProps } from './i18n';
+
 // Graph kit — grafos animados (nós, arestas, pacotes, partição)
 export * from './graph';
 

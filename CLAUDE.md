@@ -18,17 +18,23 @@ Monorepo de vídeos técnicos gerados com [Remotion](https://remotion.dev).
 npm run studio   # Preview interativo no browser (Remotion Studio)
 npm run render   # Render completo (sem especificar composição → renderiza a padrão)
 
-# Render de uma composição específica
-npm run render -- --composition=CapDatabaseChoiceVideo --output=out/cap-database-choice.mp4
+# Render de uma composição específica — o ID e a saída são POSICIONAIS.
+# (NÃO use --composition=… : o Remotion ignora e cai no seletor interativo,
+#  travando o render. Mesma regra do `remotion still`.)
+npx remotion render src/index.ts CapDatabaseChoiceVideo out/cap-database-choice.mp4 \
+  --browser-executable=/usr/bin/chromium-browser
 
 # Render da variante Reels/Stories (9:16) — sufixo "Reel" no id
-npm run render -- --composition=VectorDbPerformanceVideoReel --output=out/vector-db-performance-reel.mp4
+npx remotion render src/index.ts VectorDbPerformanceVideoReel out/vector-db-performance-reel.mp4 \
+  --browser-executable=/usr/bin/chromium-browser
 
 # Verificar tipos TypeScript (sem emitir arquivos)
 npx tsc --noEmit
 ```
 
-> **Importante:** o `--browser-executable=/usr/bin/chromium-browser` já está embutido nos scripts.
+> **Importante:** o `npm run render` (sem args) embute `--browser-executable`, mas
+> para uma composição específica chame `npx remotion render` direto, passando
+> **ID e saída como argumentos posicionais** + o `--browser-executable`.
 > O Chrome Headless Shell baixado pelo Remotion não funciona neste ambiente (WSL2 — falta `libnspr4.so`).
 
 ## Estrutura do projeto
@@ -132,10 +138,34 @@ Use `buildTimeline` quando precisar de `total` para `durationInFrames` da `<Comp
 
 Isole toda a lógica de áudio em um componente `AudioTrack.tsx` separado. Ele fica dentro do `<AbsoluteFill>` principal junto com as cenas visuais. Use `<Sequence from={N}>` para sincronizar SFX com frames específicos e a prop `volume` de `<Audio>` com `interpolate()` para fade in/out dinâmico.
 
+## Regras obrigatórias para novas apresentações
+
+Toda apresentação nova (e revisão de existente) DEVE seguir as duas regras
+abaixo. São inegociáveis — se uma cena precisar violar, justifique no comentário
+da cena. A skill `nova-apresentacao` automatiza esse padrão.
+
+1. **Multi-idioma desde o início (i18n).** Nunca hardcode texto em cena/
+   componente. Strings vivem em `src/presentations/<nome>/i18n.ts`
+   (`defineStrings({ pt, en, es })`); `locale` é prop da `<Composition>` com
+   `<LocaleProvider>`; textos de largura fixa usam `CaptionText fitWidth`/
+   `<FitText>`; números via `INTL_LOCALE[locale]`. Áudio é agnóstico de idioma
+   (sem narração) → o mesmo `AudioTrack` serve as três línguas. Render dos três:
+   `npm run render:i18n -- <CompId> <slug>`. (Kit: `src/lib/i18n/`.)
+2. **Um ator (protagonista visual único).** Um mesmo objeto/dado atravessa as
+   cenas e carrega a narrativa: aparece na dor do hook, reaparece transformado
+   no meio e protagoniza o payoff concentrado. Ex.: a query `"tênis de corrida"`
+   (vector-db); o dataset `1M→1B vetores` (pgvector). Defina o ator ANTES de
+   escrever cenas. Cena sem o ator = slide solto → refazer.
+
+Referência canônica das duas regras: `src/presentations/vector-db-performance/`.
+
 ## Adicionando uma nova apresentação
 
-1. Criar `src/presentations/<nome>/Composition.tsx`
-2. Criar `src/presentations/<nome>/index.ts` — exportar o componente e um objeto `<camelCase>Meta`:
+0. **Definir o ator** e o arco (hook invertido → meio → payoff → CTA) — regra 2.
+1. Criar `src/presentations/<nome>/i18n.ts` (`defineStrings`) — regra 1, antes das cenas.
+2. Criar `src/presentations/<nome>/Composition.tsx` com props `locale?` e `music?`,
+   envolvendo as cenas em `<LocaleProvider locale dictionaries>`.
+3. Criar `src/presentations/<nome>/index.ts` — exportar o componente e um objeto `<camelCase>Meta`:
    ```typescript
    export { MinhaComposicao } from './Composition';
 
@@ -147,7 +177,9 @@ Isole toda a lógica de áudio em um componente `AudioTrack.tsx` separado. Ele f
      height: 1350,               // 4:5 para LinkedIn
    };
    ```
-3. Importar e registrar em `src/Root.tsx`
+4. Importar e registrar em `src/Root.tsx` (composição 4:5 + variante `<id>Reel`
+   com `music={false}` dentro de `<ReelFrame>`).
+5. Áudio com a skill `gerar-musica` (duas faixas). Render com a skill `renderizar`.
 
 ## Diretrizes de conteúdo — fluidez para Instagram
 
@@ -203,6 +235,78 @@ justifique no comentário da cena.
   o conteúdo fica na área segura central (UI do Instagram cobre ~140px no topo e
   ~260px na base). Nenhuma cena precisa ser duplicada.
 
+## Geração multi-idioma (i18n)
+
+Uma mesma composição gera o vídeo em vários idiomas (PT/EN/ES) **sem duplicar
+cenas nem mexer no timing**. O kit fica em `src/lib/i18n/` (API em
+`COMPONENTS.md`). Premissa central: **o áudio é agnóstico de idioma** — não há
+narração, só trilha + SFX disparados por *frame*/evento visual. Logo o sync
+medido por RMS (drop, riser) é preservado de graça nas três línguas; só o texto
+na tela muda.
+
+**Padrão (3 passos, ver `vector-db-performance/` como referência):**
+
+1. `i18n.ts` — `defineStrings({ pt, en, es })`. Só texto traduzível; termos
+   técnicos (HNSW, O(N), nomes de produtos) ficam fora. Termos-protagonistas em
+   `terms` e compostos nas frases que os reusam (a busca atravessa as cenas
+   coerente em qualquer idioma).
+2. `Composition.tsx` — prop `locale?: Locale` (default `'pt'`) e
+   `<LocaleProvider locale dictionaries>` embrulhando as cenas.
+3. cenas/componentes — `const t = useStrings()`; texto de largura fixa usa
+   `<FitText>` ou `CaptionText fitWidth={…}` (encolhe a fonte p/ caber, nunca
+   cresce — traduções mais longas cabem no mesmo espaço/tempo). Números via
+   `toLocaleString(INTL_LOCALE[locale])` (1.000.000 em PT/ES vs 1,000,000 em EN).
+
+**Render:** `scripts/render-i18n.sh <Composicao> <slug> [locale...]` → um arquivo
+por idioma em `out/<locale>/<slug>.mp4`. Sem argumentos de idioma, renderiza os três.
+
+> **Não usar voz/TTS por idioma** enquanto o timing for travado na trilha: a
+> duração da narração muda por língua e desmonta o drop frame-locked.
+
+## Áudio: reusar/transformar antes de gerar
+
+**Nem toda apresentação precisa de música nova.** Antes de gastar geração por
+IA, prefira **reusar uma faixa existente** (`public/music/*/`), possivelmente
+**transformada** para soar diferente — slowed, acelerada, pitch, reverse (o
+`sfx/riser.mp3` já é o `whoosh` revertido + esticado). Use a skill `gerar-musica`
+(que cobre os dois caminhos) e:
+
+```bash
+npm run music:fx -- slowed public/music/<apr-A>/drop.mp3 public/music/<apr-B>/tension.mp3 0.85
+# slow | fast | slowed | spedup | reverse ; depois remeça o downbeat
+```
+
+Ordem de preferência: **reusar/transformar → royalty-free (Incompetech) → gerar por IA**.
+
+## Geração de música por IA (Suno API)
+
+Quando reusar não servir, trilhas podem ser geradas via Suno (sunoapi.org) e
+baixadas como candidatas. Token em `.env` (`SUNO_API_KEY` — **gitignored, nunca
+commitar**; `.env.example` é a referência versionável).
+
+```bash
+# valida token e mostra saldo (não gasta crédito de geração)
+set -a; source .env; set +a
+curl -s -H "Authorization: Bearer $SUNO_API_KEY" "$SUNO_API_BASE/api/v1/generate/credit"
+
+# gera faixas instrumentais (2 candidatas por faixa) — usa polling, sem webhook
+npm run music:gen -- \
+  --out public/music/<apresentação>/candidates \
+  --model V4_5 \
+  --track "tension:tense minimal dark electronic build-up, no drop, cinematic" \
+  --track "drop:energetic uplifting electronic drop, driving beat, triumphant"
+```
+
+Fluxo: `scripts/gen-music.mjs` dispara `POST /api/v1/generate`
+(`customMode+instrumental`), faz polling em `GET /api/v1/generate/record-info`
+até `status=SUCCESS` e baixa cada `audioUrl` para `candidates/` (pasta
+gitignored). **Depois é processo manual:** ouvir, escolher a faixa final, movê-la
+para `public/music/<apresentação>/{tension,drop}.mp3`, então medir o downbeat por
+RMS (ffmpeg) e montar o `AudioTrack` de duas faixas (ver diretrizes 8–9).
+
+> **Licença:** Suno concede direitos comerciais da saída nos planos pagos —
+> confira o plano da sua conta antes de publicar.
+
 ## Apresentações existentes
 
 ### `CheckoutCapVideo`
@@ -255,27 +359,29 @@ justifique no comentário da cena.
 - **Formato:** 1080×1350, 30s, 30fps
 - **Tema:** pgvector vs Milvus — extensão embutida vs banco vetorial dedicado (arquitetura, consulta, escala, trade-off operacional)
 - **Saída:** `out/pgvector-vs-milvus.mp4`
-- **Áudio:** só SFX por enquanto (sem trilha em `music/pgvector-vs-milvus/`)
+- **Áudio:** duas faixas (diretriz 8), geradas por IA (Suno). `tension.mp3` cobre frames 0–449 (fase do problema) e corta para `drop.mp3` no **frame 450** (`startFrom=15` — downbeat medido por RMS em 0.50s). Riser 430–450 + `network-break` no 450 (o nó "racha"). SFX: pops nos cards/shards, whooshes nos pushes do `SceneSlide`, click no CTA. Variante Reel renderiza com `music={false}`.
+- **Narrativa (redesenho Trilha A):** protagonista é o **dataset crescente** — `1.000.000 vetores` num nó Postgres suando (hook invertido, p99 escalando ao vermelho), que salta `1.000.000 → 1.000.000.000` na virada (cena 4 = drop), estourando o nó único → cluster de shards do Milvus. Hook invertido + payoff concentrado num beat + fusão trade-off/conclusão em payoff + CTA, seguindo as diretrizes.
 
 **Mapa de cenas:**
 
 | Cena | Frames | Tempo | Conteúdo |
 |------|--------|-------|----------|
-| 1 | 0–119 | 0–4s | Hook — extensão do Postgres vs banco dedicado |
+| 1 | 0–119 | 0–4s | Hook invertido — 1 nó Postgres com 1M vetores, p99 escalando → "extensão ou dedicado?" |
 | 2 | 120–299 | 4–10s | Arquitetura — app→PG único vs cluster (proxy/query/data/index) |
 | 3 | 300–449 | 10–15s | Consulta — SQL com `<=>` e JOIN vs `client.search()` com filtro escalar |
-| 4 | 450–629 | 15–21s | Escala — vertical (milhões) vs horizontal com shards (bilhões) |
-| 5 | 630–779 | 21–26s | Trade-off — simplicidade operacional vs escala dedicada |
-| 6 | 780–899 | 26–30s | Conclusão — comece no pgvector, migre quando a escala mandar |
+| 4 | 450–629 | 15–21s | **Virada/drop** — payoff `~~1.000.000~~ → 1.000.000.000`; vertical (1 nó) vs horizontal (shards) |
+| 5 | 630–779 | 21–26s | Payoff do trade-off — simplicidade que você já opera vs escala dedicada (ToolCards) |
+| 6 | 780–899 | 26–30s | CTA — "Comece no pgvector ou já vai de dedicado?" + fade pro loop |
 
-**Cores do tema:** `pg` `#38bdf8` · `milvus` `#a78bfa` · `success` `#34d399` · `danger` `#f87171`
+**Cores do tema:** `pg` `#38bdf8` · `milvus` `#a78bfa` · `success` `#34d399` · `danger` `#f87171` · `warn` `#fbbf24`
 
 ### `VectorDbPerformanceVideo`
 
 - **Arquivo:** `src/presentations/vector-db-performance/`
 - **Formato:** 1080×1350, 27s, 30fps
 - **Tema:** Vector databases e desempenho — embeddings, força bruta O(N) vs índice HNSW O(log N), trade-off velocidade × recall
-- **Saída:** `out/vector-db-performance.mp4`
+- **Saída:** `out/<locale>/vector-db-performance.mp4` (PT/EN/ES)
+- **i18n:** apresentação **de referência** do kit multi-idioma (ver seção "Geração multi-idioma"). Strings em `i18n.ts`; `locale` via prop; render com `scripts/render-i18n.sh VectorDbPerformanceVideo vector-db-performance`.
 - **Áudio:** duas faixas (ver diretriz 8): `tension.mp3` ("Cipher", arco de tensão crescente, frames 0–419) corta para `drop.mp3` ("Voxel Revolution", tempo forte em t=13.8s → `startFrom=414`) exatamente no frame 420, junto com o corte visual e o payoff 1M→20. Riser nos frames 397–420. SFX: snap no carimbo ✗, ticks por salto do HNSW, pops nos cards. A variante Reel renderiza com `music={false}` — trilha entra pela biblioteca do Instagram.
 - **Narrativa:** protagonista visual é a query `"tênis de corrida"` — falha no `LIKE` (cena 1), vira embedding com tag "sua busca" (cena 2), é o nó central da força bruta (cena 3) e encontra `"sapato esportivo" ✓` no HNSW (cena 4).
 

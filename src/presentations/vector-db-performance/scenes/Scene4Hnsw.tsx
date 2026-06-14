@@ -1,5 +1,5 @@
 import { interpolate, useCurrentFrame } from 'remotion';
-import { SceneLayout, CaptionText, CodeBadge } from '../../../lib';
+import { SceneLayout, CaptionText, CodeBadge, useLocale, INTL_LOCALE } from '../../../lib';
 import {
   HnswGraph,
   PATH_START,
@@ -8,6 +8,7 @@ import {
   HOP_COUNT,
 } from '../components/HnswGraph';
 import { SceneSlide } from '../components/SceneSlide';
+import { useStrings } from '../i18n';
 import { theme } from '../theme';
 
 // HNSW avalia poucos vizinhos por salto — o contador anda em degraus
@@ -15,6 +16,8 @@ const COMPARISONS_PER_HOP = 4;
 
 export const Scene4Hnsw: React.FC = () => {
   const frame = useCurrentFrame();
+  const t = useStrings();
+  const locale = useLocale();
   const hopsDone = Math.max(
     0,
     Math.min(
@@ -36,9 +39,10 @@ export const Scene4Hnsw: React.FC = () => {
       <SceneLayout justify="space-between">
         <div style={{ marginTop: 40, width: '100%' }}>
           <CaptionText
-            text="Vector DB indexa em grafo (HNSW)."
+            text={t.scene4.title}
             size="title"
             delayIn={0}
+            fitWidth={920}
           />
         </div>
         <div
@@ -76,7 +80,7 @@ export const Scene4Hnsw: React.FC = () => {
               }}
             >
               <CodeBadge
-                value="1.000.000"
+                value={(1_000_000).toLocaleString(INTL_LOCALE[locale])}
                 color={theme.colors.slow}
                 delay={0}
                 fontSize={24}
@@ -93,14 +97,14 @@ export const Scene4Hnsw: React.FC = () => {
               →
             </span>
             <CodeBadge
-              value={`comparações: ${comparisons}`}
+              value={`${t.comparisons}${comparisons}`}
               color={theme.colors.fast}
               delay={PATH_START}
               fontSize={24}
             />
           </div>
           <CodeBadge
-            value="O(log N) — latência quase constante"
+            value={t.scene4.complexity}
             color={theme.colors.fast}
             delay={135}
             fontSize={24}

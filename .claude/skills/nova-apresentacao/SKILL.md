@@ -1,0 +1,59 @@
+---
+name: nova-apresentacao
+description: Cria uma nova apresentação/vídeo Remotion neste repositório seguindo TODOS os padrões obrigatórios — multi-idioma (i18n) desde o início e um ator (protagonista visual único atravessando as cenas). Use quando o usuário pedir um vídeo/apresentação novo, ou para revisar um existente contra os padrões.
+---
+
+# Nova apresentação — padrão obrigatório do repositório
+
+Toda apresentação nova segue estas DUAS regras inegociáveis (ver também
+"Regras obrigatórias" no CLAUDE.md). Se uma cena precisar violar alguma,
+justifique no comentário da cena.
+
+## Regra 1 — Multi-idioma desde o início (nunca hardcode texto)
+
+Nenhuma string de texto fica hardcoded numa cena/componente. Desde o primeiro
+commit:
+
+1. Crie `src/presentations/<nome>/i18n.ts` com `defineStrings({ pt, en, es })`
+   (kit `src/lib/i18n/`). Só texto traduzível — termos técnicos (HNSW, SQL,
+   nomes de produto, O(N)) ficam fora. Termos-protagonistas em `terms` e
+   compostos nas frases que os reusam.
+2. `Composition.tsx` recebe `locale?: Locale` (default `DEFAULT_LOCALE`) e
+   envolve as cenas em `<LocaleProvider locale dictionaries>`. Também aceita
+   `music?: boolean` (Reel usa `music={false}`).
+3. Cenas/componentes leem `const t = useStrings()`. Texto de largura fixa usa
+   `CaptionText fitWidth={…}` ou `<FitText>` (encolhe, nunca cresce → traduções
+   longas cabem no mesmo espaço/tempo). Números via
+   `toLocaleString(INTL_LOCALE[locale])`.
+
+Referência canônica: `src/presentations/vector-db-performance/`.
+
+## Regra 2 — Um ator (protagonista visual único)
+
+Um mesmo objeto/dado atravessa as cenas e carrega a narrativa (diretriz 2).
+Ex.: a query `"tênis de corrida"` (vector-db); o dataset `1M→1B vetores`
+(pgvector). Defina o ator ANTES de escrever cenas e garanta que ele:
+- aparece no hook (na dor concreta),
+- reaparece transformado nas cenas do meio,
+- protagoniza o payoff concentrado (um beat só).
+Cenas que não carregam o ator viram slides soltos — refaça.
+
+## Passos
+
+1. **Defina o ator e o arco** (hook invertido → meio → payoff → CTA). Confirme
+   com o usuário o ator e a dor do hook antes de codar (decisão criativa).
+2. **Scaffold:**
+   - `src/presentations/<nome>/{Composition.tsx, theme.ts, i18n.ts, AudioTrack.tsx, index.ts}`
+   - `scenes/` e `components/`
+   - `index.ts` exporta o componente e `<camelCase>Meta` (id único, fps, durationInFrames, width 1080, height 1350).
+3. **Cenas** seguindo as diretrizes editoriais do CLAUDE.md: hook invertido
+   (dor no frame 0), 1 ideia por beat, payoff concentrado, sem conclusão
+   redundante (última cena = CTA de 2 lados + fade pro loop). Transições com
+   `SceneSlide` (push) — exceção: a virada problema→solução é corte seco + drop.
+4. **Registre** em `src/Root.tsx` (composição 4:5 + variante `<id>Reel` com
+   `music={false}` dentro de `<ReelFrame>`).
+5. **Áudio:** use a skill `gerar-musica` (duas faixas: tensão→drop na virada).
+6. **Valide:** `npx tsc --noEmit`, depois stills dos beats-chave
+   (`npx remotion still src/index.ts <Comp> out/_smoke/x.png --frame=N --browser-executable=/usr/bin/chromium-browser`).
+7. **Render:** use a skill `renderizar`.
+8. **Documente** a apresentação no CLAUDE.md (mapa de cenas, ator, áudio, cores).

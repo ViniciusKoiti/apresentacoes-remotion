@@ -6,31 +6,14 @@
  * distância = significado.
  */
 import { CodeBadge, useStagger, useAnimateIn } from '../../../lib';
+import { useStrings } from '../i18n';
 import { theme } from '../theme';
 
-const ITEMS: Array<{
-  text: string;
-  vector: string;
-  accent: string;
-  tag?: string;
-}> = [
-  {
-    text: '"tênis de corrida"',
-    vector: '[ 0.82, -0.41, 0.20, … ]',
-    accent: theme.colors.query,
-    tag: 'sua busca',
-  },
-  {
-    text: '"sapato esportivo"',
-    vector: '[ 0.79, -0.38, 0.24, … ]',
-    accent: theme.colors.vector,
-  },
-  {
-    text: '"notebook gamer"',
-    vector: '[-0.55, 0.91, -0.67, … ]',
-    accent: theme.colors.textSecondary,
-  },
-];
+type Item = { text: string; vector: string; accent: string; tag?: string };
+
+// Vetores e cores são fixos; o texto vem do dicionário (protagonista da
+// narrativa: query ciano + vizinho roxo + distante cinza).
+const VECTORS = ['[ 0.82, -0.41, 0.20, … ]', '[ 0.79, -0.38, 0.24, … ]', '[-0.55, 0.91, -0.67, … ]'];
 
 const Row: React.FC<{
   text: string;
@@ -94,7 +77,13 @@ const Row: React.FC<{
 };
 
 export const EmbeddingRows: React.FC = () => {
-  const delays = useStagger(ITEMS.length, 14, 10);
+  const t = useStrings();
+  const items: Item[] = [
+    { text: t.terms.query,    vector: VECTORS[0], accent: theme.colors.query,        tag: t.terms.yourSearch },
+    { text: t.terms.neighbor, vector: VECTORS[1], accent: theme.colors.vector },
+    { text: t.terms.distant,  vector: VECTORS[2], accent: theme.colors.textSecondary },
+  ];
+  const delays = useStagger(items.length, 14, 10);
 
   return (
     <div
@@ -106,7 +95,7 @@ export const EmbeddingRows: React.FC = () => {
         maxWidth: 880,
       }}
     >
-      {ITEMS.map((item, i) => (
+      {items.map((item, i) => (
         <Row key={item.text} {...item} delay={delays[i]} />
       ))}
     </div>

@@ -1,38 +1,44 @@
-import { SceneLayout, CaptionText, CodeBadge } from '../../../lib';
+import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
+import { SceneLayout, CaptionText } from '../../../lib';
 import { theme } from '../theme';
 
+/**
+ * Beat final de engajamento (diretriz 5): pergunta de dois lados defensáveis
+ * pra puxar comentário. Nos últimos frames tudo apaga pro fundo puro — quando
+ * o Reel loopa, a emenda com o frame 0 fica invisível.
+ */
 export const Scene6Conclusion: React.FC = () => {
+  const frame = useCurrentFrame();
+  const fadeOut = interpolate(frame, [104, 118], [1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
   return (
-    <SceneLayout justify="center">
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: 56,
-        }}
-      >
-        <CaptionText
-          text="Não é hype. É escala."
-          sub="Já roda Postgres e tem milhões de vetores? pgvector. Bilhões, latência crítica e time de infra? Milvus."
-          size="headline"
-          delayIn={0}
-        />
-        <div style={{ display: 'flex', gap: 24 }}>
-          <CodeBadge
-            value="comece no pgvector"
-            color={theme.colors.pg}
-            delay={45}
-            fontSize={24}
+    <AbsoluteFill style={{ opacity: fadeOut }}>
+      <SceneLayout justify="center">
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: 36,
+          }}
+        >
+          <CaptionText
+            text="Comece no pgvector ou já vai de dedicado?"
+            size="headline"
+            delayIn={0}
+            fitWidth={940}
           />
-          <CodeBadge
-            value="migre quando a escala mandar"
-            color={theme.colors.milvus}
-            delay={57}
-            fontSize={24}
+          <CaptionText
+            text="Comenta seu caso 👇"
+            size="body"
+            delayIn={14}
+            color={theme.colors.warn}
           />
         </div>
-      </div>
-    </SceneLayout>
+      </SceneLayout>
+    </AbsoluteFill>
   );
 };

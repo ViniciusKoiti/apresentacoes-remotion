@@ -5,6 +5,7 @@
  */
 import { AnimatedGraph, ringLayout } from '../../../lib';
 import type { GraphEdgeDef, GraphNodeDef } from '../../../lib';
+import { useStrings } from '../i18n';
 import { theme } from '../theme';
 
 const W = 920;
@@ -14,36 +15,6 @@ const CY = H / 2;
 const VECTOR_COUNT = 10;
 
 const ring = ringLayout(VECTOR_COUNT, { cx: CX, cy: CY, r: 225 });
-
-const nodes: GraphNodeDef[] = [
-  {
-    id: 'q',
-    x: CX,
-    y: CY,
-    r: 52,
-    label: 'query',
-    accent: theme.colors.query,
-    // Continuidade com a cena 2: a query É "tênis de corrida" (ciano)
-    chip: {
-      text: '"tênis de corrida"',
-      color: theme.colors.query,
-      delay: 10,
-      fontSize: 14,
-      mono: true,
-    },
-    chipOffset: 20,
-  },
-  ...ring.map(
-    (p, i): GraphNodeDef => ({
-      id: `v${i}`,
-      ...p,
-      r: 28,
-      accent: theme.colors.vector,
-      glow: false,
-      delay: 8 + i * 3,
-    })
-  ),
-];
 
 const edges: GraphEdgeDef[] = ring.map(
   (_, i): GraphEdgeDef => ({
@@ -62,6 +33,36 @@ const edges: GraphEdgeDef[] = ring.map(
   })
 );
 
-export const BruteForceGraph: React.FC = () => (
-  <AnimatedGraph width={W} height={H} nodes={nodes} edges={edges} />
-);
+export const BruteForceGraph: React.FC = () => {
+  const t = useStrings();
+  const nodes: GraphNodeDef[] = [
+    {
+      id: 'q',
+      x: CX,
+      y: CY,
+      r: 52,
+      label: 'query',
+      accent: theme.colors.query,
+      // Continuidade com a cena 2: a query É o termo-protagonista (ciano)
+      chip: {
+        text: t.terms.query,
+        color: theme.colors.query,
+        delay: 10,
+        fontSize: 14,
+        mono: true,
+      },
+      chipOffset: 20,
+    },
+    ...ring.map(
+      (p, i): GraphNodeDef => ({
+        id: `v${i}`,
+        ...p,
+        r: 28,
+        accent: theme.colors.vector,
+        glow: false,
+        delay: 8 + i * 3,
+      })
+    ),
+  ];
+  return <AnimatedGraph width={W} height={H} nodes={nodes} edges={edges} />;
+};

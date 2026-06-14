@@ -105,7 +105,10 @@ export const RemotionRoot: React.FC = () => {
             // Instagram na hora de postar (ver CLAUDE.md, "Formatos")
             component: () => <VectorDbPerformanceVideo music={false} />,
           },
-          { meta: pgvectorVsMilvusMeta, component: PgvectorVsMilvusVideo },
+          {
+            meta: pgvectorVsMilvusMeta,
+            component: () => <PgvectorVsMilvusVideo music={false} />,
+          },
           { meta: algoritmoGeneticoMeta, component: AlgoritmoGeneticoVideo },
         ] as const
       ).map(({ meta, component: Video }) => (

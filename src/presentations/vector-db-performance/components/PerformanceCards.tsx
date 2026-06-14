@@ -4,6 +4,7 @@
  * dos cards de Consistência vs Disponibilidade do vídeo de CAP.
  */
 import { AnimatedCard } from '../../../lib';
+import { useStrings } from '../i18n';
 import { theme } from '../theme';
 
 const Card: React.FC<{
@@ -42,22 +43,22 @@ const Card: React.FC<{
   </AnimatedCard>
 );
 
-export const PerformanceCards: React.FC = () => (
-  <div style={{ display: 'flex', gap: 36 }}>
-    <Card
-      delay={8}
-      accent={theme.colors.fast}
-      title="Velocidade"
-      lines={[
-        'Busca aproximada (ANN)',
-        'milissegundos, mesmo com bilhões de vetores',
-      ]}
-    />
-    <Card
-      delay={28}
-      accent={theme.colors.recall}
-      title="Precisão (recall)"
-      lines={['~95–99% dos vizinhos certos']}
-    />
-  </div>
-);
+export const PerformanceCards: React.FC = () => {
+  const t = useStrings();
+  return (
+    <div style={{ display: 'flex', gap: 36 }}>
+      <Card
+        delay={8}
+        accent={theme.colors.fast}
+        title={t.cards.speedTitle}
+        lines={t.cards.speedLines}
+      />
+      <Card
+        delay={28}
+        accent={theme.colors.recall}
+        title={t.cards.recallTitle}
+        lines={t.cards.recallLines}
+      />
+    </div>
+  );
+};

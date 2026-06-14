@@ -222,6 +222,58 @@ import { Population } from '../../lib';
 > Sinergia: `<BarChart>` serve de gráfico de convergência (fitness médio por
 > geração) ao lado da `<Population>`.
 
+## Kit i18n — `src/lib/i18n/`
+
+Infra para gerar a mesma apresentação em vários idiomas **sem duplicar cenas nem
+mexer no timing**. O idioma é um `inputProp` (`locale`); as strings vivem num
+dicionário por apresentação; o `<FitText>` garante que traduções mais longas
+caibam no mesmo espaço (o timing é travado na trilha — texto não pode esticar a cena).
+
+| Export | O que faz |
+|--------|-----------|
+| `LOCALES` / `Locale` | Idiomas suportados (`'pt' \| 'en' \| 'es'`) e o tipo |
+| `DEFAULT_LOCALE` | Idioma canônico (`'pt'`) — fonte do roteiro e fallback |
+| `localeSchema` | Schema Zod `{ locale }` para `<Composition schema>` (dropdown no Studio) |
+| `LOCALE_LABEL` | Nome legível de cada idioma (logs, nomes de arquivo) |
+| `defineStrings(dicts)` | Liga os dicionários ao contexto → devolve `{ dictionaries, useStrings }` tipado |
+| `<LocaleProvider locale dictionaries>` | Embrulha as cenas; resolve o dicionário do idioma (fallback p/ PT) |
+| `useLocale()` | Idioma ativo (escolher fonte, formatar números, ramificar layout) |
+| `<FitText maxWidth fontSize maxLines>` | Texto que encolhe p/ caber numa largura fixa — nunca cresce além de `fontSize` |
+
+**Fluxo numa apresentação (3 passos):**
+
+```typescript
+// 1. i18n.ts — dicionários + hook tipado
+import { defineStrings } from '../../lib';
+export const { dictionaries, useStrings } = defineStrings({
+  pt: { hook: 'tudo ou nada' },
+  en: { hook: 'all or nothing' },
+  es: { hook: 'todo o nada' },
+} as const);
+
+// 2. Composition.tsx — locale via schema/defaultProps + provider
+import { localeSchema, LocaleProvider, DEFAULT_LOCALE } from '../../lib';
+import { dictionaries } from './i18n';
+// na <Composition>: schema={localeSchema} defaultProps={{ locale: DEFAULT_LOCALE }}
+export const MeuVideo: React.FC<{ locale: Locale }> = ({ locale }) => (
+  <AbsoluteFill>
+    <LocaleProvider locale={locale} dictionaries={dictionaries}>
+      <SequenceBuilder scenes={SCENES} fps={30} />
+    </LocaleProvider>
+  </AbsoluteFill>
+);
+
+// 3. cena — string traduzida + auto-fit
+import { FitText } from '../../lib';
+import { useStrings } from '../i18n';
+const t = useStrings();
+<FitText maxWidth={920} fontSize={52} maxLines={2}>{t.hook}</FitText>
+```
+
+Render por idioma (ID/saída posicionais — `--composition=` cai no seletor interativo):
+`npx remotion render src/index.ts MeuVideo out/en/meu-video.mp4 --props='{"locale":"en"}' --browser-executable=/usr/bin/chromium-browser`
+ou, para todos de uma vez: `npm run render:i18n -- MeuVideo meu-video`
+
 ## Utils
 
 | Export | O que faz |

@@ -1,6 +1,7 @@
 import { interpolate, useCurrentFrame } from 'remotion';
 import { SceneLayout, CaptionText, CodeBadge, useSpringIn } from '../../../lib';
 import { SceneSlide } from '../components/SceneSlide';
+import { useStrings } from '../i18n';
 import { theme } from '../theme';
 
 const STAMP_AT = 10;
@@ -12,6 +13,7 @@ const STAMP_AT = 10;
  */
 export const Scene1Hook: React.FC = () => {
   const frame = useCurrentFrame();
+  const t = useStrings();
   const stamp = useSpringIn(STAMP_AT, { damping: 12, stiffness: 220 });
 
   // Tranco no badge quando o carimbo bate — jitter horizontal decaindo
@@ -44,7 +46,7 @@ export const Scene1Hook: React.FC = () => {
             }}
           >
             <CodeBadge
-              value={`WHERE nome LIKE '%tênis%'`}
+              value={t.scene1.like}
               color={theme.colors.slow}
               delay={0}
               fontSize={30}
@@ -66,15 +68,16 @@ export const Scene1Hook: React.FC = () => {
             </span>
           </div>
           <CaptionText
-            text='não encontra "sapato esportivo"'
+            text={t.scene1.notFound}
             size="body"
             delayIn={STAMP_AT + 4}
             color={theme.colors.textSecondary}
           />
           <CaptionText
-            text="E se o banco buscasse por significado?"
+            text={t.scene1.question}
             size="headline"
             delayIn={40}
+            fitWidth={920}
           />
         </div>
       </SceneLayout>

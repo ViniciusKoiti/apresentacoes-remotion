@@ -7,6 +7,7 @@
  */
 import { AnimatedGraph } from '../../../lib';
 import type { GraphEdgeDef, GraphNodeDef } from '../../../lib';
+import { useStrings } from '../i18n';
 import { theme } from '../theme';
 
 const W = 920;
@@ -47,8 +48,10 @@ export const HOP_GAP = 14;
 export const HOP_DRAW = 12;
 export const HOP_COUNT = 5;
 
-const nodes: GraphNodeDef[] = Object.entries(POSITIONS).map(
-  ([id, p], idx): GraphNodeDef => {
+// O texto do chip do alvo (vizinho ✓) é o único conteúdo traduzível — vem do
+// dicionário no render; geometria e arestas são fixas.
+const buildNodes = (targetChip: string): GraphNodeDef[] =>
+  Object.entries(POSITIONS).map(([id, p], idx): GraphNodeDef => {
     if (id === 'e') {
       return {
         id, ...p, r: 36, label: 'Q',
@@ -63,7 +66,7 @@ const nodes: GraphNodeDef[] = Object.entries(POSITIONS).map(
         // Payoff narrativo: o HNSW encontra exatamente o item que o
         // LIKE da cena 1 não achou.
         chip: {
-          text: '"sapato esportivo" ✓',
+          text: targetChip,
           color: theme.colors.fast,
           delay: PATH_START + PATH.length * HOP_GAP + 14,
           fontSize: 14,
@@ -77,8 +80,7 @@ const nodes: GraphNodeDef[] = Object.entries(POSITIONS).map(
       accent: theme.colors.vector, glow: false,
       delay: 4 + idx * 2,
     };
-  }
-);
+  });
 
 const edges: GraphEdgeDef[] = [
   // Vizinhança de fundo — discreta
@@ -108,6 +110,8 @@ const edges: GraphEdgeDef[] = [
   ),
 ];
 
-export const HnswGraph: React.FC = () => (
-  <AnimatedGraph width={W} height={H} nodes={nodes} edges={edges} />
-);
+export const HnswGraph: React.FC = () => {
+  const t = useStrings();
+  const nodes = buildNodes(`${t.terms.neighbor} ✓`);
+  return <AnimatedGraph width={W} height={H} nodes={nodes} edges={edges} />;
+};

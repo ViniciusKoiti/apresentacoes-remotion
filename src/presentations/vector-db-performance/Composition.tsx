@@ -1,5 +1,6 @@
 import { AbsoluteFill } from 'remotion';
-import { SequenceBuilder } from '../../lib';
+import { SequenceBuilder, LocaleProvider, DEFAULT_LOCALE, type Locale } from '../../lib';
+import { dictionaries } from './i18n';
 import { theme } from './theme';
 import { AudioTrack } from './AudioTrack';
 import { Scene1Hook } from './scenes/Scene1Hook';
@@ -21,13 +22,20 @@ const SCENES = [
 interface Props {
   /** Trilha de fundo embutida. Desligar na variante Reel. Default: true. */
   music?: boolean;
+  /** Idioma do texto na tela. Áudio é idêntico em todos. Default: 'pt'. */
+  locale?: Locale;
 }
 
-export const VectorDbPerformanceVideo: React.FC<Props> = ({ music = true }) => {
+export const VectorDbPerformanceVideo: React.FC<Props> = ({
+  music = true,
+  locale = DEFAULT_LOCALE,
+}) => {
   return (
     <AbsoluteFill style={{ backgroundColor: theme.colors.bg }}>
       <AudioTrack music={music} />
-      <SequenceBuilder scenes={SCENES} fps={30} />
+      <LocaleProvider locale={locale} dictionaries={dictionaries}>
+        <SequenceBuilder scenes={SCENES} fps={30} />
+      </LocaleProvider>
     </AbsoluteFill>
   );
 };

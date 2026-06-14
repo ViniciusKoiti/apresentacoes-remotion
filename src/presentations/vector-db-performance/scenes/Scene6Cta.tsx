@@ -1,5 +1,6 @@
 import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
 import { SceneLayout, CaptionText } from '../../../lib';
+import { useStrings } from '../i18n';
 import { theme } from '../theme';
 
 /**
@@ -9,6 +10,7 @@ import { theme } from '../theme';
  */
 export const Scene6Cta: React.FC = () => {
   const frame = useCurrentFrame();
+  const t = useStrings();
   const fadeOut = interpolate(frame, [46, 58], [1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
@@ -26,12 +28,13 @@ export const Scene6Cta: React.FC = () => {
           }}
         >
           <CaptionText
-            text="Rodaria isso no Postgres ou num banco dedicado?"
+            text={t.scene6.question}
             size="title"
             delayIn={0}
+            fitWidth={920}
           />
           <CaptionText
-            text="Comenta aí 👇"
+            text={t.scene6.cta}
             size="body"
             delayIn={14}
             color={theme.colors.recall}

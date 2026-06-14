@@ -6,10 +6,14 @@
   "scripts": {
     "studio": "remotion studio src/index.ts --browser-executable=/usr/bin/chromium-browser",
     "render": "remotion render src/index.ts --browser-executable=/usr/bin/chromium-browser",
+    "render:i18n": "bash scripts/render-i18n.sh",
+    "music:gen": "node --env-file=.env scripts/gen-music.mjs",
+    "music:fx": "bash scripts/transform-music.sh",
     "upgrade": "remotion upgrade"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",
+    "@remotion/layout-utils": "^4.0.473",
     "@remotion/media-utils": "^4.0.0",
     "@remotion/renderer": "^4.0.0",
     "react": "^18.2.0",

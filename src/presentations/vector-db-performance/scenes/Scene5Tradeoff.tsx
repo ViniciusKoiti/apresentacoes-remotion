@@ -1,6 +1,7 @@
 import { SceneLayout, CaptionText, CodeBadge, useStagger } from '../../../lib';
 import { PerformanceCards } from '../components/PerformanceCards';
 import { SceneSlide } from '../components/SceneSlide';
+import { useStrings } from '../i18n';
 import { theme } from '../theme';
 
 const TOOLS = ['pgvector', 'Pinecone', 'Qdrant', 'Milvus'];
@@ -10,6 +11,7 @@ const TOOLS = ['pgvector', 'Pinecone', 'Qdrant', 'Milvus'];
  * argumento desta cena; fundir as duas devolve tempo ao vídeo.
  */
 export const Scene5Tradeoff: React.FC = () => {
+  const t = useStrings();
   const delays = useStagger(TOOLS.length, 8, 55);
 
   return (
@@ -17,9 +19,10 @@ export const Scene5Tradeoff: React.FC = () => {
       <SceneLayout justify="space-between">
         <div style={{ marginTop: 40, width: '100%' }}>
           <CaptionText
-            text="Desempenho não é mágica. É índice + trade-off."
+            text={t.scene5.title}
             size="title"
             delayIn={0}
+            fitWidth={920}
           />
         </div>
         <div
