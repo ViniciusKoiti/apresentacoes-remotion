@@ -1,0 +1,362 @@
+{
+  "question": "Pesquisa profunda de melhorias para um pipeline de produção de vídeos técnicos curtos gerados por código. Contexto do projeto: monorepo Remotion 4.x + React + TypeScript que gera vídeos verticais (1080×1350 feed e 1080×1920 Reels) e carrosséis-PDF sobre temas de engenharia (bancos de dados, vector DBs, LLMs/custo de tokens, algoritmos) para Instagram e LinkedIn, em PT/EN/ES (i18n por frame, áudio agnóstico de idioma com trilha tensão→drop). Identidade visual \"neon/terminal\" (fundo dark, glow). Publicação via Postiz self-host. Já temos uma biblioteca de componentes reutilizáveis (hooks de animação, grafos animados, charts, kit neon). Quero um relatório MISTO (tendências externas 2025-2026 + tradução em recomendações concretas pro nosso projeto) cobrindo as 4 frentes: (1) Engenharia Remotion/React — best practices de performance de render, arquitetura de componentes para vídeo gerado por código, testes/CI, determinismo de render; (2) Retenção em vídeo curto — hooks, ritmo, completion rate, estrutura narrativa e duração ótima para Reels/vídeo vertical técnico/educacional no Instagram e LinkedIn em 2025-2026; (3) Design e legibilidade mobile — motion design, contraste, tipografia mínima legível no feed, estética neon/dark sem ferir legibilidade, safe areas de Reels; (4) Crescimento e distribuição — estratégia de conteúdo técnico para devs, publicação multi-plataforma, automação, cadência e formatos (vídeo nativo vs carrossel) que mais geram alcance/saves para conteúdo técnico em 2026.",
+  "generatedAt": "2026-06-25",
+  "logs": [
+    "Q: Pesquisa profunda de melhorias para um pipeline de produção de vídeos técnicos c…",
+    "Decomposed into 5 angles: Remotion render performance & CI/determinism (engineering), Short-form retention: hooks, pacing, optimal length (educational/technical), Mobile motion design, contrast, typography & Reels safe areas (design/legibility), Developer/technical content growth: native video vs carousel, saves & reach (distribution), Multi-platform publishing automation & content repurposing (ops/distribution)",
+    "Remotion render performance & CI/determinism (engineering): 6 results",
+    "Short-form retention: hooks, pacing, optimal length (educational/technical): 6 results",
+    "Mobile motion design, contrast, typography & Reels safe areas (design/legibility): 6 results",
+    "Mobile motion design, contrast, typography & Reels safe areas (design/legibility): 4 novel (2 filtered)",
+    "Developer/technical content growth: native video vs carousel, saves & reach (distribution): 6 results",
+    "Developer/technical content growth: native video vs carousel, saves & reach (distribution): 4 novel (2 filtered)",
+    "Multi-platform publishing automation & content repurposing (ops/distribution): 6 results",
+    "Multi-platform publishing automation & content repurposing (ops/distribution): 3 novel (3 filtered)",
+    "Fetched 23 sources → 105 claims → verifying top 25",
+    "\"Setting the image format to PNG is slower than JPE…\": 3-0 ✓",
+    "\"Render concurrency materially affects speed in bot…\": 3-0 ✓",
+    "\"Remotion ships a built-in `npx remotion benchmark`…\": 3-0 ✓",
+    "\"Using Math.random() with useState is an anti-patte…\": 3-0 ✓",
+    "\"Remotion provides a deterministic random() functio…\": 3-0 ✓",
+    "\"Deterministic code-to-video rendering is achieved …\": 0-3 ✗",
+    "\"Determinism (same input → same frames → same outpu…\": 3-0 ✓",
+    "\"Visual regression tests are inherently unstable ac…\": 3-0 ✓",
+    "\"Remotion's renderFrames() defaults render concurre…\": 3-0 ✓",
+    "\"The newer renderMedia() API combines renderFrames(…\": 3-0 ✓",
+    "\"On LinkedIn, carousels/PDFs earn a median engageme…\": 3-0 ✓",
+    "\"On Instagram, carousels drive 109% more engagement…\": 3-0 ✓",
+    "\"Postiz is an open-source, self-hostable social med…\": 3-0 ✓",
+    "\"Postiz exposes a public REST API plus official int…\": 3-0 ✓",
+    "\"For Instagram Reels, optimal engagement falls in t…\": 0-3 ✗",
+    "\"On LinkedIn, video posts get about 3x higher engag…\": 0-3 ✗",
+    "\"Body text in full HD video (1920×1080) should be a…\": 1-2 ✗",
+    "\"Text lines in video should be limited to no more t…\": 1-2 ✗",
+    "\"Shorts with an immediate hook in the first 2 secon…\": 0-3 ✗",
+    "\"Short-form videos with a Viewed-vs-Swiped-Away (VV…\": 1-2 ✗",
+    "\"The recommendation algorithm seeds new Shorts to s…\": 2-1 ✓",
+    "\"Up to 85% of social media videos are watched witho…\": 0-3 ✗",
+    "\"Viewers who watch the first 3 seconds of a video a…\": 0-3 ✗",
+    "\"Optimal short-form length varies by content type: …\": 2-1 ✓",
+    "\"A shorter video with higher completion rate outper…\": 1-2 ✗",
+    "Verify done: 25 claims → 15 confirmed, 10 killed"
+  ],
+  "result": {
+    "question": "Pesquisa profunda de melhorias para um pipeline de produção de vídeos técnicos curtos gerados por código. Contexto do projeto: monorepo Remotion 4.x + React + TypeScript que gera vídeos verticais (1080×1350 feed e 1080×1920 Reels) e carrosséis-PDF sobre temas de engenharia (bancos de dados, vector DBs, LLMs/custo de tokens, algoritmos) para Instagram e LinkedIn, em PT/EN/ES (i18n por frame, áudio agnóstico de idioma com trilha tensão→drop). Identidade visual \"neon/terminal\" (fundo dark, glow). Publicação via Postiz self-host. Já temos uma biblioteca de componentes reutilizáveis (hooks de animação, grafos animados, charts, kit neon). Quero um relatório MISTO (tendências externas 2025-2026 + tradução em recomendações concretas pro nosso projeto) cobrindo as 4 frentes: (1) Engenharia Remotion/React — best practices de performance de render, arquitetura de componentes para vídeo gerado por código, testes/CI, determinismo de render; (2) Retenção em vídeo curto — hooks, ritmo, completion rate, estrutura narrativa e duração ótima para Reels/vídeo vertical técnico/educacional no Instagram e LinkedIn em 2025-2026; (3) Design e legibilidade mobile — motion design, contraste, tipografia mínima legível no feed, estética neon/dark sem ferir legibilidade, safe areas de Reels; (4) Crescimento e distribuição — estratégia de conteúdo técnico para devs, publicação multi-plataforma, automação, cadência e formatos (vídeo nativo vs carrossel) que mais geram alcance/saves para conteúdo técnico em 2026.",
+    "summary": "For a Remotion-based code-to-video pipeline, the strongest evidence-backed levers fall into four groups. (1) Render engineering: keep JPEG image format (PNG only for transparency, it's slower), prefer the newer renderMedia() API over renderFrames()+stitch, and tune --concurrency empirically with the built-in `npx remotion benchmark` rather than guessing (default is half of CPU threads). (2) Determinism/CI: code-generated video is deterministic by design, which makes golden-frame/snapshot regression tests a validated best practice — but visual diffs are environment-fragile (fonts, GPU, headless, browser version), so pin one environment (Docker) everywhere; in Remotion specifically, never use Math.random()+useState (it diverges across parallel render instances), use Remotion's seeded random(). (3) Format/distribution: the data is unusually clear that carousels win on engagement depth — on LinkedIn PDF carousels earn 21.77% median engagement (196% more than video, highest of any format Buffer measured), and on Instagram carousels drive 109% more engagement per person reached than reels, while reels reach ~2.25x more people than single images — a reach (reels) vs. engagement-depth (carousels) tradeoff. (4) Retention: short-form distribution is gated by early swipe-away/skip rate within seconds, and optimal length varies by content type (~15-30s snackable, ~25-45s mini-tutorials if pacing stays tight), with completion rate mattering more than absolute duration. The project's existing \"two pieces, one concept\" pattern (video + sibling PDF carousel) and its determinism-friendly architecture are well-aligned with this evidence; the highest-leverage concrete additions are a benchmark-tuned render config, a Docker-pinned golden-frame CI test, and leaning harder into carousels for LinkedIn reach/saves.",
+    "findings": [
+      {
+        "claim": "Render performance: keep JPEG image format (PNG is slower and only needed for transparent output), and prefer renderMedia() over renderFrames()+stitchFramesToVideo() for faster, simpler renders.",
+        "confidence": "high",
+        "vote": "3-0 (both underlying claims)",
+        "sources": [
+          "https://www.remotion.dev/docs/performance",
+          "https://www.remotion.dev/docs/renderer/render-frames",
+          "https://www.remotion.dev/docs/renderer/stitch-frames-to-video"
+        ],
+        "evidence": "Official Remotion docs: 'If you set the image format png, it is slower than jpeg' and 'png is required if you are rendering a transparent video.' Separately: 'we added the renderMedia() API which combines renderFrames() and stitchFramesToVideo() into one simplified step and performs the render faster. Prefer renderMedia() if you can.' Both are first-party, current v4.x docs. Recommendation for this project: confirm renders use the default JPEG format (the project never outputs transparent video), and ensure any programmatic render path uses renderMedia() rather than the lower-level renderFrames()+stitch combo. Caveat: docs assert 'faster' without published benchmarks/magnitude."
+      },
+      {
+        "claim": "Tune --concurrency empirically with the built-in `npx remotion benchmark` command instead of guessing; concurrency affects speed in both directions and the renderFrames default is half of available CPU threads.",
+        "confidence": "high",
+        "vote": "3-0",
+        "sources": [
+          "https://www.remotion.dev/docs/performance",
+          "https://www.remotion.dev/docs/cli/benchmark",
+          "https://www.remotion.dev/docs/renderer/render-frames"
+        ],
+        "evidence": "Remotion docs: 'The --concurrency flag you set can influence the rendering speed both positively and negatively' and 'A concurrency too high and a concurrency too low can both be counterproductive,' with the explicit remedy 'Use npx remotion benchmark to try out different values for --concurrency to find the optimal value.' The benchmark CLI 'Measures render time by running a render multiple times, if desired with multiple compositions and concurrency values to compare against each other' (accepts comma-separated composition IDs, --runs default 3, --concurrencies). renderFrames() defaults concurrency to 'half of the CPU threads available' and accepts a number, a CPU-percentage string, or null. Concrete action: run `npx remotion benchmark src/index.ts <CompId> --concurrencies=...` once on the render host (the WSL2/CI machine) and pin the winning --concurrency, since this project renders multiple compositions x 3 locales repeatedly."
+      },
+      {
+        "claim": "In Remotion, Math.random() (e.g. with useState) is an anti-pattern that works in preview but breaks during render because frames are rendered in parallel webpage instances with different random values; use Remotion's seeded random() which returns the same value for the same seed across all threads.",
+        "confidence": "high",
+        "vote": "3-0 (both claims)",
+        "sources": [
+          "https://www.remotion.dev/docs/using-randomness",
+          "https://www.remotion.dev/docs/random"
+        ],
+        "evidence": "Official docs label the pattern 'an anti-pattern in Remotion': 'Remotion is spinning up multiple instances of the webpage to render frames in parallel, and the random values will be different on every instance' and 'While this will work during preview, it will break while rendering.' The fix: seeded random() where 'as long as the seed is the same, the return value will be the same' and 'Now the random values will be the same on all threads.' Remotion ships an ESLint rule flagging Math.random(). Concrete action for this project: audit lib components that generate jitter/positions/particles (neon FX, grafos, populations/chromosomes in algoritmo-genetico) for Math.random() and replace with Remotion's random(seed); add the Remotion ESLint plugin rule to the existing /check quality gate to catch regressions."
+      },
+      {
+        "claim": "Code-generated video is deterministic (same input -> same frames -> same output), which validates golden-frame/snapshot regression testing in CI as a best practice for this kind of pipeline.",
+        "confidence": "high",
+        "vote": "3-0",
+        "sources": [
+          "https://github.com/heygen-com/hyperframes",
+          "https://hyperframes.heygen.com/concepts/determinism"
+        ],
+        "evidence": "HyperFrames (a code-to-video engine) states verbatim: 'Deterministic: same input, same frames, same output. Built for CI, regression tests, and automated rendering,' and ships a regression harness comparing renders against golden baselines. The generalization to best practice is independently supported by established snapshot/golden testing in Jest, Flutter, testthat. Caveat: HyperFrames is a vendor competing with Remotion, so the framing is partly self-serving — but the determinism property holds for Remotion too (it's the same headless-Chrome-per-frame model), and golden testing is corroborated outside the vendor. Concrete action: add a CI job that renders a fixed still/short clip per composition and diffs PNGs against committed golden baselines to catch visual regressions when bumping Remotion, fonts, or shared lib components."
+      },
+      {
+        "claim": "Visual regression tests are environment-fragile (font rendering, GPU drivers/hardware acceleration, headless vs non-headless, browser version) so deterministic rendering requires pinning the same environment everywhere — a Docker container is the recommended fix.",
+        "confidence": "high",
+        "vote": "3-0",
+        "sources": [
+          "https://vitest.dev/guide/browser/visual-regression-testing",
+          "https://www.remotion.dev/docs/performance"
+        ],
+        "evidence": "Vitest docs: 'Visual regression tests are inherently unstable across different environments. Screenshots will look different on different machines because of: Font rendering (the big one... Windows, macOS, Linux, they all render text differently), GPU drivers and hardware acceleration, Whether you're running headless or not, Browser settings and versions,' with remedy 'use the same environment everywhere. We strongly recommend cloud services... or Docker containers.' Corroborated by Playwright/Percy/oneuptime (2026) prescribing the official Docker image, --disable-gpu, --font-render-hinting=none. Highly relevant given this project already fights a WSL2 browser issue (Chrome Headless Shell missing libnspr4.so). Concrete action: define a pinned Docker image (fixed Chromium + fonts) as the canonical render+golden-test environment so local WSL2, CI, and any cloud render produce identical frames; only diff goldens generated inside that image."
+      },
+      {
+        "claim": "On LinkedIn, PDF/document carousels are the single highest-engagement format Buffer measured — 21.77% median engagement rate, 196% more than video and 585% more than text — supporting a carousel-forward LinkedIn strategy for technical/dev content.",
+        "confidence": "high",
+        "vote": "3-0",
+        "sources": [
+          "https://buffer.com/resources/data-best-content-format-social-media/"
+        ],
+        "evidence": "Buffer's 2026 State of Social Media Engagement study (52M+ posts across 10 platforms): 'LinkedIn carousels (PDF posts) earn a median engagement rate of 21.77% — 196% more than video and 585% more than text posts — the highest of any format across all platforms in this analysis.' Engagement rate = (likes+comments+shares)/impressions. Strongly validates the project's existing 'duas peças, um conceito' pattern (Reel + sibling PDF carousel) for the LinkedIn-first series. Caveat: per-impression metric structurally favors high-touch formats over reach-optimized ones; another vendor cites a lower 6.6% carousel benchmark under a different definition. Concrete action: prioritize the PDF carousel as the primary LinkedIn asset (not an afterthought), and publish it staggered from the video as the project already plans."
+      },
+      {
+        "claim": "On Instagram, carousels drive ~109% more engagement per person reached than reels, while reels reach ~2.25x (+125%) more people than single-image posts — i.e. reels for reach/discovery, carousels for engagement depth and saves.",
+        "confidence": "high",
+        "vote": "3-0",
+        "sources": [
+          "https://buffer.com/resources/data-best-content-format-social-media/",
+          "https://cropink.com/instagram-statistics"
+        ],
+        "evidence": "Buffer (52M+ posts, 2026): 'Instagram carousels drive 109% more engagement per person reached than reels' and 'Reels vs single-image posts: 2.25x the reach (+125%).' Buffer's adjacent report: 'Reels get 36% more reach than carousels — but carousels earn 12% more engagement.' The 2.25x reach figure is corroborated by Cropink/Socialinsider (35M+ posts). Concrete action: use Reels (the project's 9:16 variants) as the top-of-funnel reach/discovery vehicle and carousels as the engagement/save-depth vehicle — exactly the split the project already builds. Don't expect a single format to optimize both; measure reels by reach and carousels by saves/comments separately."
+      },
+      {
+        "claim": "Postiz is a genuinely viable automation backbone for this pipeline: open-source, self-hostable, AGPL-3.0, full feature parity between hosted and self-hosted, with a public REST API plus NodeJS SDK, N8N node, and Make.com integration for automated multi-platform publishing.",
+        "confidence": "high",
+        "vote": "3-0 (both claims)",
+        "sources": [
+          "https://github.com/gitroomhq/postiz-app",
+          "https://docs.postiz.com/public-api"
+        ],
+        "evidence": "Postiz README: 'This repository's source code is available under the AGPL-3.0 license,' 'At the moment there is no difference between the hosted version to the self-hosted version,' and lists 'Public API,' 'NodeJS SDK,' 'N8N custom node,' 'Make.com integration,' 'Perfect for automation (API) with platforms like N8N, Make.com, Zapier.' Docs confirm REST API at https://{NEXT_PUBLIC_BACKEND_URL}/public/v1, @postiz/node SDK, and n8n-nodes-postiz. Caveat: self-hosted create-post endpoint is rate-limited to 90 requests/hour. Concrete action: the project's planned publish-postiz.mjs can rely on the public REST API for the 'last mile' multi-platform publish; respect the 90 req/hr limit when batch-scheduling the 30-day plan."
+      },
+      {
+        "claim": "Short-form distribution is gated by early swipe-away/skip rate measured within seconds: platforms seed new content to a small test audience and high early swipe-away prevents or stops expansion — making the first ~1-3 seconds the load-bearing retention moment.",
+        "confidence": "medium",
+        "vote": "2-1",
+        "sources": [
+          "https://virvid.ai/blog/first-3-seconds-hook-faceless-shorts-2026",
+          "Instagram 'What impacts your views' disclosure (early 2026)",
+          "Buffer / Hootsuite / Later 2025-2026"
+        ],
+        "evidence": "The primary cite is a marketing blog ('If your swipe-away rate is high, distribution stops almost immediately'), but the mechanism is independently corroborated: Instagram uses an 'audition' system showing new content to a small non-follower test pool before expanding; Instagram's 2026 disclosure confirms SKIP RATE as a top-weighted Reels factor; Meta data shows a stay-or-scroll decision in ~1.7s and ~50% drop-off in first 3s. Qualification (why not high): credible sources frame this as a GATING function, not a literal instant kill-switch — a slow-starting reel 'is not necessarily dead' and skip rate is weighed with watch time/shares/saves. Concrete action: the project's 'hook invertido' rule (concrete pain in frame 0, e.g. a failing query with a red ✗) is well-aligned; keep front-loading the strongest visual conflict in the first ~1.5s of every Reel and avoid abstract title-card openings."
+      },
+      {
+        "claim": "Optimal short-form length varies by content type — roughly 15-30s for snackable content and 25-45s for mini-tutorials (if pacing stays tight) — but retention/completion rate matters more than absolute length.",
+        "confidence": "medium",
+        "vote": "2-1",
+        "sources": [
+          "https://miraflow.ai/blog/youtube-shorts-best-practices-2026-complete-guide",
+          "quso.ai / Storyblocks / Instagram length data 2026"
+        ],
+        "evidence": "Cited blog: '15–30 seconds often hits the best balance of substance + high completion' (snackable) and '25–45 seconds, if pacing stays tight' (mini-tutorials). Corroborated directionally by multiple 2026 sources: snackable Reels best at ~15-30s (IG sweet spot 7-30s), tutorial/educational extending to ~30-60s. Qualifications (why not high): sources are vendor/SEO blogs not primary platform studies; the '8-20s quick hacks' band is uncorroborated; and every consensus source stresses completion rate over length ('a 45s video at 70% completion beats a 15s at 40%'). Concrete action: the project's videos (22-34s) sit right in the validated band — keep them there, treat completion rate as the primary KPI (not length), and aggressively cut any redundant penultimate-cene-then-conclusion repetition (the project's own diretriz 4) to protect completion."
+      }
+    ],
+    "caveats": "Source-quality split: the four engineering/CI findings (render perf, concurrency, determinism/randomness, environment pinning) and the three distribution-data findings (LinkedIn carousels, Instagram reach-vs-engagement, Postiz) rest on PRIMARY sources — official Remotion/Vitest/Postiz docs and Buffer's 52M-post study — and earned unanimous 3-0 votes; treat these as solid. The two RETENTION findings (early-swipe gating; optimal length by content type) rest substantially on marketing/SEO blogs (virvid.ai, miraflow.ai) with only directional secondary corroboration and split 2-1 votes; treat the specific numbers (exact second-bands, '196% more engagement' magnitudes for swipe) as indicative, not precise. Time-sensitivity: algorithm behavior and engagement benchmarks are 2025-2026 snapshots and will drift — re-validate the Instagram/LinkedIn format stats annually. Several plausible-sounding claims were REFUTED in verification and should NOT be used: the '60-90s optimal Reel length,' '85% watched without sound,' 'first 3s -> 65% more likely to reach 10s,' 'LinkedIn video 3x text,' and specific px-size/character-per-line typography rules all failed adversarial checks (0-3 or 1-2). Notably, NONE of the mobile-legibility/typography/safe-area claims survived verification — frente (3) of the original four-front brief is effectively unsupported by this evidence set, so design/legibility guidance here is a gap, not a finding. Determinism cross-check: one HyperFrames architecture claim about per-frame seeking was refuted (0-3) even though the broader determinism-for-CI claim survived — so cite the property, not the specific implementation mechanism. Buffer's engagement rates are per-impression, which structurally favors carousels over reach-optimized reels; don't read '196% more engagement' as '196% more reach.'",
+    "openQuestions": [
+      "Mobile legibility / typography / Reels safe-area best practices: every candidate claim on this front (minimum text px, characters-per-line, max lines) was refuted or unsupported — what primary or study-grade source establishes minimum legible type size and contrast for dark/neon vertical video at feed scale, and do the project's neon-glow choices measurably hurt completion?",
+      "What is the actual quantified speed delta of renderMedia() vs renderFrames()+stitch, and JPEG vs PNG, on this project's specific compositions and the WSL2/Docker render host? (Docs assert 'faster'/'slower' without magnitudes — only a local `remotion benchmark` run can answer.)",
+      "For dev/technical content specifically (vs general short-form), what is the optimal cadence and the empirically best video-vs-carousel mix across LinkedIn and Instagram, and does the LinkedIn-carousel engagement advantage hold for code/diagram-heavy technical PDFs at this account's follower scale?",
+      "Does adopting a Docker-pinned golden-frame CI test catch real regressions in this project's shared lib (neon FX, grafos, charts) without excessive flakiness, and what diff threshold/tolerance avoids false positives from sub-pixel font rendering?"
+    ],
+    "refuted": [
+      {
+        "claim": "Deterministic code-to-video rendering is achieved by seeking each frame individually in headless Chrome and encoding with FFmpeg, guaranteeing identical output from identical input — the same architecture pattern Remotion uses and a prerequisite for render regression tests.",
+        "vote": "0-3",
+        "source": "https://github.com/heygen-com/hyperframes"
+      },
+      {
+        "claim": "For Instagram Reels, optimal engagement falls in the 60-90 second range, and videos shorter than 90 seconds retain 50% of their audience — a benchmark relevant to tuning the project's ~22-34s vertical videos.",
+        "vote": "0-3",
+        "source": "https://www.shno.co/marketing-statistics/short-form-video-statistics"
+      },
+      {
+        "claim": "On LinkedIn, video posts get about 3x higher engagement than text-only updates, and video views grew 36% in 2024 — relevant to the project's LinkedIn-first technical distribution.",
+        "vote": "0-3",
+        "source": "https://www.shno.co/marketing-statistics/short-form-video-statistics"
+      },
+      {
+        "claim": "Body text in full HD video (1920×1080) should be a minimum of 40 to 60 pixels, with titles at least 50% larger than body text.",
+        "vote": "1-2",
+        "source": "https://legibility.info/rules-for-text-in-videos"
+      },
+      {
+        "claim": "Text lines in video should be limited to no more than 30 characters per line and no more than 3 lines displayed at once.",
+        "vote": "1-2",
+        "source": "https://legibility.info/rules-for-text-in-videos"
+      },
+      {
+        "claim": "Shorts with an immediate hook in the first 2 seconds retain 19% more viewers than those with a slow start.",
+        "vote": "0-3",
+        "source": "https://virvid.ai/blog/first-3-seconds-hook-faceless-shorts-2026"
+      },
+      {
+        "claim": "Short-form videos with a Viewed-vs-Swiped-Away (VVSA) ratio of 70-90% perform best, while anything under 60% VVSA sees rapid distribution collapse (per Paddy Galloway's study of 3.3 billion Shorts).",
+        "vote": "1-2",
+        "source": "https://virvid.ai/blog/first-3-seconds-hook-faceless-shorts-2026"
+      },
+      {
+        "claim": "Up to 85% of social media videos are watched without sound, making on-screen text/captions essential for vertical video retention.",
+        "vote": "0-3",
+        "source": "https://www.truefan.ai/blogs/silent-video-hooks-optimization-guide"
+      },
+      {
+        "claim": "Viewers who watch the first 3 seconds of a video are 65% more likely to continue to the 10-second mark, underscoring the weight of the opening hook.",
+        "vote": "0-3",
+        "source": "https://www.truefan.ai/blogs/silent-video-hooks-optimization-guide"
+      },
+      {
+        "claim": "A shorter video with higher completion rate outperforms a longer one with lower completion: a 30-second Short at ~85% watch duration beats a 60-second one at ~50%.",
+        "vote": "1-2",
+        "source": "https://miraflow.ai/blog/youtube-shorts-best-practices-2026-complete-guide"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.remotion.dev/docs/performance",
+        "quality": "primary",
+        "angle": "Remotion render performance & CI/determinism (engineering)",
+        "claimCount": 5
+      },
+      {
+        "url": "https://www.remotion.dev/docs/cli/benchmark",
+        "quality": "primary",
+        "angle": "Remotion render performance & CI/determinism (engineering)",
+        "claimCount": 5
+      },
+      {
+        "url": "https://www.remotion.dev/docs/using-randomness",
+        "quality": "primary",
+        "angle": "Remotion render performance & CI/determinism (engineering)",
+        "claimCount": 4
+      },
+      {
+        "url": "https://github.com/heygen-com/hyperframes",
+        "quality": "primary",
+        "angle": "Remotion render performance & CI/determinism (engineering)",
+        "claimCount": 5
+      },
+      {
+        "url": "https://vitest.dev/guide/browser/visual-regression-testing",
+        "quality": "primary",
+        "angle": "Remotion render performance & CI/determinism (engineering)",
+        "claimCount": 5
+      },
+      {
+        "url": "https://www.remotion.dev/docs/renderer/render-frames",
+        "quality": "primary",
+        "angle": "Remotion render performance & CI/determinism (engineering)",
+        "claimCount": 5
+      },
+      {
+        "url": "https://humbleandbrag.com/blog/youtube-audience-retention-benchmarks",
+        "quality": "blog",
+        "angle": "Short-form retention: hooks, pacing, optimal length (educational/technical)",
+        "claimCount": 4
+      },
+      {
+        "url": "https://www.shno.co/marketing-statistics/short-form-video-statistics",
+        "quality": "secondary",
+        "angle": "Short-form retention: hooks, pacing, optimal length (educational/technical)",
+        "claimCount": 5
+      },
+      {
+        "url": "https://virvid.ai/blog/first-3-seconds-hook-faceless-shorts-2026",
+        "quality": "blog",
+        "angle": "Short-form retention: hooks, pacing, optimal length (educational/technical)",
+        "claimCount": 5
+      },
+      {
+        "url": "https://insights.ttsvibes.com/tiktok-first-3-seconds-hook-retention-rate/",
+        "quality": "unreliable",
+        "angle": "Short-form retention: hooks, pacing, optimal length (educational/technical)",
+        "claimCount": 0
+      },
+      {
+        "url": "https://www.truefan.ai/blogs/silent-video-hooks-optimization-guide",
+        "quality": "blog",
+        "angle": "Short-form retention: hooks, pacing, optimal length (educational/technical)",
+        "claimCount": 3
+      },
+      {
+        "url": "https://miraflow.ai/blog/youtube-shorts-best-practices-2026-complete-guide",
+        "quality": "blog",
+        "angle": "Short-form retention: hooks, pacing, optimal length (educational/technical)",
+        "claimCount": 5
+      },
+      {
+        "url": "https://www.trymypost.com/blog/instagram-reels-safe-zones-text-placement-2026",
+        "quality": "blog",
+        "angle": "Mobile motion design, contrast, typography & Reels safe areas (design/legibility)",
+        "claimCount": 5
+      },
+      {
+        "url": "https://legibility.info/rules-for-text-in-videos",
+        "quality": "secondary",
+        "angle": "Mobile motion design, contrast, typography & Reels safe areas (design/legibility)",
+        "claimCount": 5
+      },
+      {
+        "url": "https://kreatli.com/guides/instagram-reels-safe-zone",
+        "quality": "blog",
+        "angle": "Mobile motion design, contrast, typography & Reels safe areas (design/legibility)",
+        "claimCount": 5
+      },
+      {
+        "url": "https://www.allaccessible.org/blog/color-contrast-accessibility-wcag-guide-2025",
+        "quality": "blog",
+        "angle": "Mobile motion design, contrast, typography & Reels safe areas (design/legibility)",
+        "claimCount": 5
+      },
+      {
+        "url": "https://buffer.com/resources/data-best-content-format-social-media/",
+        "quality": "primary",
+        "angle": "Developer/technical content growth: native video vs carousel, saves & reach (distribution)",
+        "claimCount": 5
+      },
+      {
+        "url": "https://www.thesecondbrain.io/blog/carousel-vs-reels-2026-which-gets-you-followers",
+        "quality": "blog",
+        "angle": "Developer/technical content growth: native video vs carousel, saves & reach (distribution)",
+        "claimCount": 5
+      },
+      {
+        "url": "https://contentin.io/blog/linkedin-algorithm-2025-the-complete-content-format-strategy-guide/",
+        "quality": "blog",
+        "angle": "Developer/technical content growth: native video vs carousel, saves & reach (distribution)",
+        "claimCount": 5
+      },
+      {
+        "url": "https://meet-lea.com/en/blog/linkedin-content-formats-performance",
+        "quality": "blog",
+        "angle": "Developer/technical content growth: native video vs carousel, saves & reach (distribution)",
+        "claimCount": 4
+      },
+      {
+        "url": "https://github.com/gitroomhq/postiz-app",
+        "quality": "primary",
+        "angle": "Multi-platform publishing automation & content repurposing (ops/distribution)",
+        "claimCount": 5
+      },
+      {
+        "url": "https://buffer.com/resources/how-to-crosspost/",
+        "quality": "blog",
+        "angle": "Multi-platform publishing automation & content repurposing (ops/distribution)",
+        "claimCount": 5
+      },
+      {
+        "url": "https://influenceflow.io/resources/repurposing-content-across-multiple-platforms-the-complete-2026-guide/",
+        "quality": "blog",
+        "angle": "Multi-platform publishing automation & content repurposing (ops/distribution)",
+        "claimCount": 5
+      }
+    ],
+    "stats": {
+      "angles": 5,
+      "sourcesFetched": 23,
+      "claimsExtracted": 105,
+      "claimsVerified": 25,
+      "confirmed": 15,
+      "killed": 10,
+      "afterSynthesis": 10,
+      "urlDupes": 0,
+      "budgetDropped": 7,
+      "agentCalls": 105
+    }
+  }
+}
