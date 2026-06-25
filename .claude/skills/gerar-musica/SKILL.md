@@ -74,7 +74,8 @@ Alternativa sem IA e sem reuso: royalty-free (Incompetech, CC-BY, creditar).
      envelope de volume (~0.7, dips sob SFX).
    - Riser `sfx/riser.mp3` nos ~20 frames antes da virada; `network-break`/snap
      no impacto; whooshes casando com `SceneSlide`; pops nos cards; click no CTA.
-   - Tudo envolto em `{music && (...)}` para o Reel (`music={false}`).
+   - Tudo envolto em `{music && (...)}` (a prop `music` gateia a trilha; **default
+     ligado, inclusive no Reel** — regra 10; só desligue se o dono pedir Reel mudo).
 5. **Limpe** `public/music/<apr>/candidates/` após escolher (é gitignored).
 
 ## Licença

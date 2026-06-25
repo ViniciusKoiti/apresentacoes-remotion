@@ -45,7 +45,9 @@ no `Root.tsx`. Você **delega**: o roteiro vem do `roteirista`; a trilha/AudioTr
 - Crie um placeholder de `AudioTrack` mínimo (ou deixe o gancho) mas NÃO produza
   música nem meça downbeat — isso é do `sonoplasta`.
 - Registre em `Root.tsx`: composição 4:5 (1080×1350) **e** variante `<id>Reel`
-  (1080×1920) com `music={false}` dentro de `<ReelFrame>`. ID único.
+  (1080×1920) dentro de `<ReelFrame contentWidth={meta.width} contentHeight={meta.height}>`
+  (dimensões → fit sem distorção). O Reel renderiza **com trilha** (`music` ligado
+  por padrão — regra 10); `music={false}` no Reel está deprecado. ID único.
 - NÃO rode o render completo do MP4 final (delega ao `renderizador`); use stills
   só para smoke-test dos beats-chave.
 
@@ -55,7 +57,7 @@ no `Root.tsx`. Você **delega**: o roteiro vem do `roteirista`; a trilha/AudioTr
 - Stills dos beats-chave (hook, virada, payoff, CTA) renderizam (via
   `npx remotion still ... --browser-executable=/usr/bin/chromium-browser`).
 - `i18n.ts` com pt/en/es completo; nenhuma string hardcoded em cena.
-- Composição registrada no `Root.tsx` (4:5 + Reel `music={false}`).
+- Composição registrada no `Root.tsx` (4:5 + Reel com trilha embutida, regra 10).
 - O ator do roteiro aparece em todas as cenas relevantes.
 
 ## Formato de saída

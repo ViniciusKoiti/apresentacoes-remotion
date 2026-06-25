@@ -29,7 +29,11 @@ na ordem correta. Cada elo depende do anterior — passe o resultado adiante.
 
 7. **Peças irmãs (em paralelo)** — só depois do roteiro aprovado, dispare juntos:
    - agent `copywriter-linkedin`: legenda/storytelling + enquete de 2 lados.
-   - agent `designer-carrossel`: roteiro de slides do carrossel (se o plano pedir).
+   - agent `designer-carrossel`: roteiro do **carrossel-PDF** — "duas peças, um
+     conceito". O carrossel é o **ativo primário do LinkedIn** (formato de maior
+     engajamento — ver CLAUDE.md, "Como montar uma postagem"), não opcional: gere
+     por padrão, com **ângulo deslocado** do Reel, e publique **staggered** (dia
+     diferente do vídeo). Reaproveite cenas quando o plano indicar.
 
 Ao final, entregue um checklist do que ficou pronto e o que ainda depende de
 decisão humana (escolha de música, render final). **Não renderize nem publique**

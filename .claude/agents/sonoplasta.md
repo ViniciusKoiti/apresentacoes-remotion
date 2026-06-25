@@ -35,8 +35,8 @@ peça ao humano para ouvir as candidatas e escolher.
   reportado para alinhar o tempo forte ao frame do corte.
 - **Padrão `AudioTrack`** do `CLAUDE.md` e o modelo
   `vector-db-performance/AudioTrack.tsx`: `<Sequence>` por faixa, `volume` com
-  `interpolate()` para fade-in/dip, tudo envolto em `{music && (...)}` para o Reel
-  renderizar com `music={false}`.
+  `interpolate()` para fade-in/dip, tudo envolto em `{music && (...)}` (a prop
+  `music` gateia a trilha; **default ligado, inclusive no Reel** — regra 10).
 
 ## Definition of done
 

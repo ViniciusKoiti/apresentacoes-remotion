@@ -20,7 +20,8 @@ commit:
    compostos nas frases que os reusam.
 2. `Composition.tsx` recebe `locale?: Locale` (default `DEFAULT_LOCALE`) e
    envolve as cenas em `<LocaleProvider locale dictionaries>`. Também aceita
-   `music?: boolean` (Reel usa `music={false}`).
+   `music?: boolean` (gateia a trilha; **default ligado, inclusive no Reel** —
+   regra 10; só desligue se o dono pedir o Reel mudo).
 3. Cenas/componentes leem `const t = useStrings()`. Texto de largura fixa usa
    `CaptionText fitWidth={…}` ou `<FitText>` (encolhe, nunca cresce → traduções
    longas cabem no mesmo espaço/tempo). Números via
@@ -50,10 +51,22 @@ Cenas que não carregam o ator viram slides soltos — refaça.
    (dor no frame 0), 1 ideia por beat, payoff concentrado, sem conclusão
    redundante (última cena = CTA de 2 lados + fade pro loop). Transições com
    `SceneSlide` (push) — exceção: a virada problema→solução é corte seco + drop.
-4. **Registre** em `src/Root.tsx` (composição 4:5 + variante `<id>Reel` com
-   `music={false}` dentro de `<ReelFrame>`).
+4. **Registre** em `src/Root.tsx` (composição 4:5 + variante `<id>Reel` dentro de
+   `<ReelFrame contentWidth={meta.width} contentHeight={meta.height}>` — passe as
+   dimensões pro fit sem distorção). **A variante Reel renderiza COM trilha**
+   (`music` ligado por padrão — regra 10); o antigo `music={false}` no Reel está
+   **deprecado**. Só desligue se o dono pedir o Reel mudo explicitamente.
 5. **Áudio:** use a skill `gerar-musica` (duas faixas: tensão→drop na virada).
 6. **Valide:** `npx tsc --noEmit`, depois stills dos beats-chave
    (`npx remotion still src/index.ts <Comp> out/_smoke/x.png --frame=N --browser-executable=/usr/bin/chromium-browser`).
 7. **Render:** use a skill `renderizar`.
 8. **Documente** a apresentação no CLAUDE.md (mapa de cenas, ator, áudio, cores).
+9. **Peça irmã — carrossel-PDF (ativo primário do LinkedIn).** "Duas peças, um
+   conceito": além do Reel (motor de alcance no Instagram), todo conceito ganha
+   um carrossel-PDF, que é o **formato de maior engajamento no LinkedIn** (ver
+   CLAUDE.md, "Como montar uma postagem"). Composição dirigida por `slide` +
+   `locale` (ref.: `StoragePageCarousel`/`OutputVsInputCarousel`), **i18n
+   compartilhado com o Reel** (sem fork de strings), estrutura canônica de slides
+   (hook → virada → 1 ideia/slide → coração salvável → fecho), com **ângulo
+   deslocado** do vídeo. Render: `npm run render:carousel`. Publicar **staggered**
+   do vídeo (dias diferentes). É trabalho do agent `designer-carrossel`.

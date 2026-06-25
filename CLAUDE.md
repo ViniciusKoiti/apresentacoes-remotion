@@ -244,7 +244,101 @@ justifique no comentário da cena.
 - **Reels / Stories (9:16):** cada apresentação tem uma variante `<id>Reel` (1080×1920)
   registrada no `Root.tsx`, que reutiliza as mesmas cenas dentro de `<ReelFrame>` —
   o conteúdo fica na área segura central (UI do Instagram cobre ~140px no topo e
-  ~260px na base). Nenhuma cena precisa ser duplicada.
+  ~260px na base). O `<ReelFrame>` **escala preservando a proporção** (fit +
+  centralizado, sem stretch) — passe `contentWidth/contentHeight` (= `meta.width/
+  height`) para o fit correto; sem isso o 4:5 sairia distorcido na vertical.
+  Nenhuma cena precisa ser duplicada.
+
+## Como montar uma postagem — estratégia baseada em pesquisa
+
+> Síntese **acionável** do deep-research verificado (jun/2026; verificação
+> adversarial, 15 findings confirmadas / 10 refutadas). Citações e evidência
+> completas em [`docs/deep-research/melhorias-pipeline.md`](docs/deep-research/melhorias-pipeline.md)
+> e o cruzamento com a auditoria do código em
+> [`docs/auditoria-qualidade-componentes.md`](docs/auditoria-qualidade-componentes.md).
+> **Confiança:** formato/distribuição = fontes primárias (estudo Buffer 52M+
+> posts, docs oficiais) → forte; retenção = corroboração direcional (blogs) →
+> tratar números como indicativos. O que falhou na verificação está na regra 6 —
+> **não usar.**
+
+### 1. Formato campeão por plataforma (evidência forte)
+
+Alcance e engajamento são alavancas **diferentes**, e o formato campeão **muda por
+plataforma**. Toda peça nasce nas duas, em paralelo (é o padrão "duas peças, um
+conceito" — vídeo + carrossel irmão):
+
+- **Instagram → Reel (9:16) é o motor de ALCANCE.** Reels alcançam ~2,25× mais
+  gente que imagem única. Otimizar o Reel para *alcance*: hook + completion +
+  loop invisível.
+- **LinkedIn → carrossel-PDF é o ativo PRIMÁRIO.** É o formato de maior
+  engajamento de qualquer plataforma medida (mediana 21,77%, +196% vs vídeo). No
+  LinkedIn o carrossel **não é subproduto do vídeo** — é a peça principal.
+- **Não espere um formato otimizar os dois.** Medir Reel por alcance/views;
+  carrossel por saves/comentários — separadamente.
+
+### 2. Abertura: os primeiros ~1,5s / o slide 1 decidem a distribuição (evidência média)
+
+A distribuição de short-form é *gated* por skip/swipe-away nos primeiros segundos
+(o "skip rate" é fator declarado de ranqueamento de Reels). Logo:
+
+- **Reel:** dor concreta no frame 0 (o "hook invertido" — ex.: query falhando
+  com ✗), nunca title-card abstrato. Conflito visual mais forte no primeiro ~1,5s.
+- **Carrossel:** o **slide 1 É o hook** — mesma regra. Promete/provoca antes de
+  explicar; o leitor decide deslizar no slide 1, não na capa institucional.
+
+### 3. Duração e ritmo (evidência média)
+
+- Faixa validada: ~15-30s (snackable) a ~25-45s (mini-tutorial com ritmo
+  apertado). **Nossos 22-34s estão na faixa — manter.**
+- **Completion rate pesa mais que duração absoluta.** Cortar repetição
+  penúltima-cena→conclusão (diretriz 4): devolver tempo ao vídeo sobe o
+  completion, que vale mais que +3s de conteúdo.
+
+### 4. Como montar o carrossel-PDF (estrutura canônica)
+
+Carrossel é composição dirigida por prop `slide` (0–N) + `locale` (schema Zod →
+dropdowns no Studio). Referências: `StoragePageCarousel` e `OutputVsInputCarousel`.
+Estrutura de slides:
+
+| Slide | Papel |
+|-------|-------|
+| 1 | **Hook** — dor/promessa que faz deslizar (NÃO é capa institucional) |
+| 2 | Virada/tese — reenquadra o problema |
+| 3 … N-1 | **Uma ideia legível por slide** — salvável, sem empilhar 3 conceitos |
+| N-1 | **Coração** — o slide mais salvável (o "como fazer"/payoff prático). Se o Reel irmão já existe, este é o **ângulo NOVO** pra quem já viu o vídeo |
+| N | Fecho — pergunta de 2 lados; **hashtags e a pergunta vão na legenda**, não no slide |
+
+Regras inegociáveis do carrossel (herdam as 3 regras obrigatórias + diretrizes):
+
+- **i18n desde o início** — dicionário **compartilhado com o Reel pareado** (sem
+  fork de strings). Termos crus (`ctid`, `8 KB`…) em mono via `CodeBadge`, fora
+  do dicionário.
+- **Ator único** atravessa os slides — o mesmo primitivo/dado do vídeo.
+- **Identidade neon**, com o gotcha de empilhamento: primeiro plano sobre
+  `<SceneBackground>` precisa de `position:relative; zIndex:1` (SVG cru e
+  `div`/chips com `background` são cobertos senão).
+- **Ângulo deslocado do vídeo** — carrossel rende mais *saves*; dar algo NOVO a
+  quem já viu o Reel (ex.: o "onde cortar primeiro" do output-vs-input).
+- **Publicar staggered** — alguns dias após o vídeo, não no mesmo feed/dia.
+- Render: `npm run render:carousel -- <CompId> <slug> <nSlides> [locale...]` →
+  PNGs + 1 PDF lossless por idioma (lógica em `scripts/render-carousel.sh`).
+
+### 5. Distribuição e cadência
+
+- **Staggered, não simultâneo** — vídeo e carrossel do mesmo conceito em dias
+  diferentes (não competir consigo no mesmo feed).
+- **Multi-plataforma via Postiz** (self-host, REST `/public/v1`): **limite de 90
+  requests/hora** no create-post — respeitar ao agendar o plano de 30 dias em lote.
+- **Cadência consistente** alimenta o algoritmo (os planos de 30 dias servem a isso).
+
+### 6. NÃO usar (claims refutadas na verificação adversarial)
+
+Números que circulam mas **falharam** na verificação — não citar, não otimizar
+por eles: "Reel ótimo 60-90s"; "85% assistido sem som"; "primeiros 3s → +65% de
+chance de chegar aos 10s"; "vídeo no LinkedIn 3× texto"; regras de "fonte mínima
+40-60px / 30 caracteres por linha". Para **legibilidade/tipografia**, guiar pela
+auditoria interna (`docs/auditoria-qualidade-componentes.md`) — a evidência web
+dessa frente não sobreviveu à verificação.
 
 ## Geração multi-idioma (i18n)
 

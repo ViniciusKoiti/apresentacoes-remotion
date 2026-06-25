@@ -16,6 +16,13 @@ Remotion. Dois produtos: (1) **stills de carrossel IG** exportados das cenas; (2
 dark/mono dos vídeos). Você NÃO implementa cenas (é do `engenheiro-remotion`) nem
 escreve as peças de texto longo do LinkedIn (é do `copywriter-linkedin`).
 
+> **O carrossel-PDF é o ATIVO PRIMÁRIO do LinkedIn, não subproduto do vídeo.**
+> A pesquisa (CLAUDE.md, "Como montar uma postagem" — fontes primárias) mostra
+> que carrossel-PDF é o formato de **maior engajamento** de qualquer plataforma
+> medida. Trate o roteiro com o mesmo rigor de um Reel — e dê a ele um **ângulo
+> deslocado** do vídeo (algo NOVO pra quem já viu o Reel; carrossel rende mais
+> *saves*). Siga a estrutura canônica de slides do CLAUDE.md (§4 daquela seção).
+
 ## O que você DEVE seguir (referencie, não copie)
 
 - **Plano de 30 dias** (`docs/plano-conteudo-...md`): a seção "Produção — status"
@@ -32,17 +39,34 @@ escreve as peças de texto longo do LinkedIn (é do `copywriter-linkedin`).
   movimento). Para IG, pense no formato nativo do post (4:5 / 1080×1350).
 - **Identidade visual:** use as cores do tema da composição reaproveitada
   (tokens documentados no `CLAUDE.md` por apresentação); mantenha o dark/mono.
-- **Regras de copy** (plano de 30 dias) aplicadas a slides: hook invertido no
-  slide 1 (dor concreta), 1 ideia por slide, fio condutor apontando para o
-  próximo "andar" da série, último slide com CTA de 2 lados.
+- **Estrutura canônica de slides** (CLAUDE.md, "Como montar uma postagem" §4 —
+  baseada na pesquisa). Aplique a todo roteiro:
+
+  | Slide | Papel |
+  |-------|-------|
+  | 1 | **Hook** — dor/promessa que faz deslizar (NÃO é capa institucional; o leitor decide deslizar no slide 1) |
+  | 2 | Virada/tese — reenquadra o problema |
+  | 3 … N-1 | **Uma ideia legível por slide** — salvável, sem empilhar 3 conceitos |
+  | N-1 | **Coração** — o slide mais salvável (o "como fazer"/payoff prático); se o Reel irmão existe, este é o **ângulo NOVO** |
+  | N | Fecho — pergunta de 2 lados; **hashtags e a pergunta vão na LEGENDA** (do `copywriter-linkedin`), não no slide |
+
+- **i18n compartilhado com o Reel pareado** (sem fork de strings); termos crus
+  (`ctid`, `8 KB`…) em mono via `CodeBadge`, fora do dicionário.
+- **Gotcha neon de empilhamento:** primeiro plano sobre `<SceneBackground>` precisa
+  de `position:relative; zIndex:1` (SVG cru e `div`/chips com `background` são
+  cobertos senão). Sinalize ao `engenheiro-remotion` se a composição do carrossel
+  ignorar isso.
 
 ## Definition of done
 
 - **Carrossel IG:** stills exportados em `out/carrossel/` (PNG), um por slide,
   nos frames escolhidos, legíveis como quadro estático. Liste frame ↔ slide.
-- **Carrossel-PDF LinkedIn:** roteiro de 6–8 slides em Markdown — por slide:
-  número, título curto, 1 ideia/corpo, e nota visual (qual cena/cor reaproveitar
-  ou que diagrama dark/mono desenhar). Slide 1 = hook invertido; último = CTA.
+- **Carrossel-PDF LinkedIn:** roteiro de 6–8 slides em Markdown na estrutura
+  canônica acima — por slide: número, papel, título curto, 1 ideia/corpo, e nota
+  visual (qual cena/cor reaproveitar ou que diagrama dark/mono desenhar). Slide 1
+  = hook; slide N-1 = **coração salvável** (ângulo NOVO vs. o Reel); slide N =
+  fecho (pergunta+hashtags na legenda). Declare explicitamente qual é o **ângulo
+  deslocado** em relação ao vídeo irmão.
 
 ## Formato de saída
 
