@@ -106,6 +106,16 @@ API completa em [`src/lib/COMPONENTS.md`](src/lib/COMPONENTS.md).
 | `<BarChart bars>` | Comparação de valores discretos (barras crescem com count-up) |
 | `<Chromosome genes>` | Fita de genes — átomo do kit de algoritmos genéticos |
 | `<Population individuals>` | Grade de cromossomos com stagger, ordenação e elite |
+| `<NeonText text emphasisAt emphasisColor>` | Destaque grande/luminoso que acende e troca de cor na ênfase (look neon) |
+| `<BrandCard logo name color>` | Logo como protagonista (via `react-icons/si`) em card neon flutuante |
+| `<FocusGroup>` + `<Focusable id>` | Foco dirigido: esmaece tudo menos o bloco em foco + contorno brilhante |
+
+> **Kit neon (`src/lib/fx/`) — identidade visual do canal.** Look "terminal
+> high-tech": fundo `SceneBackground variant="grid"`, glow (`neonText`/`neonBox`/
+> `neonStroke`), props opt-in `<CaptionText neon>`, `<AnimatedCard neon float>` e
+> aresta de grafo `{ glow: true }`, mais rosa-choque `HUES.pink`. Tudo desligado
+> por default. API completa em `src/lib/COMPONENTS.md` (seção "Kit neon").
+> Preview: composição `NeonShowcase`.
 
 ### Kit de grafos — `src/lib/graph/`
 
@@ -151,7 +161,7 @@ Isole toda a lógica de áudio em um componente `AudioTrack.tsx` separado. Ele f
 
 ## Regras obrigatórias para novas apresentações
 
-Toda apresentação nova (e revisão de existente) DEVE seguir as duas regras
+Toda apresentação nova (e revisão de existente) DEVE seguir as três regras
 abaixo. São inegociáveis — se uma cena precisar violar, justifique no comentário
 da cena. A skill `nova-apresentacao` automatiza esse padrão.
 
@@ -167,8 +177,19 @@ da cena. A skill `nova-apresentacao` automatiza esse padrão.
    no meio e protagoniza o payoff concentrado. Ex.: a query `"tênis de corrida"`
    (vector-db); o dataset `1M→1B vetores` (pgvector). Defina o ator ANTES de
    escrever cenas. Cena sem o ator = slide solto → refazer.
+3. **Identidade visual neon/terminal.** O canal tem uma cara fixa — toda
+   apresentação nova nasce nela: fundo escuro com grade
+   (`SceneBackground variant="grid"`), destaques **luminosos** (glow neon em
+   texto/borda/SVG via `neonText`/`neonBox`/`neonStroke` e props `neon`), números/
+   frases-chave em `<NeonText>` que **trocam de cor na ênfase**, **logos como
+   protagonistas** em `<BrandCard>`, fluxogramas com `<AnimatedGraph>` (arestas
+   `glow` + `packets` de luz correndo) e **foco dirigido** (`<FocusGroup>`/
+   `<Focusable>`: escurece o resto, acende o bloco explicado). Paleta neon em
+   `NEON`/`HUES.pink`. Os componentes são opt-in — ligar conscientemente, sem
+   exagerar o glow a ponto de ferir a legibilidade (diretriz 6). Kit: `src/lib/fx/`.
 
-Referência canônica das duas regras: `src/presentations/vector-db-performance/`.
+Referência canônica das regras 1–2: `src/presentations/vector-db-performance/`;
+da regra 3 (look neon), a composição `NeonShowcase` e `src/lib/COMPONENTS.md`.
 
 ## Adicionando uma nova apresentação
 
@@ -190,7 +211,10 @@ Referência canônica das duas regras: `src/presentations/vector-db-performance/
    ```
 4. Importar e registrar em `src/Root.tsx` (composição 4:5 + variante `<id>Reel`
    com `music={false}` dentro de `<ReelFrame>`).
-5. Áudio com a skill `gerar-musica` (duas faixas). Render com a skill `renderizar`.
+5. **Aplicar a identidade visual (regra 3):** fundo `SceneBackground variant="grid"`,
+   destaques com glow/`<NeonText>`, `<BrandCard>` para logos, `<AnimatedGraph>`
+   com `glow`+`packets` e `<FocusGroup>` onde houver diagrama com partes a focar.
+6. Áudio com a skill `gerar-musica` (duas faixas). Render com a skill `renderizar`.
 
 ## Diretrizes de conteúdo — fluidez para Instagram
 
@@ -237,6 +261,13 @@ justifique no comentário da cena.
 9. Trilhas royalty-free do Incompetech (Kevin MacLeod, CC-BY 4.0) — creditar
    na descrição do post. Calibrar volume por RMS da seção usada da faixa
    (alvo ≈ −17 dBFS nas regiões só-música; dip de ~3 dB sob janelas de SFX).
+10. **Renderizar SEMPRE já com a trilha embutida** (regra do dono): `music`
+    ligado por padrão na composição **e na variante Reel** — não entregar MP4
+    mudo que exija reedição/reupload depois. Preferir **reusar/transformar**
+    uma faixa existente (ordem: reusar → royalty-free → gerar por IA). A nota
+    antiga "Reel com `music={false}`, música entra pela biblioteca do Instagram"
+    fica **deprecada** para apresentações novas — só vale se o dono pedir o Reel
+    mudo explicitamente naquele caso.
 
 ## Formatos de publicação
 
@@ -247,7 +278,8 @@ justifique no comentário da cena.
   ~260px na base). O `<ReelFrame>` **escala preservando a proporção** (fit +
   centralizado, sem stretch) — passe `contentWidth/contentHeight` (= `meta.width/
   height`) para o fit correto; sem isso o 4:5 sairia distorcido na vertical.
-  Nenhuma cena precisa ser duplicada.
+  Nenhuma cena precisa ser duplicada. **A variante Reel também renderiza já com a
+  trilha** (regra 10) — `music` ligado por padrão.
 
 ## Como montar uma postagem — estratégia baseada em pesquisa
 
@@ -565,3 +597,100 @@ cap-database-choice/
 | 6 | 795–899 | 26.5–30s | CTA — "Algoritmo genético ou força bruta?" + fade pro loop |
 
 **Cores do tema:** `correct`/`elite` `#34d399` (verde — gene certo) · `geneRed` `#f87171` · `geneAmber` `#fbbf24` · `geneBlue` `#38bdf8` · `genePurple` `#a78bfa`
+
+---
+
+### `StoragePageVideo` + `StoragePageCarousel`
+
+- **Arquivo:** `src/presentations/storage-page/`
+- **Plano:** "Banco por dentro" (tema único) — Semana 1 "Onde o dado mora". O **carrossel-PDF é o Dia 1** (LinkedIn) e o **Reel é o Dia 2** (Instagram): duas peças, um conceito.
+- **Tema:** uma página de disco de **8 KB** — por que o banco lê o *bloco* inteiro, não a "linha". Anatomia (page header · item pointers · espaço livre · tuplas), `heap`, `ctid = (página, offset)` e por que o índice (que guarda só `(página, item)`) é rápido.
+- **Ator único:** o primitivo **`<StoragePage>`** (`components/StoragePage.tsx`) — o MESMO bloco de 8 KB atravessa as duas peças: nasce vazio (hook) → ganha header+ponteiros+tuplas com o espaço livre encolhendo → uma tupla acende em verde com o `ctid` → é endereçada pelo índice.
+- **i18n compartilhado:** `i18n.ts` (`defineStrings` pt/en/es) é importado pelo Reel **e** pelo carrossel — sem fork de strings. Termos crus (`ctid`, `heap`, `8 KB`, `VACUUM`…) ficam em mono via `CodeBadge`, fora do dicionário. Roteiro/strings de referência: `docs/carrosseis/dia-01-pagina-8kb.md`.
+- **Áudio:** **reuso** da trilha calma da série (`db-internals/main.mp3`) na variante *slowed* `public/music/storage-page/main.mp3` — faixa única com fade + SFX (whoosh nas trocas, pop no ator/ctid, click no CTA). `AudioTrack` gated por `music`, mas **ligado por padrão** (vídeo renderiza já com trilha, inclusive a variante Reel — ver regra abaixo).
+
+**Reel `StoragePageVideo`** — 1080×1350, 30s, 30fps. Variante `StoragePageVideoReel` (9:16) registrada no `Root.tsx` — **locale-aware** (repassa `locale` via schema/inputProps, diferente do `.map` genérico de Reels) e com trilha embutida (regra 10). Render i18n:
+
+```bash
+npm run render:i18n -- StoragePageVideo     storage-page       # feed 4:5 → out/<locale>/storage-page.mp4
+npm run render:i18n -- StoragePageVideoReel storage-page-reel  # Reel 9:16 → out/<locale>/storage-page-reel.mp4
+```
+
+| Cena | Frames | Tempo | Conteúdo |
+|------|--------|-------|----------|
+| 1 | 0–119 | 0–4s | Hook invertido — a "linha" de planilha carimbada ✗ → a página vazia de 8 KB |
+| 2 | 120–239 | 4–8s | O banco lê o *bloco* inteiro — I/O do disco → página cheia (`1 página = 1 I/O`) |
+| 3 | 240–389 | 8–13s | Anatomia — header · item pointers ↓ · espaço livre · tuplas ↑ (rótulos i18n) |
+| 4 | 390–509 | 13–17s | A página enche de tuplas; `heap` = pilha de páginas |
+| 5 | 510–659 | 17–22s | Endereço — tupla acende em verde + `ctid (0, 2)` / `ctid = (página, offset)` |
+| 6 | 660–779 | 22–26s | Índice guarda só `(página, item)` → 1 página lida, não a tabela toda |
+| 7 | 780–899 | 26–30s | CTA — "autovacuum ou fillfactor na mão?" + fade pro loop |
+
+**Carrossel `StoragePageCarousel`** — 1080×1350 (4:5), composição **dirigida por prop** `slide` (0–6) + `locale` (schema Zod → dropdowns no Studio). Cada slide é estático; o still é capturado num frame assentado. Os 7 slides espelham os 7 beats acima; o slide 7 é o fecho de série ("agora você sabe ONDE mora · próximo andar"), com a pergunta de 2 lados + hashtags indo na legenda (`cta.body` / `hashtags` do dicionário).
+
+```bash
+# 7 PNGs por idioma + 1 PDF lossless por idioma (pt en es)
+npm run render:carousel -- StoragePageCarousel carrossel-dia-01 7
+# saída: out/<locale>/carrossel-dia-01/slide-N.png + out/<locale>/carrossel-dia-01.pdf
+```
+
+> O PDF é montado embutindo o IDAT de cada PNG (8-bit RGB) direto como XObject
+> `/FlateDecode` — lossless, sem reencodar e sem depender de libjpeg (que falta
+> neste ambiente). Lógica em `scripts/render-carousel.sh`.
+
+**Cores do tema:** `page` `#38bdf8` (ciano — página/header) · `pointer` `#fbbf24` (âmbar — item pointers) · `tuple` `#a78bfa` (roxo — tuplas) · `hit` `#34d399` (verde — acerto/ctid) · `miss` `#f87171` (vermelho — a quebra de modelo)
+
+---
+
+### `OutputVsInputVideo`
+
+- **Arquivo:** `src/presentations/output-vs-input/`
+- **Formato:** 1080×1350, 22s, 30fps (variante `OutputVsInputVideoReel` 9:16)
+- **Série:** Dia 1 de "CLIs de IA para dev" (`docs/plano-conteudo-30-dias-cli-ia.md`). Roteiro/legenda: `docs/carrosseis/dia-01-output-vs-input.md`.
+- **Tema:** por que Claude e ChatGPT/OpenAI cobram ~5× mais por token de **output** que de **input** — input = 1 passe paralelo (prefill, barato); output = N passes sequenciais, limitado por memória (decode, caro). A tabela de preço confirma (sempre 5×).
+- **Saídas:** `out/output-vs-input.mp4` (4:5) + `out/output-vs-input-reel.mp4` (9:16)
+- **Ator:** 1 request que se parte em pergunta (barata) × resposta (cara). Logos OpenAI/ChatGPT (`SiOpenai`) e Claude (`SiClaude`) como protagonistas recorrentes (4 das 5 cenas cada), via `<BrandCard>`.
+- **Áudio:** trilha calma reusada (`storage-page/main.mp3` slowed → `music/output-vs-input/main.mp3`, 22s) + SFX discretos; tom "diário de engenharia", sem esquema tensão→drop. `AudioTrack` gated por `music` (ligado por padrão, inclusive no Reel — regra 10).
+- **i18n:** não (série LinkedIn-first PT-BR; strings centralizadas em `strings.ts` para migração futura).
+
+> ⚠️ **Gotcha de layout (resolvido):** `<SceneBackground>` é um `AbsoluteFill` (elemento posicionado) → pela ordem de pintura do CSS ele cobre conteúdo de bloco/inline **não-posicionado** desenhado depois: `<svg>` cru (ex.: `<BarChart>`), `<div>`/`<span>` com `background` (chips de token, cards de ação). Sempre embrulhe o primeiro plano em `position:relative; zIndex:1` quando a cena/slide tiver esses elementos sobre `SceneBackground`. Texto puro (`CaptionText`/`NeonText`) não sofre porque cria contexto de empilhamento próprio. (Pegou o `BarChart` da cena 4 do vídeo **e** os chips/cards dos slides 3/4/6 do carrossel.)
+
+**Mapa de cenas:**
+
+| Cena | Frames | Tempo | Conteúdo |
+|------|--------|-------|----------|
+| 1 | 0–104 | 0–3,5s | Hook — "1 request" se parte; $ input × output, "5×" acende (NeonText) |
+| 2 | 105–269 | 3,5–9s | Input = 1 passe paralelo (ler a pergunta, barato) |
+| 3 | 270–479 | 9–16s | Output = N passes sequenciais, 1 token por vez, limitado por memória (caro) |
+| 4 | 480–599 | 16–20s | BarChart: output sempre 5× input (Haiku $1/$5 · Sonnet $3/$15 · Opus $5/$25) |
+| 5 | 600–659 | 20–22s | "A resposta é onde mora a conta. Corte a saída primeiro." + fade pro loop |
+
+**Cores do tema:** input/pergunta `#38bdf8` (ciano, barato) · output/resposta `#f87171` (vermelho, caro) · acento/selo `#fbbf24` (âmbar) · OpenAI `#10A37F` · Claude `#D97757`
+
+#### Carrossel-PDF irmão — `OutputVsInputCarousel`
+
+Peça irmã do vídeo (padrão "duas peças, um conceito", como storage-page). MESMO
+conceito (output ~5× input), **ângulo deslocado para o prático/salvável** — o
+slide 6 ("onde cortar primeiro") é o coração, pra quem viu o vídeo ainda levar
+algo novo. Composição dirigida por prop `slide` (0–6) + `locale` (PT-only;
+`locale` só existe no schema por compat. com `render-carousel.sh`). 7 slides
+estáticos reusando o mesmo ator (1 request) e os logos OpenAI/Claude. Strings em
+`strings.ts` (`STRINGS.carousel.s1…s7`), reaproveitando os rótulos do BarChart de
+`scene4`. **Publicar staggered** (uns dias após o vídeo, não no mesmo feed/dia) —
+carrossel rende mais *saves* no LinkedIn que vídeo nativo.
+
+```bash
+# 7 PNGs + 1 PDF lossless (só pt — sem i18n)
+npm run render:carousel -- OutputVsInputCarousel carrossel-output-vs-input 7 pt
+# saída: out/pt/carrossel-output-vs-input/slide-N.png + out/pt/carrossel-output-vs-input.pdf
+```
+
+| Slide | Conteúdo |
+|-------|----------|
+| 1 | Hook — 1 request → pergunta `$` × resposta `$$$$$`, "5×" âmbar |
+| 2 | Virada — "margem do provedor" riscado → "É física do hardware" |
+| 3 | Input = 1 passe paralelo (tokens da pergunta juntos + logo OpenAI) |
+| 4 | Output = N passes sequenciais (token → ↻ rede → token + logo Claude) |
+| 5 | Tabela — BarChart Haiku/Sonnet/Opus, sempre 5× |
+| 6 | **Coração** — onde cortar primeiro: 100 de saída ≈ 500 de prompt + 3 ações |
+| 7 | Fecho — "a pergunta é barata, quem pesa é a resposta" (pergunta+hashtags na legenda) |

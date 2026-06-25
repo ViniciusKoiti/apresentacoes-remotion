@@ -1,0 +1,25 @@
+Demorei pra cair a ficha: a resposta de uma IA custa quase 5x mais que a pergunta. Mesma quantidade de tokens, preço diferente.
+
+Eu jurava que era margem do provedor inflando o output. Não é nada disso. Tem a ver com como o hardware processa cada coisa.
+
+Esses dias acabei pegando uma tarefa no trabalho de avaliar formas de reduzir o custo de IA, e medir quanto cada uma economiza de verdade. Antes de sair mexendo em configuração fui atrás do básico: de onde vem a conta? A primeira coisa que me chamou atenção foi justamente essa diferença entre o preço de entrada e o de saída.
+
+A pergunta (input) o modelo lê tudo de uma vez, todos os tokens em paralelo. É rápido, então é barato.
+
+A resposta é outra história. Sai um token por vez. Pra cada palavra nova o modelo percorre a rede inteira outra vez, e ainda depende da palavra anterior pra decidir a próxima. Não tem como paralelizar. E o gargalo nem é processamento, é memória: o modelo é recarregado a cada token que ele cospe.
+
+Resultado: entrada é um passe só, saída são vários, em fila. A tabela de preço só confirma. Na Anthropic, por exemplo:
+
+Haiku: $1 input / $5 output
+Sonnet: $3 / $15
+Opus: $5 / $25
+
+Sempre 5x. OpenAI segue a mesma lógica.
+
+Na prática isso bagunça onde vale a pena economizar. Cortar 100 tokens de resposta vale o mesmo que enxugar uns 500 de prompt. Ou seja, o primeiro lugar pra olhar não é aquele prompt gigante que todo mundo tenta encolher, é a resposta. Pedir pro modelo ser direto, abaixar o nível de raciocínio no que é tarefa boba, limitar o tamanho da saída.
+
+No fim das contas a pergunta é barata. Quem pesa na fatura é a resposta.
+
+Alguém aí já tinha reparado nisso? E onde você cortaria primeiro?
+
+#engenhariadesoftware #LLM #FinOps

@@ -1,0 +1,26 @@
+Seu dado não mora numa "linha". Mora numa página de 8 KB.
+
+Fiz esse vídeo de 30s pra mostrar por dentro o que acontece quando você faz um SELECT.
+
+O banco nunca lê "a linha 4".
+
+Ele lê um bloco inteiro de 8.192 bytes — sempre. 1 página = 1 unidade de I/O. É tudo ou nada.
+
+E dentro dessa página tem uma estrutura inteira:
+
+→ um header no topo
+→ um array de item pointers descendo
+→ as suas tuplas (as "linhas") subindo de baixo pra cima
+→ e espaço livre espremido no meio
+
+Esse monte de páginas empilhadas é o heap: onde a sua tabela realmente vive.
+
+A parte que me fez ir ler o código: cada tupla tem um endereço físico — o ctid = (página, offset). Número da página + posição dela no array de ponteiros.
+
+É por isso que o índice é tão rápido. Ele não guarda a linha inteira — guarda só (página, item). Vai direto na página certa e lê 8 KB, não varre a tabela toda.
+
+Semana que vem a gente sobe um andar: como o banco ACHA essa tupla sem varrer as 8 KB uma a uma.
+
+Me conta dos dois lados: quando a tabela sofre MUITO UPDATE e as páginas incham, você confia no autovacuum pra arrumar a casa, ou já mete VACUUM/fillfactor na mão? Comenta aí 👇
+
+#bancodedados #postgresql #engenhariadesoftware #backend #sql
