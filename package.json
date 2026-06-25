@@ -7,6 +7,8 @@
     "studio": "remotion studio src/index.ts --browser-executable=/usr/bin/chromium-browser",
     "render": "remotion render src/index.ts --browser-executable=/usr/bin/chromium-browser",
     "render:i18n": "bash scripts/render-i18n.sh",
+    "render:carousel": "bash scripts/render-carousel.sh",
+    "publish": "node scripts/publish-postiz.mjs",
     "music:gen": "node --env-file=.env scripts/gen-music.mjs",
     "music:fx": "bash scripts/transform-music.sh",
     "typecheck": "tsc --noEmit",
@@ -29,6 +31,8 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
+    "@remotion/captions": "^4.0.473",
+    "@remotion/install-whisper-cpp": "^4.0.473",
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
     "eslint": "^9.39.4",
