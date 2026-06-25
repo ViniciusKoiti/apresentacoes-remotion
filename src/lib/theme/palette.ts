@@ -19,7 +19,7 @@
  *   };
  */
 
-/** Rampa de acento — os 6 hues que reaparecem em todos os vídeos. */
+/** Rampa de acento — os hues que reaparecem em todos os vídeos. */
 export const HUES = {
   cyan: '#38bdf8', // consistency / pg / query / btree
   purple: '#a78bfa', // partition / milvus / vector / lsm
@@ -27,6 +27,22 @@ export const HUES = {
   green: '#34d399', // success / fast / correct / wal
   red: '#f87171', // danger / slow / geneRed
   indigo: '#818cf8', // sstable e acentos extras
+  pink: '#ff2e88', // rosa-choque — destaque neon de alta energia
+} as const;
+
+/**
+ * Versões saturadas/luminosas da rampa, para o look "neon/terminal" (glow
+ * pesado contra fundo escuro). Opt-in por apresentação — os tokens base
+ * continuam sendo `HUES`/`palette`. Use junto com `neonText`/`neonBox`/`neonStroke`.
+ */
+export const NEON = {
+  cyan: '#22d3ee',
+  purple: '#c084fc',
+  amber: '#fde047',
+  green: '#4ade80',
+  red: '#fb5e6e',
+  indigo: '#a5b4fc',
+  pink: '#ff2e88',
 } as const;
 
 /** Tokens base do tema dark (fundo, cards, texto, nós, linhas) + a rampa. */

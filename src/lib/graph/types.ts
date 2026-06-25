@@ -95,6 +95,8 @@ export interface GraphEdgeDef {
   drawDuration?: number;
   /** Pacotes animados percorrendo a aresta ("dados fluindo"). */
   packets?: boolean | GraphPacketsDef;
+  /** Glow neon na linha (look terminal). `true` = intensidade 1; número = custom. */
+  glow?: boolean | number;
   /** Frame em que a aresta quebra: fade out + marca de ruptura. */
   breakAt?: number;
   /** Desenha as barras de ruptura ("//") no meio. Default: true. */

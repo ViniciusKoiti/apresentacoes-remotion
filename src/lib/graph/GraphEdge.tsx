@@ -8,6 +8,7 @@
 import { Easing, interpolate, useCurrentFrame } from 'remotion';
 import type { GraphEdgeDef, GraphColors, Point } from './types';
 import { graphColors, GRAPH_FONT } from './theme';
+import { neonStroke, neonIntensity } from '../fx/neon';
 
 export interface GraphEdgeProps extends Omit<GraphEdgeDef, 'from' | 'to'> {
   from: Point;
@@ -39,6 +40,7 @@ export const GraphEdge: React.FC<GraphEdgeProps> = ({
   delay = 0,
   drawDuration = 28,
   packets = false,
+  glow = false,
   breakAt,
   breakMark = true,
   breakLabel,
@@ -102,6 +104,9 @@ export const GraphEdge: React.FC<GraphEdgeProps> = ({
 
   const lineColor = color ?? c.line;
   const ruptureColor = breakColor ?? c.danger;
+  const glowI = neonIntensity(glow);
+  const glowFilter =
+    glowI > 0 ? neonStroke(color ?? c.success, glowI) : undefined;
 
   // Pacotes percorrendo a aresta — param e somem quando a quebra começa
   const pk = typeof packets === 'object' ? packets : {};
@@ -129,6 +134,7 @@ export const GraphEdge: React.FC<GraphEdgeProps> = ({
         opacity={lineOpacity}
         pathLength={dashed ? undefined : 1}
         strokeDasharray={dashed ? '4 4' : `${drawProgress} 1`}
+        style={glowFilter ? { filter: glowFilter } : undefined}
       />
 
       {packetFlowOpacity > 0 &&

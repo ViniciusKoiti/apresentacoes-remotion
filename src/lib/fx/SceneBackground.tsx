@@ -17,7 +17,7 @@ const rand = (n: number) => {
 
 export interface SceneBackgroundProps {
   /** Estilo da atmosfera. Default: 'aurora'. */
-  variant?: 'dots' | 'particles' | 'aurora';
+  variant?: 'dots' | 'particles' | 'aurora' | 'grid';
   /** Cor de fundo base. Default: #111318. */
   bg?: string;
   /** Cores de acento usadas pela variante. Default: ciano/roxo/verde. */
@@ -89,6 +89,45 @@ export const SceneBackground: React.FC<SceneBackgroundProps> = ({
             height={height}
             fill="url(#bg-dots)"
             opacity={0.06 * intensity}
+          />
+        </svg>
+      )}
+
+      {variant === 'grid' && (
+        <svg width={width} height={height} style={{ position: 'absolute' }}>
+          <defs>
+            <pattern
+              id="bg-grid"
+              width={54}
+              height={54}
+              patternUnits="userSpaceOnUse"
+              patternTransform={`translate(${(frame * 0.25) % 54}, ${
+                (frame * 0.18) % 54
+              })`}
+            >
+              <path
+                d="M 54 0 L 0 0 0 54"
+                fill="none"
+                stroke={accents[0]}
+                strokeWidth={1}
+              />
+            </pattern>
+          </defs>
+          <rect
+            width={width}
+            height={height}
+            fill="url(#bg-grid)"
+            opacity={0.1 * intensity}
+          />
+          {/* Linha de varredura (scanline) descendo periodicamente. */}
+          <rect
+            x={0}
+            width={width}
+            height={2}
+            y={((frame * 6) % (height + 200)) - 100}
+            fill={accents[0]}
+            opacity={0.18 * intensity}
+            style={{ filter: `drop-shadow(0 0 8px ${accents[0]})` }}
           />
         </svg>
       )}

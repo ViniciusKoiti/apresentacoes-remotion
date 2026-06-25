@@ -20,7 +20,7 @@ export { StampMark } from './components/StampMark';
 export { CodeBlock } from './components/CodeBlock';
 
 // Tema — paleta e tokens base compartilhados entre apresentações
-export { palette, HUES, FONT, MONO } from './theme/palette';
+export { palette, HUES, NEON, FONT, MONO } from './theme/palette';
 
 // Nearest kit — busca por vizinho mais próximo (espaço 2D + sonar)
 export { NeighborSearch } from './nearest';
@@ -32,6 +32,25 @@ export type {
   SceneBackgroundProps,
   GlitchTextProps,
   FilmGrainProps,
+} from './fx';
+
+// Neon kit — look "terminal high-tech": glow, foco dirigido, destaque, marcas
+export {
+  neonText,
+  neonBox,
+  neonStroke,
+  floatIdle,
+  neonIntensity,
+  NeonText,
+  FocusGroup,
+  Focusable,
+  BrandCard,
+} from './fx';
+export type {
+  NeonTextProps,
+  FocusGroupProps,
+  FocusableProps,
+  BrandCardProps,
 } from './fx';
 
 // i18n kit — infra para apresentações multi-idioma (locale, provider, FitText)

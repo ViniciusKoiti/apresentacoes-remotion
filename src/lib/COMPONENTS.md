@@ -4,30 +4,30 @@ Primitivos reutilizáveis entre apresentações. Importar sempre de `../../lib`.
 
 ## Hooks
 
-| Hook | Assinatura | Retorna |
-|------|-----------|---------|
-| `useAnimateIn` | `(delay?, duration?, distance?)` | `{ opacity, translateY, style }` |
-| `useSpringIn` | `(delay?, config?)` | `number 0→1` com física de mola |
-| `useStagger` | `(count, gap?, startDelay?)` | `number[]` de delays em frames |
-| `useCountUp` | `(delay, duration, from, to)` | `number` inteiro animado — contadores/HUDs sincronizados com a cena |
+| Hook           | Assinatura                       | Retorna                                                             |
+| -------------- | -------------------------------- | ------------------------------------------------------------------- |
+| `useAnimateIn` | `(delay?, duration?, distance?)` | `{ opacity, translateY, style }`                                    |
+| `useSpringIn`  | `(delay?, config?)`              | `number 0→1` com física de mola                                     |
+| `useStagger`   | `(count, gap?, startDelay?)`     | `number[]` de delays em frames                                      |
+| `useCountUp`   | `(delay, duration, from, to)`    | `number` inteiro animado — contadores/HUDs sincronizados com a cena |
 
 ## Componentes de cena
 
-| Componente | Quando usar |
-|-----------|-------------|
-| `<SceneLayout justify bg font>` | Container mínimo sem título — layout 100% custom |
-| `<VideoScene title sub>` | Layout com título animado fixo no topo |
-| `<CaptionText text sub size>` | Texto animado (headline/title/body) em qualquer posição |
-| `<AnimatedCard delay accentColor>` | Card com spring entrance e radial glow |
-| `<CodeBadge value color delay>` | Chip monospace para valores de dados |
-| `<DatabaseCapCard db delay>` | Card de banco de dados com ícone e classificação CAP |
-| `<SequenceBuilder scenes fps>` | Monta `<Sequence>` automaticamente por duração em segundos |
-| `<ReelFrame top bottom bg>` | Enquadra uma composição 4:5 na área segura de Reels/Stories (9:16) |
-| `<SceneSlide enter exitAt>` | Push horizontal entre cenas (entra da direita / sai pela esquerda) — casa com o whoosh (diretriz 7) |
-| `<PayoffReveal oldValue newValue delay>` | Beat de payoff `~~velho~~ → novo` (valor riscado → virada) num beat só (diretriz 3) |
-| `<CtaScene question cta>` | Cena final padrão: pergunta de dois lados + fade pro fundo pro loop do Reel (diretriz 5) |
-| `<StampMark mark at color>` | Carimbo ✓/✗ com snap-spring sobre o conteúdo (hook invertido, diretriz 1) |
-| `<CodeBlock code highlight revealByLine>` | Bloco de código mono com reveal por linha e highlight de token opcionais |
+| Componente                                             | Quando usar                                                                                                                                                                                               |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<SceneLayout justify bg font>`                        | Container mínimo sem título — layout 100% custom                                                                                                                                                          |
+| `<VideoScene title sub>`                               | Layout com título animado fixo no topo                                                                                                                                                                    |
+| `<CaptionText text sub size>`                          | Texto animado (headline/title/body) em qualquer posição                                                                                                                                                   |
+| `<AnimatedCard delay accentColor>`                     | Card com spring entrance e radial glow                                                                                                                                                                    |
+| `<CodeBadge value color delay>`                        | Chip monospace para valores de dados                                                                                                                                                                      |
+| `<DatabaseCapCard db delay>`                           | Card de banco de dados com ícone e classificação CAP                                                                                                                                                      |
+| `<SequenceBuilder scenes fps>`                         | Monta `<Sequence>` automaticamente por duração em segundos                                                                                                                                                |
+| `<ReelFrame top bottom bg contentWidth contentHeight>` | Enquadra uma composição 4:5 na área segura de Reels/Stories (9:16) — escala preservando proporção (fit, sem stretch) e centraliza; passe `contentWidth/Height` (= `meta.width/height`) para o fit correto |
+| `<SceneSlide enter exitAt>`                            | Push horizontal entre cenas (entra da direita / sai pela esquerda) — casa com o whoosh (diretriz 7)                                                                                                       |
+| `<PayoffReveal oldValue newValue delay>`               | Beat de payoff `~~velho~~ → novo` (valor riscado → virada) num beat só (diretriz 3)                                                                                                                       |
+| `<CtaScene question cta>`                              | Cena final padrão: pergunta de dois lados + fade pro fundo pro loop do Reel (diretriz 5)                                                                                                                  |
+| `<StampMark mark at color>`                            | Carimbo ✓/✗ com snap-spring sobre o conteúdo (hook invertido, diretriz 1)                                                                                                                                 |
+| `<CodeBlock code highlight revealByLine>`              | Bloco de código mono com reveal por linha e highlight de token opcionais                                                                                                                                  |
 
 ### `<SceneSlide>` / `<PayoffReveal>` / `<CtaScene>` — props
 
@@ -74,8 +74,8 @@ import { palette, FONT, MONO } from '../../lib';
 
 export const theme = {
   colors: {
-    ...palette,            // bg, card, text, success, danger, nodeBg, line + rampa
-    pg: palette.cyan,      // alias semântico
+    ...palette, // bg, card, text, success, danger, nodeBg, line + rampa
+    pg: palette.cyan, // alias semântico
     milvus: palette.purple,
     warn: palette.amber,
   },
@@ -99,19 +99,27 @@ arestas e quebra de partição ("//" vermelho + fade).
 ```tsx
 import { AnimatedGraph } from '../../lib';
 
-<AnimatedGraph width={860} height={460}
+<AnimatedGraph
+  width={860}
+  height={460}
   nodes={[
-    { id: 'a', x: 430, y: 60,  label: 'Nó A', accent: '#34d399',
-      chip: { text: 'status = "PAGO"', delay: 30 } },
-    { id: 'b', x: 80,  y: 400, label: 'Nó B' },
+    {
+      id: 'a',
+      x: 430,
+      y: 60,
+      label: 'Nó A',
+      accent: '#34d399',
+      chip: { text: 'status = "PAGO"', delay: 30 },
+    },
+    { id: 'b', x: 80, y: 400, label: 'Nó B' },
     { id: 'c', x: 780, y: 400, label: 'Nó C', shakeAt: 40 },
   ]}
   edges={[
-    { from: 'a', to: 'b', curve: 14, packets: true },         // dados fluindo
+    { from: 'a', to: 'b', curve: 14, packets: true }, // dados fluindo
     { from: 'a', to: 'c', breakAt: 40, breakLabel: 'Partição' }, // quebra
     { from: 'b', to: 'c', dashed: true },
   ]}
-/>
+/>;
 ```
 
 - Nós entram com stagger automático (`nodeStagger`, default 6 frames).
@@ -139,15 +147,15 @@ import { AnimatedGraph } from '../../lib';
 Para diagramas custom (árvores, anéis, pipelines) que não cabem no modelo
 nós+arestas, use os blocos diretamente dentro de um `<svg>`:
 
-| Export | O que é |
-|--------|---------|
-| `<GraphNode x y label …>` | Nó circular com spring, glow e pulso |
-| `<GraphEdge from={{x,y}} to={{x,y}} …>` | Aresta com draw-on, pacotes e quebra |
-| `<DataChip text …>` | Badge de dados centrado em (0,0) — posicionar com `<g transform>` |
-| `shakeOffset(frame, shakeAt)` | Deslocamento de tremor para sincronizar elementos custom |
-| `ringLayout(count, {cx, cy, r, startAngle?})` | Posições em círculo/polígono |
-| `columnsLayout({leftCount, rightCount, leftX, rightX, topY, bottomY})` | Duas colunas verticais |
-| `graphColors`, `GRAPH_FONT`, `GRAPH_MONO` | Paleta e fontes default do kit |
+| Export                                                                 | O que é                                                           |
+| ---------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `<GraphNode x y label …>`                                              | Nó circular com spring, glow e pulso                              |
+| `<GraphEdge from={{x,y}} to={{x,y}} …>`                                | Aresta com draw-on, pacotes e quebra                              |
+| `<DataChip text …>`                                                    | Badge de dados centrado em (0,0) — posicionar com `<g transform>` |
+| `shakeOffset(frame, shakeAt)`                                          | Deslocamento de tremor para sincronizar elementos custom          |
+| `ringLayout(count, {cx, cy, r, startAngle?})`                          | Posições em círculo/polígono                                      |
+| `columnsLayout({leftCount, rightCount, leftX, rightX, topY, bottomY})` | Duas colunas verticais                                            |
+| `graphColors`, `GRAPH_FONT`, `GRAPH_MONO`                              | Paleta e fontes default do kit                                    |
 
 A paleta default espelha o tema dark das apresentações; sobrescreva
 parcialmente com a prop `colors` quando o tema divergir.
@@ -169,15 +177,16 @@ crescimento relativo de algoritmos (O(1), O(log n), O(n), O(n log n), O(n²), O(
 import { ComplexityChart } from '../../lib';
 
 <ComplexityChart
-  width={860} height={480}
+  width={860}
+  height={480}
   axisDelay={0}
   curves={[
-    { fn: 'O(log n)',   color: '#38bdf8', delay: 20  },
-    { fn: 'O(n)',       color: '#fbbf24', delay: 40  },
-    { fn: 'O(n log n)', color: '#f97316', delay: 60  },
-    { fn: 'O(n²)',      color: '#f87171', delay: 80  },
+    { fn: 'O(log n)', color: '#38bdf8', delay: 20 },
+    { fn: 'O(n)', color: '#fbbf24', delay: 40 },
+    { fn: 'O(n log n)', color: '#f97316', delay: 60 },
+    { fn: 'O(n²)', color: '#f87171', delay: 80 },
   ]}
-/>
+/>;
 ```
 
 - Curvas desenhadas left-to-right com `pathLength + strokeDashoffset`.
@@ -189,18 +198,18 @@ import { ComplexityChart } from '../../lib';
 
 ### Props principais
 
-| Prop | Default | O que faz |
-|------|---------|-----------|
-| `curves` | — | Lista de curvas a desenhar (obrigatório) |
-| `width / height` | 860 / 480 | Dimensões do SVG |
-| `nMax` | 10 | Valor de n no extremo direito — controla zoom horizontal |
-| `yRef` | auto | Complexidade que preenche o topo do eixo Y |
-| `axisDelay` | 0 | Frame em que os eixos começam a aparecer |
-| `axisDrawDuration` | 18 | Duração do draw-on dos eixos |
-| `strokeWidth` | 3 | Espessura das linhas |
-| `labelSize` | 22 | Tamanho da fonte dos rótulos |
-| `xLabel / yLabel` | `'n'` / `'operações'` | Rótulos dos eixos |
-| `id` | `'cmp-chart'` | Base do clipPath SVG (único por cena se houver múltiplos) |
+| Prop               | Default               | O que faz                                                 |
+| ------------------ | --------------------- | --------------------------------------------------------- |
+| `curves`           | —                     | Lista de curvas a desenhar (obrigatório)                  |
+| `width / height`   | 860 / 480             | Dimensões do SVG                                          |
+| `nMax`             | 10                    | Valor de n no extremo direito — controla zoom horizontal  |
+| `yRef`             | auto                  | Complexidade que preenche o topo do eixo Y                |
+| `axisDelay`        | 0                     | Frame em que os eixos começam a aparecer                  |
+| `axisDrawDuration` | 18                    | Duração do draw-on dos eixos                              |
+| `strokeWidth`      | 3                     | Espessura das linhas                                      |
+| `labelSize`        | 22                    | Tamanho da fonte dos rótulos                              |
+| `xLabel / yLabel`  | `'n'` / `'operações'` | Rótulos dos eixos                                         |
+| `id`               | `'cmp-chart'`         | Base do clipPath SVG (único por cena se houver múltiplos) |
 
 ### Complexidades suportadas
 
@@ -216,25 +225,26 @@ e o valor "conta" até o número final.
 import { BarChart } from '../../lib';
 
 <BarChart
-  width={720} height={420}
+  width={720}
+  height={420}
   unit="ms"
   bars={[
     { label: 'pgvector', value: 42, color: '#38bdf8' },
-    { label: 'Milvus',   value: 8,  color: '#a78bfa' },
+    { label: 'Milvus', value: 8, color: '#a78bfa' },
   ]}
-/>
+/>;
 ```
 
-| Prop | Default | O que faz |
-|------|---------|-----------|
-| `bars` | — | `{ label, value, color }[]` (obrigatório) |
-| `orientation` | `'vertical'` | `'horizontal'` para rankings / rótulos longos |
-| `unit` | `''` | Sufixo nos valores (`'ms'`, `'%'`, `'req/s'`) |
-| `decimals` | 0 | Casas decimais do valor |
-| `max` | auto | Teto da escala (default = maior × 1.15) |
-| `delay / stagger` | 0 / 8 | Frame inicial e espaçamento entre barras |
-| `growDuration` | 26 | Duração do crescimento de cada barra |
-| `showValues` | true | Mostra o valor (count-up) na ponta da barra |
+| Prop              | Default      | O que faz                                     |
+| ----------------- | ------------ | --------------------------------------------- |
+| `bars`            | —            | `{ label, value, color }[]` (obrigatório)     |
+| `orientation`     | `'vertical'` | `'horizontal'` para rankings / rótulos longos |
+| `unit`            | `''`         | Sufixo nos valores (`'ms'`, `'%'`, `'req/s'`) |
+| `decimals`        | 0            | Casas decimais do valor                       |
+| `max`             | auto         | Teto da escala (default = maior × 1.15)       |
+| `delay / stagger` | 0 / 8        | Frame inicial e espaçamento entre barras      |
+| `growDuration`    | 26           | Duração do crescimento de cada barra          |
+| `showValues`      | true         | Mostra o valor (count-up) na ponta da barra   |
 
 ## Kit genético — `src/lib/genetic/`
 
@@ -250,9 +260,9 @@ import { Chromosome } from '../../lib';
   label="#1"
   genes={['#38bdf8', '#f87171', '#fbbf24', '#34d399']}
   fitness={0.87}
-  accent="#34d399"   // glow de elite/selecionado
+  accent="#34d399" // glow de elite/selecionado
   delay={10}
-/>
+/>;
 ```
 
 - `genes`: `'#hex'` (só cor) ou `{ color, label }` (ex: bit `'1'`, alelo `'A'`).
@@ -293,16 +303,16 @@ mexer no timing**. O idioma é um `inputProp` (`locale`); as strings vivem num
 dicionário por apresentação; o `<FitText>` garante que traduções mais longas
 caibam no mesmo espaço (o timing é travado na trilha — texto não pode esticar a cena).
 
-| Export | O que faz |
-|--------|-----------|
-| `LOCALES` / `Locale` | Idiomas suportados (`'pt' \| 'en' \| 'es'`) e o tipo |
-| `DEFAULT_LOCALE` | Idioma canônico (`'pt'`) — fonte do roteiro e fallback |
-| `localeSchema` | Schema Zod `{ locale }` para `<Composition schema>` (dropdown no Studio) |
-| `LOCALE_LABEL` | Nome legível de cada idioma (logs, nomes de arquivo) |
-| `defineStrings(dicts)` | Liga os dicionários ao contexto → devolve `{ dictionaries, useStrings }` tipado |
-| `<LocaleProvider locale dictionaries>` | Embrulha as cenas; resolve o dicionário do idioma (fallback p/ PT) |
-| `useLocale()` | Idioma ativo (escolher fonte, formatar números, ramificar layout) |
-| `<FitText maxWidth fontSize maxLines>` | Texto que encolhe p/ caber numa largura fixa — nunca cresce além de `fontSize` |
+| Export                                 | O que faz                                                                       |
+| -------------------------------------- | ------------------------------------------------------------------------------- |
+| `LOCALES` / `Locale`                   | Idiomas suportados (`'pt' \| 'en' \| 'es'`) e o tipo                            |
+| `DEFAULT_LOCALE`                       | Idioma canônico (`'pt'`) — fonte do roteiro e fallback                          |
+| `localeSchema`                         | Schema Zod `{ locale }` para `<Composition schema>` (dropdown no Studio)        |
+| `LOCALE_LABEL`                         | Nome legível de cada idioma (logs, nomes de arquivo)                            |
+| `defineStrings(dicts)`                 | Liga os dicionários ao contexto → devolve `{ dictionaries, useStrings }` tipado |
+| `<LocaleProvider locale dictionaries>` | Embrulha as cenas; resolve o dicionário do idioma (fallback p/ PT)              |
+| `useLocale()`                          | Idioma ativo (escolher fonte, formatar números, ramificar layout)               |
+| `<FitText maxWidth fontSize maxLines>` | Texto que encolhe p/ caber numa largura fixa — nunca cresce além de `fontSize`  |
 
 **Fluxo numa apresentação (3 passos):**
 
@@ -363,11 +373,11 @@ Preview: composição `NeighborSearchDemo` (registrada no `Root.tsx`).
 Polimento visual genérico, aplicável a qualquer cena. Pense em camadas:
 **fundo** (`SceneBackground`) → conteúdo → **acabamento** (`FilmGrain`).
 
-| Componente | O que faz |
-|-----------|-----------|
-| `<SceneBackground variant>` | Atmosfera atrás da cena: `dots` (grid c/ parallax), `particles` (flutuando), `aurora` (blobs desfocados) + vinheta |
-| `<GlitchText text>` | Texto com glitch (RGB-split + fatias) em bursts periódicos |
-| `<FilmGrain>` | Grão de filme animado + vinheta — última camada da composição |
+| Componente                  | O que faz                                                                                                                                                          |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `<SceneBackground variant>` | Atmosfera atrás da cena: `dots` (grid c/ parallax), `grid` (linhas finas tipo terminal + scanline), `particles` (flutuando), `aurora` (blobs desfocados) + vinheta |
+| `<GlitchText text>`         | Texto com glitch (RGB-split + fatias) em bursts periódicos                                                                                                         |
+| `<FilmGrain>`               | Grão de filme animado + vinheta — última camada da composição                                                                                                      |
 
 ```tsx
 import { SceneBackground, GlitchText, FilmGrain } from '../../lib';
@@ -383,10 +393,72 @@ import { SceneBackground, GlitchText, FilmGrain } from '../../lib';
 
 Preview: composição `FxShowcase` (registrada no `Root.tsx`).
 
+## Kit neon — `src/lib/fx/` (look "terminal high-tech")
+
+Aproxima as cenas do destino visual: fundo escuro com grade, **glow neon** em
+texto/borda/SVG, **destaque luminoso que troca de cor na ênfase**, **logos como
+protagonistas** em cards flutuantes e **foco dirigido** (esmaece tudo menos o
+bloco explicado + contorno brilhante). Tudo é **opt-in** — props novas com
+default desligado; nenhuma apresentação existente muda de aparência sem pedir.
+
+### Helpers de glow — `neon.ts` (puros, reusáveis)
+
+| Export                                  | O que faz                                                 |
+| --------------------------------------- | --------------------------------------------------------- |
+| `neonText(color, i?)`                   | Estilo de texto com glow em 3 camadas (núcleo→médio→halo) |
+| `neonBox(color, i?)`                    | Borda + box-shadow externo/interno (cards, painéis)       |
+| `neonStroke(color, i?)`                 | String `drop-shadow` p/ SVG (arestas, nós, ícones)        |
+| `floatIdle(frame, seed?, amp?, speed?)` | Deslocamento Y senoidal p/ card "vivo"                    |
+| `neonIntensity(boolean\|number)`        | Normaliza prop `neon` em intensidade numérica             |
+
+`i` escala a intensidade (1 = padrão; 0 = sem glow). Cores neon saturadas em
+`NEON` (paleta) e rosa-choque em `HUES.pink` / `palette.pink` (`#ff2e88`).
+
+### Componentes
+
+| Componente                                 | Quando usar                                                                                                             |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| `<NeonText text emphasisAt emphasisColor>` | Destaque grande/grosso/brilhante (número ou frase protagonista) que acende e **muda de cor na ênfase** com pulso de luz |
+| `<BrandCard logo name color>`              | Logo como protagonista (use `react-icons/si`: `SiNetflix`…) em card neon flutuante                                      |
+| `<FocusGroup>` + `<Focusable id>`          | Foco dirigido: `active` (estático) ou `schedule` (temporizado) — fora de foco esmaece, em foco ganha glow outline       |
+
+Props embutidas no kit existente (opt-in): `<CaptionText neon>`,
+`<AnimatedCard neon float floatSeed>`, aresta de grafo `{ glow: true }`.
+
+```tsx
+import {
+  NeonText, BrandCard, FocusGroup, Focusable, SceneBackground, HUES,
+} from '../../lib';
+import { SiNetflix, SiPostgresql } from 'react-icons/si';
+
+<SceneBackground variant="grid" accents={[HUES.cyan]} />
+
+<NeonText text="230.000.000" fontSize={104}
+  color={HUES.cyan} emphasisColor={HUES.pink} emphasisAt={36} />
+
+// foco caminha entre os cards (frames da cena)
+<FocusGroup accent={HUES.cyan} schedule={[
+  { id: 'netflix', from: 24, to: 60 },
+  { id: 'pg',      from: 60, to: 96 },
+]}>
+  <Focusable id="netflix">
+    <BrandCard logo={<SiNetflix />} name="Netflix" color={HUES.red} floatSeed={0} />
+  </Focusable>
+  <Focusable id="pg">
+    <BrandCard logo={<SiPostgresql />} name="Postgres" color={HUES.cyan} floatSeed={1} />
+  </Focusable>
+</FocusGroup>
+
+// grafo já existente, agora com arestas em glow neon
+<AnimatedGraph nodes={…} edges={[{ from: 'a', to: 'b', glow: true, packets: true }]} />
+```
+
+Preview: composição `NeonShowcase` (registrada no `Root.tsx`).
+
 ## Utils
 
-| Export | O que faz |
-|--------|-----------|
-| `buildTimeline(scenes)` | Converte `durationSec` em `{ from, durationInFrames }` |
+| Export                  | O que faz                                                         |
+| ----------------------- | ----------------------------------------------------------------- |
+| `buildTimeline(scenes)` | Converte `durationSec` em `{ from, durationInFrames }`            |
 | `totalFrames(timeline)` | Soma total de frames (para `durationInFrames` da `<Composition>`) |
-| `databases` | Dados dos bancos (id, label, abbr, cor, classificação CAP) |
+| `databases`             | Dados dos bancos (id, label, abbr, cor, classificação CAP)        |

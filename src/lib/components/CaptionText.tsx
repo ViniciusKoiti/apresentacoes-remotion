@@ -1,5 +1,6 @@
 import { interpolate, useCurrentFrame } from 'remotion';
 import { fitTextOnNLines } from '@remotion/layout-utils';
+import { neonText, neonIntensity } from '../fx/neon';
 
 const sizeMap = {
   headline: { fontSize: 72, lineHeight: 1.15, fontWeight: 800 },
@@ -34,6 +35,11 @@ interface Props {
   fitWidth?: number;
   /** Linhas máximas antes de encolher quando `fitWidth` está ativo. Default: 2. */
   fitMaxLines?: number;
+  /**
+   * Glow neon no texto principal (look terminal high-tech). `true` = intensidade
+   * 1; número = intensidade custom; default desligado. A cor do glow segue `color`.
+   */
+  neon?: boolean | number;
   style?: React.CSSProperties;
 }
 
@@ -68,9 +74,11 @@ export const CaptionText: React.FC<Props> = ({
   subColor = '#aab2c0',
   fitWidth,
   fitMaxLines = 2,
+  neon = false,
   style,
 }) => {
   const frame = useCurrentFrame();
+  const glow = neonIntensity(neon);
   const f = Math.max(0, frame - delayIn);
 
   const opacity = interpolate(f, [0, 18], [0, 1], {
@@ -114,6 +122,7 @@ export const CaptionText: React.FC<Props> = ({
           ...typography,
           fontSize: fitted,
           ...(fitWidth ? { fontFamily: FIT_FONT } : {}),
+          ...(glow > 0 ? neonText(color, glow) : {}),
         }}
       >
         {text}
