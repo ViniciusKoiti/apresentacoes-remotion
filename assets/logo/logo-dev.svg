@@ -1,0 +1,27 @@
+<svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171a23"/>
+      <stop offset="1" stop-color="#0d0f15"/>
+    </linearGradient>
+    <linearGradient id="vk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5fccfb"/>
+      <stop offset="1" stop-color="#bda4fb"/>
+    </linearGradient>
+  </defs>
+
+  <!-- fundo -->
+  <rect x="0" y="0" width="400" height="400" rx="88" fill="url(#bg)"/>
+  <rect x="3" y="3" width="394" height="394" rx="85" fill="none" stroke="#2a2f3d" stroke-width="2"/>
+
+  <!-- tags de código + iniciais -->
+  <g font-family="'JetBrains Mono','DejaVu Sans Mono','Courier New',monospace" font-weight="700">
+    <!-- < e /> em ciano, VK em gradiente -->
+    <text x="200" y="222" text-anchor="middle" font-size="96" letter-spacing="2">
+      <tspan fill="#38bdf8">&lt;</tspan><tspan fill="url(#vk)">VK</tspan><tspan fill="#a78bfa">/&gt;</tspan>
+    </text>
+  </g>
+
+  <!-- cursor piscando (detalhe verde da paleta) -->
+  <rect x="176" y="250" width="48" height="11" rx="3" fill="#34d399"/>
+</svg>

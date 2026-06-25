@@ -30,8 +30,42 @@ import {
   AlgoritmoGeneticoVideo,
   algoritmoGeneticoMeta,
 } from './presentations/algoritmo-genetico';
+import {
+  StoragePageVideo,
+  StoragePageCarousel,
+  carouselSchema,
+  storagePageMeta,
+  storagePageCarouselMeta,
+} from './presentations/storage-page';
+import {
+  OutputVsInputVideo,
+  OutputVsInputCarousel,
+  carouselSchema as outputVsInputCarouselSchema,
+  outputVsInputMeta,
+  outputVsInputCarouselMeta,
+} from './presentations/output-vs-input';
+import {
+  BigOExplainerVideo,
+  bigOExplainerMeta,
+} from './presentations/big-o-explainer';
+import { DEFAULT_LOCALE, localeSchema, type Locale } from './lib';
 import { NeighborSearchDemo } from './lib/nearest/NeighborSearchDemo';
 import { FxShowcase } from './lib/fx/FxShowcase';
+import { NeonShowcase } from './lib/fx/NeonShowcase';
+
+/**
+ * Variante Reel (9:16) do StoragePageVideo — diferente das outras, repassa
+ * `locale` (via schema/inputProps) para renderizar nos 3 idiomas, e mantém a
+ * trilha embutida (regra 10). Por isso fica fora do `.map` genérico de Reels.
+ */
+const StoragePageVideoReel: React.FC<{ locale: Locale }> = ({ locale }) => (
+  <ReelFrame
+    contentWidth={storagePageMeta.width}
+    contentHeight={storagePageMeta.height}
+  >
+    <StoragePageVideo locale={locale} />
+  </ReelFrame>
+);
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -94,6 +128,71 @@ export const RemotionRoot: React.FC = () => {
         width={algoritmoGeneticoMeta.width}
         height={algoritmoGeneticoMeta.height}
       />
+      <Composition
+        id={storagePageMeta.id}
+        component={StoragePageVideo}
+        durationInFrames={storagePageMeta.durationInFrames}
+        fps={storagePageMeta.fps}
+        width={storagePageMeta.width}
+        height={storagePageMeta.height}
+      />
+      <Composition
+        id={outputVsInputMeta.id}
+        component={OutputVsInputVideo}
+        durationInFrames={outputVsInputMeta.durationInFrames}
+        fps={outputVsInputMeta.fps}
+        width={outputVsInputMeta.width}
+        height={outputVsInputMeta.height}
+      />
+
+      {/* B-roll Big O — composição do exemplo "talking-head + motion graphics".
+          Sem áudio (narração entra na montagem); PT-only. */}
+      <Composition
+        id={bigOExplainerMeta.id}
+        component={BigOExplainerVideo}
+        durationInFrames={bigOExplainerMeta.durationInFrames}
+        fps={bigOExplainerMeta.fps}
+        width={bigOExplainerMeta.width}
+        height={bigOExplainerMeta.height}
+      />
+
+      {/* Carrossel-PDF do Dia 1 (output vs input) — dirigido por prop `slide`
+          (0–6) + `locale`. PT-only; exporta 1 still por slide (ver Carousel.tsx). */}
+      <Composition
+        id={outputVsInputCarouselMeta.id}
+        component={OutputVsInputCarousel}
+        durationInFrames={outputVsInputCarouselMeta.durationInFrames}
+        fps={outputVsInputCarouselMeta.fps}
+        width={outputVsInputCarouselMeta.width}
+        height={outputVsInputCarouselMeta.height}
+        schema={outputVsInputCarouselSchema}
+        defaultProps={{ slide: 0, locale: DEFAULT_LOCALE }}
+      />
+
+      {/* Carrossel-PDF do Dia 1 — dirigido por prop `slide` (0–6) + `locale`.
+          Exporta 1 still por slide×idioma (ver Carousel.tsx). */}
+      <Composition
+        id={storagePageCarouselMeta.id}
+        component={StoragePageCarousel}
+        durationInFrames={storagePageCarouselMeta.durationInFrames}
+        fps={storagePageCarouselMeta.fps}
+        width={storagePageCarouselMeta.width}
+        height={storagePageCarouselMeta.height}
+        schema={carouselSchema}
+        defaultProps={{ slide: 0, locale: DEFAULT_LOCALE }}
+      />
+
+      {/* Reel 9:16 do storage-page — locale-aware (render i18n) + trilha embutida. */}
+      <Composition
+        id={`${storagePageMeta.id}Reel`}
+        component={StoragePageVideoReel}
+        schema={localeSchema}
+        defaultProps={{ locale: DEFAULT_LOCALE }}
+        durationInFrames={storagePageMeta.durationInFrames}
+        fps={storagePageMeta.fps}
+        width={1080}
+        height={1920}
+      />
 
       {/* ── Variantes Reels/Stories (9:16) — mesmas cenas, área segura central ── */}
       {(
@@ -112,13 +211,17 @@ export const RemotionRoot: React.FC = () => {
             component: () => <PgvectorVsMilvusVideo music={false} />,
           },
           { meta: algoritmoGeneticoMeta, component: AlgoritmoGeneticoVideo },
+          // Reel com trilha embutida (regra 10) — música ligada por padrão.
+          { meta: outputVsInputMeta, component: OutputVsInputVideo },
+          // B-roll Big O — Reel 9:16, mesmas cenas na área segura central.
+          { meta: bigOExplainerMeta, component: BigOExplainerVideo },
         ] as const
       ).map(({ meta, component: Video }) => (
         <Composition
           key={`${meta.id}Reel`}
           id={`${meta.id}Reel`}
           component={() => (
-            <ReelFrame>
+            <ReelFrame contentWidth={meta.width} contentHeight={meta.height}>
               <Video />
             </ReelFrame>
           )}
@@ -144,6 +247,16 @@ export const RemotionRoot: React.FC = () => {
         id="FxShowcase"
         component={FxShowcase}
         durationInFrames={150}
+        fps={30}
+        width={1080}
+        height={1350}
+      />
+
+      {/* Demo/preview do kit neon (grid, NeonText, BrandCard, Focus, glow) */}
+      <Composition
+        id="NeonShowcase"
+        component={NeonShowcase}
+        durationInFrames={180}
         fps={30}
         width={1080}
         height={1350}
