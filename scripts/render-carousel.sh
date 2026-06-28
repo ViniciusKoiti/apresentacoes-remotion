@@ -34,11 +34,11 @@ for loc in "${LOCALES[@]}"; do
     out="${dir}/slide-$((n + 1)).png"
     echo "▶ ${COMPOSITION} [${loc}] slide $((n + 1))/${COUNT} → ${out}"
     # ID e saída POSICIONAIS (--composition= cai no seletor interativo).
-    # --browser-executable evita o chrome-headless-shell quebrado no WSL2.
+    # Sem --browser-executable: o snap /usr/bin/chromium-browser quebrou no WSL2
+    # (timeout ao conectar); o Chrome baixado pelo Remotion funciona — deixar ele.
     npx remotion still src/index.ts "${COMPOSITION}" "${out}" \
       --frame="${FRAME}" \
-      --props="{\"slide\":${n},\"locale\":\"${loc}\"}" \
-      --browser-executable=/usr/bin/chromium-browser
+      --props="{\"slide\":${n},\"locale\":\"${loc}\"}"
     pngs+=("${out}")
   done
 

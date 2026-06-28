@@ -26,11 +26,10 @@ for loc in "${LOCALES[@]}"; do
   mkdir -p "out/${loc}"
   echo "▶ ${COMPOSITION} [${loc}] → ${out}"
   # ID da composição e saída são POSICIONAIS (não use --composition=, que cai
-  # no seletor interativo). --browser-executable evita o chrome-headless-shell
-  # quebrado no WSL2 (libnspr4.so).
+  # no seletor interativo). Sem --browser-executable: o snap /usr/bin/chromium-
+  # browser quebrou no WSL2 (timeout/browser-launch); o Chrome do Remotion funciona.
   npx remotion render src/index.ts "${COMPOSITION}" "${out}" \
-    --props="{\"locale\":\"${loc}\"}" \
-    --browser-executable=/usr/bin/chromium-browser
+    --props="{\"locale\":\"${loc}\"}"
 done
 
 echo "✓ Concluído: ${COMPOSITION} em ${LOCALES[*]}"

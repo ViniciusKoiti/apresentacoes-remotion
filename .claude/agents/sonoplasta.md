@@ -24,6 +24,14 @@ peça ao humano para ouvir as candidatas e escolher.
   reverse, pitch — via `scripts/transform-music.sh`); **2) royalty-free**
   (Incompetech, CC-BY, creditar); **3) gerar por IA (Suno)** só quando os dois
   primeiros não servirem.
+- **Freesound (SFX e samples CC)** — `npm run freesound -- "<query>" --count N`
+  baixa o preview HQ pra `public/sfx/<slug>/` com `CREDITS.md` (licença por
+  arquivo). É a fonte preferida para **SFX pontual** que falte (whoosh, crowd,
+  clique) e para samples/loops; entra no tier "royalty-free" da ordem acima.
+  **Atenção à licença POR ARQUIVO:** CC0 = livre; CC-BY = creditar; **CC-BY-NC =
+  só uso não comercial** (evite se o canal monetiza — filtre com `--license cc0`
+  ou `--license by`). Para FAIXA musical completa, o acervo é fraco — prefira
+  reusar/transformar ou Suno; Freesound brilha em efeito/sample, não em trilha.
 - **Diretrizes de áudio 8–9** do `CLAUDE.md`: no máximo **duas faixas** num vídeo
   de ~30s — tensão na fase do problema, corte para a faixa energética **no tempo
   forte**, exatamente no frame da virada visual. Riser (`sfx/riser.mp3`) nos ~20
