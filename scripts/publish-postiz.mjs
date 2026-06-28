@@ -25,35 +25,11 @@
 //   --dry-run               monta o payload e mostra, sem chamar a API
 
 import { readFileSync, existsSync } from 'node:fs';
-import { basename, extname, dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { basename, extname, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { ROOT, createPostiz } from './lib/postiz.mjs';
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-
-// ── .env loader (mínimo, sem dependência) ─────────────────────────────────
-function loadEnv() {
-  const p = resolve(ROOT, '.env');
-  if (!existsSync(p)) return;
-  for (const line of readFileSync(p, 'utf8').split('\n')) {
-    const m = line.match(/^\s*([A-Z_][A-Z0-9_]*)\s*=\s*(.*)\s*$/);
-    if (!m) continue;
-    const key = m[1];
-    let val = m[2];
-    if (/^#/.test(val)) continue;
-    val = val.replace(/^["']|["']$/g, '');
-    if (!(key in process.env)) process.env[key] = val;
-  }
-}
-loadEnv();
-
-const API_KEY = process.env.POSTIZ_API_KEY;
-const API_URL = (process.env.POSTIZ_API_URL || '').replace(/\/$/, '');
-if (!API_KEY || !API_URL) {
-  console.error('✗ Faltam POSTIZ_API_KEY e/ou POSTIZ_API_URL no .env');
-  process.exit(1);
-}
-const BASE = `${API_URL}/api/public/v1`;
+const { api } = createPostiz();
 
 // ── parse de argumentos ───────────────────────────────────────────────────
 function parseArgs(argv) {
@@ -67,6 +43,8 @@ function parseArgs(argv) {
       case '--caption': out.caption = next(); break;
       case '--caption-file': out.captionFile = next(); break;
       case '--channel': out.channel = next(); break;
+      case '--title': out.title = next(); break;
+      case '--yt-type': out.ytType = next(); break;
       case '--when': out.when = next(); break;
       case '--dry-run': out.dryRun = true; break;
       default:
@@ -77,20 +55,6 @@ function parseArgs(argv) {
   return out;
 }
 const args = parseArgs(process.argv.slice(2));
-
-async function api(path, opts = {}) {
-  const res = await fetch(`${BASE}${path}`, {
-    ...opts,
-    headers: { Authorization: API_KEY, ...(opts.headers || {}) },
-  });
-  const text = await res.text();
-  let body;
-  try { body = JSON.parse(text); } catch { body = text; }
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status} em ${path}: ${typeof body === 'string' ? body : JSON.stringify(body)}`);
-  }
-  return body;
-}
 
 // ── comandos ──────────────────────────────────────────────────────────────
 async function listChannels() {
@@ -152,6 +116,17 @@ async function publish() {
   for (const m of args.media) uploaded.push(await uploadMedia(m));
   const images = uploaded.map((u) => ({ id: u.id, path: u.path }));
 
+  // Settings por canal. O YouTube exige um TÍTULO (entra no ranqueamento do
+  // Short) e o tipo de privacidade; os demais canais usam só o __type.
+  const settings = { __type: target.identifier };
+  if (target.identifier === 'youtube') {
+    const title = args.title || caption.split('\n')[0].slice(0, 95);
+    settings.title = title;
+    settings.type = args.ytType || 'public'; // public | private | unlisted
+    settings.tags = [];
+    console.log(`  título YouTube: "${title}"`);
+  }
+
   const payload = {
     type,
     date: date.toISOString(),
@@ -162,7 +137,7 @@ async function publish() {
         integration: { id: target.id },
         value: [{ content: caption, image: images }],
         group: randomUUID(),
-        settings: { __type: target.identifier },
+        settings,
       },
     ],
   };

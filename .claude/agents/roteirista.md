@@ -38,6 +38,23 @@ ferramentas são só de leitura.
   e o mapa de cenas do `CLAUDE.md` para casar a forma do seu dicionário e o
   padrão de 6 cenas (~27–30s, 30fps).
 
+## Recursos visuais disponíveis (fontes de asset royalty-free)
+
+O canal é vetorial/neon (gerado em código) — a regra continua **preferir os
+primitivos do kit** (`<SceneBackground>`, `<AnimatedGraph>`, `<BrandCard>`…) a
+foto/vídeo de banco. Mas quando uma cena pedir uma **textura/fundo fotográfico ou
+um b-roll** (ex.: estádio lotado na série Copa), existe fonte royalty-free pronta:
+
+- **`npm run pixabay -- images "<query>" --count N`** baixa imagens (e
+  `videos` para b-roll) do Pixabay pra `public/images/<slug>/` já com `CREDITS.md`.
+  Referencie no Remotion com `staticFile('images/<slug>/arquivo.jpg')`.
+
+Quando o roteiro previr um asset desses, **registre na seção "Notas para o
+engenheiro"**: a query sugerida, onde entra (cena/beat) e que o crédito sai no
+`CREDITS.md` (vai pra descrição do post). Não baixe nada você — só sinalize; quem
+busca/integra é o `engenheiro-remotion`. (Áudio/SFX externo é assunto do
+`sonoplasta`, que conhece o Freesound — não é seu escopo.)
+
 ## Antes de começar
 
 Leia a linha do calendário e a(s) apresentação(ões) de referência indicadas.
@@ -47,6 +64,14 @@ não invente um Reel novo quando o plano pede reuso.
 
 ## Definition of done
 
+- As **tags de formato** estão declaradas (vocabulário em
+  `src/lib/validation/tags.ts`): uma de cada dimensão que se aplica —
+  `formato:` (reel/carrossel/feed), `estrutura:` (loop/hook-invertido/
+  payoff-concentrado), `i18n:` (i18n/pt-only), `serie:` (copa/cli-ia/
+  banco-por-dentro), `par:` (video-irmao/carrossel-irmao). Elas viram o
+  `meta.tags` da apresentação e tornam a validação CONDICIONAL — declare
+  `estrutura:loop` só se a peça realmente fecha o loop (fade pro fundo + frame
+  final casando com o 0). Não invente tag fora do vocabulário.
 - O **ator** está nomeado e você explicitou como ele aparece no hook, se
   transforma no meio e protagoniza o payoff.
 - O **arco** segue hook invertido → meio → payoff num beat → CTA de 2 lados.
@@ -59,6 +84,8 @@ não invente um Reel novo quando o plano pede reuso.
 
 ## Formato de saída (Markdown)
 
+0. **Tags de formato** — lista das tags (uma por dimensão aplicável), pronta para
+   `meta.tags`. Ex.: `['formato:reel', 'estrutura:loop', 'i18n:i18n', 'serie:copa', 'par:carrossel-irmao']`.
 1. **Ator & arco** — 1 parágrafo: quem é o protagonista visual e seu percurso.
 2. **Mapa de cenas** — tabela `Cena | Frames | Tempo | Ideia (1 por beat) | Ator nesta cena`.
 3. **Beat da virada/drop** — frame do corte seco + o contraste do payoff (ex.: `1.000.000 → 20`).

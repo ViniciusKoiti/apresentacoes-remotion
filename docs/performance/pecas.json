@@ -1,0 +1,156 @@
+{
+  "AlgoritmoGeneticoVideo": {
+    "publicado": "",
+    "plataforma": "",
+    "scoreA": null,
+    "scoreB": null,
+    "impressoes": null,
+    "saves": null,
+    "comments": null,
+    "fonte": "",
+    "obs": ""
+  },
+  "CapDatabaseChoiceVideo": {
+    "publicado": "",
+    "plataforma": "",
+    "scoreA": null,
+    "scoreB": null,
+    "impressoes": null,
+    "saves": null,
+    "comments": null,
+    "fonte": "",
+    "obs": ""
+  },
+  "CheckoutCapVideo": {
+    "publicado": "",
+    "plataforma": "",
+    "scoreA": null,
+    "scoreB": null,
+    "impressoes": null,
+    "saves": null,
+    "comments": null,
+    "fonte": "",
+    "obs": ""
+  },
+  "DbInternalsVideo": {
+    "publicado": "",
+    "plataforma": "",
+    "scoreA": null,
+    "scoreB": null,
+    "impressoes": null,
+    "saves": null,
+    "comments": null,
+    "fonte": "",
+    "obs": ""
+  },
+  "DynamicPricingCarousel": {
+    "publicado": "",
+    "plataforma": "",
+    "scoreA": null,
+    "scoreB": null,
+    "impressoes": null,
+    "saves": null,
+    "comments": null,
+    "fonte": "",
+    "obs": ""
+  },
+  "DynamicPricingVideo": {
+    "publicado": "",
+    "plataforma": "",
+    "scoreA": null,
+    "scoreB": null,
+    "impressoes": null,
+    "saves": null,
+    "comments": null,
+    "fonte": "",
+    "obs": ""
+  },
+  "OutputVsInputCarousel": {
+    "publicado": "",
+    "plataforma": "",
+    "scoreA": null,
+    "scoreB": null,
+    "impressoes": null,
+    "saves": null,
+    "comments": null,
+    "fonte": "",
+    "obs": ""
+  },
+  "OutputVsInputVideo": {
+    "publicado": "",
+    "plataforma": "",
+    "scoreA": null,
+    "scoreB": null,
+    "impressoes": null,
+    "saves": null,
+    "comments": null,
+    "fonte": "",
+    "obs": ""
+  },
+  "PgvectorVsMilvusVideo": {
+    "publicado": "",
+    "plataforma": "",
+    "scoreA": null,
+    "scoreB": null,
+    "impressoes": null,
+    "saves": null,
+    "comments": null,
+    "fonte": "",
+    "obs": ""
+  },
+  "StoragePageCarousel": {
+    "publicado": "",
+    "plataforma": "",
+    "scoreA": null,
+    "scoreB": null,
+    "impressoes": null,
+    "saves": null,
+    "comments": null,
+    "fonte": "",
+    "obs": ""
+  },
+  "StoragePageVideo": {
+    "publicado": "",
+    "plataforma": "",
+    "scoreA": null,
+    "scoreB": null,
+    "impressoes": null,
+    "saves": null,
+    "comments": null,
+    "fonte": "",
+    "obs": ""
+  },
+  "TicketSalesCarousel": {
+    "publicado": "",
+    "plataforma": "",
+    "scoreA": null,
+    "scoreB": null,
+    "impressoes": null,
+    "saves": null,
+    "comments": null,
+    "fonte": "",
+    "obs": ""
+  },
+  "TicketSalesVideo": {
+    "publicado": "",
+    "plataforma": "",
+    "scoreA": null,
+    "scoreB": null,
+    "impressoes": null,
+    "saves": null,
+    "comments": null,
+    "fonte": "",
+    "obs": ""
+  },
+  "VectorDbPerformanceVideo": {
+    "publicado": "",
+    "plataforma": "",
+    "scoreA": null,
+    "scoreB": null,
+    "impressoes": null,
+    "saves": null,
+    "comments": null,
+    "fonte": "",
+    "obs": ""
+  }
+}

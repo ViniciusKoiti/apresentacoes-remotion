@@ -10,6 +10,10 @@ teorema-cap/renders/
 build/
 .remotion/
 
+# Fase 3 (validação) — artefatos GERADOS; pecas.json (fonte) fica versionado
+docs/performance/videos.xlsx
+docs/performance/snapshot-*.json
+
 # Candidatos de música em avaliação (remover após escolher a trilha final)
 public/music/**/candidates/
 
