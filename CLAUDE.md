@@ -222,6 +222,13 @@ Regras editoriais para todo vídeo novo (e para revisar os existentes). Vieram d
 redesign do `VectorDbPerformanceVideo` — quando uma cena violar uma regra,
 justifique no comentário da cena.
 
+> **Como montar a animação/layout de um vídeo novo:** playbook prescritivo em
+> [`docs/guia-montar-animacao.md`](docs/guia-montar-animacao.md) — tamanhos
+> mínimos de fonte (≥24px), zona segura, easing de entrada (ease-out), tempo de
+> permanência do texto, disciplina de glow (só ≥40px), números grandes e foco
+> dirigido, com checklist por cena. Os defaults seguros já estão embutidos no kit
+> (`ReelFrame`, `useAnimateIn`, `CaptionText`). Evidência: `docs/deep-research/melhorias-layout-videos.md`.
+
 **Estrutura narrativa**
 
 1. **Hook invertido:** a dor concreta no frame 0 (ex.: query falhando com ✗),
@@ -694,3 +701,120 @@ npm run render:carousel -- OutputVsInputCarousel carrossel-output-vs-input 7 pt
 | 5 | Tabela — BarChart Haiku/Sonnet/Opus, sempre 5× |
 | 6 | **Coração** — onde cortar primeiro: 100 de saída ≈ 500 de prompt + 3 ações |
 | 7 | Fecho — "a pergunta é barata, quem pesa é a resposta" (pergunta+hashtags na legenda) |
+
+---
+
+### `TicketSalesVideo`
+
+- **Arquivo:** `src/presentations/ticket-sales/`
+- **Formato:** 1080×1350, 26s, 30fps (variante `TicketSalesVideoReel` 9:16)
+- **Tema:** engenharia de **alta demanda** na venda de ingressos da Copa — fila virtual na borda, sorteio aleatório anti-bot (vs FIFO), **lock distribuído** por assento e reserva com **TTL**. Recorte técnico de um vídeo-fonte que só falava de microeconomia (toda a engenharia entrou como contexto de indústria, estilo Ticketmaster).
+- **Saídas:** `out/<locale>/ticket-sales.mp4` (4:5) + `out/<locale>/ticket-sales-reel.mp4` (9:16)
+- **i18n:** PT/EN/ES (`i18n.ts` `defineStrings`). Termos crus fora do dicionário: `503`, `FIFO`, `Lock`, `TTL`, `QR`. Render: `npm run render:i18n -- TicketSalesVideo ticket-sales` e `... TicketSalesVideoReel ticket-sales-reel`.
+- **Ator único:** **1 pedido de ingresso** = token âmbar luminoso (`<HeroToken>`, promovido ao kit `src/lib/` — ator recorrente da "série Copa", glifo via `react-icons`, não emoji) — visível já no frame 0 (entre 500 mil), esmagado no 503 (hook), salvo pela fila virtual, sorteado, único a cravar o **Lock** do assento (acende verde no payoff), e some sob o **TTL** até virar QR.
+- **Áudio:** **duas faixas reusadas da "série Copa"** (`AudioTrack.tsx`, gated por `music`, **ligado por padrão** inclusive no Reel — regra 10). As MESMAS faixas do `dynamic-pricing` (copiadas p/ `public/music/ticket-sales/` — a série tem uma sonoridade só): `tension.mp3` cama do problema (overload/503/demanda, frames 0–149, dip 128–149) corta para `drop.mp3` no **CORTE SECO do frame 150** (virada demanda→fila, `startFrom=450`). SFX: `network-break` no 503 (~30), riser 130–150, whooshes nos `SceneSlide` (~50/252/402/552/672 — 2→3 é corte seco, sem whoosh), pops no BarChart (~90)/admissão (~210)/QR (~636), ticks do sorteio (~290/308/326) + pop do sorteado (~390), click do lock @476 (`10.000 → 1` âmbar→verde), click do CTA (~704). Render i18n com trilha embutida em `out/<locale>/ticket-sales{,-reel}.mp4`.
+
+**Mapa de cenas:**
+
+| Cena | Frames | Tempo | Conteúdo |
+|------|--------|-------|----------|
+| 1 | 0–60 | 0–2s | Hook — enxame esmaga o servidor, arestas quebram, `ERRO 503` (vermelho) |
+| 2 | 60–150 | 2–5s | Demanda — `BarChart` desproporcional: 500.000 pedidos × 20.000 lugares |
+| 3 | 150–270 | 5–9s | **(virada = corte seco)** Fila Virtual na borda (`FocusGroup`) entrega token ao herói |
+| 4 | 270–420 | 9–14s | Sorteio anti-bot — nós embaralham os pacotes; "FIFO cai, sorteio salva" |
+| 5 | 420–570 | 14–19s | **Payoff** — Lock distribuído: `10.000 → 1` (âmbar→verde), 1 dono do assento |
+| 6 | 570–690 | 19–23s | TTL — relógio diminuindo sobre o assento (`TTL = 5 min`) → QR |
+| 7 | 690–780 | 23–26s | CTA — "Ordem de chegada ou sorteio na fila?" + fade pro loop |
+
+**Cores do tema:** `danger` `#f87171` (503/overload) · `queue` `#38bdf8` (fila/borda) · `hero` `#fbbf24` (âmbar — token-herói) · `lock` `#34d399` (verde — dono via lock) · `bot` `#a78bfa` (roxo — bots/sorteio)
+
+#### Carrossel-PDF irmão — `TicketSalesCarousel`
+
+Peça irmã do vídeo (padrão "duas peças, um conceito"). **Ângulo deslocado +
+TÉCNICO** (diretriz do canal — slides são de engenharia, nunca consumidor): o
+vídeo conta a NARRATIVA do fluxo (enxame→503→fila→sorteio→lock→TTL→QR); o
+carrossel é o **build sheet de COMO SE CONSTRÓI** (mecanismos concretos,
+salvável pra dev). Mesmo ator (token-pedido `<HeroToken>` âmbar→verde), mesmas
+âncoras BR. Composição dirigida por `slide` (0–6) + `locale` (PT/EN/ES real,
+locale-aware) — **i18n compartilhado** com o vídeo (bloco `carousel` no mesmo
+`i18n.ts`, sem fork). Roteiro: `docs/carrosseis/ticket-sales-engenharia.md`.
+
+```bash
+npm run render:carousel -- TicketSalesCarousel carrossel-ticket-sales 7 pt en es
+# saída: out/<locale>/carrossel-ticket-sales/slide-N.png + out/<locale>/carrossel-ticket-sales.pdf
+```
+
+| Slide | Conteúdo |
+|-------|----------|
+| 1 | Hook — `ERRO 503` no drop (enxame esmaga o servidor); "todo mundo chega no mesmo segundo — como o sistema não cai?" |
+| 2 | Tese — nunca deixe a multidão bater no estoque direto; ponha uma **borda** entre demanda e core |
+| 3 | Fila virtual = **token bucket / waiting room** com admissão por taxa (protege o core) |
+| 4 | Sorteio vs FIFO — POR QUE `random()` (`p = 1/N`) vence o bot que FIFO premia |
+| 5 | Comprar 1 assento é **seção crítica**: `acquire lock → reserva TTL → confirma → libera` (`10.000 → 1`); sem lock = overselling |
+| 6 | **Coração** — pipeline ponta a ponta (`<AnimatedGraph>`): fila → admissão → sorteio → lock+reserva(TTL) → **pagamento idempotente** → QR |
+| 7 | Fecho — pergunta técnica de 2 lados ("FIFO ou sorteio na fila?") + hashtags na legenda |
+
+---
+
+### `DynamicPricingVideo`
+
+- **Arquivo:** `src/presentations/dynamic-pricing/`
+- **Formato:** 1080×1350, 28s, 30fps (variante `DynamicPricingVideoReel` 9:16)
+- **Série Copa — peça irmã do `TicketSalesVideo`:** mesmo domínio (venda de ingresso da Copa, Maracanã/Brasil×Argentina), mas o recorte é a **precificação dinâmica** (a microeconomia que o ticket-sales deixou de fora). Ângulo deslocado: aquele cobriu concorrência/locks; este, *como o preço é decidido*.
+- **Tema:** *dynamic / demand-based pricing* — o preço não é fixo, flutua com sinais de demanda em tempo real (fila↑ · estoque↓ · ritmo de venda↑) que alimentam um "motor de preço". O "aha" microeconômico: existe **um** preço que maximiza a receita (pico da curva `P×Q`, U invertido); o algoritmo persegue esse pico.
+- **Saídas:** `out/<locale>/dynamic-pricing.mp4` (4:5) + `out/<locale>/dynamic-pricing-reel.mp4` (9:16)
+- **i18n:** PT/EN/ES (`i18n.ts` `defineStrings`). **Moeda locale-aware** via constante `CURRENCY` (pt `R$` · en `$` · es `US$`) **fora do dicionário**; o número-herói é o mesmo (350 → 620 → 890), só o símbolo muda. Termos crus fora do dicionário: `Maracanã`, números (via `INTL_LOCALE`), `P×Q`. `Brasil × Argentina` fica em `terms.match` (muda em EN/ES). Render: `npm run render:i18n -- DynamicPricingVideo dynamic-pricing` e `... DynamicPricingVideoReel dynamic-pricing-reel`.
+- **Âncoras brasileiras (decisão do dono):** estádio = **Maracanã** → oferta/escassez `78.838 lugares`; evento de pico = **Brasil × Argentina**; moeda **R$** em PT (locale-aware nos demais).
+- **Ator único:** **o preço de 1 ingresso** = o MESMO `<HeroToken>` âmbar da série (glifo `$` via `FiDollarSign`), que salta sozinho no hook (`R$ 350 → R$ 620`), é puxado pelos sinais de demanda no meio, e **trava em verde no único ponto de receita máxima** (`R$ 890`) no payoff.
+- **Componente novo:** `components/RevenueCurve.tsx` — curva com draw-on (modo `demand` = decrescente · `revenue` = U invertido) + marcador-bolinha que varre e assenta no pico (âmbar→verde). Não reusa `<ComplexityChart>` (aquele só desenha curvas Big-O monotônicas). Mostra **forma**, sem escala/eixo numérico (anti-engano).
+- **Áudio:** **duas faixas reusadas+transformadas** (`AudioTrack.tsx`, gated por `music`, **ligado por padrão** inclusive no Reel — regra 10). Trilha da "série Copa": `tension.mp3` = `pgvector-vs-milvus/tension.mp3` *slowed* 0.9 (dark/minimal, cama sob o problema, frames 0–419, dip 398–419); `drop.mp3` = `vector-db-performance/drop.mp3` ("Voxel Revolution") *slow* 0.92 (atempo, mantém pitch) — **tempo forte no CORTE SECO do frame 420** (`startFrom=450`: o downbeat 414 da fonte escala ao desacelerar). SFX: snap no ✗ (~40), whooshes nos `SceneSlide` (~80/222/582/702 — 3→4 é corte seco, sem whoosh), pops nos sinais (~108/150/186) e motor (~220), riser 400–420, ding/lock ~520, click no CTA ~734, fade pro loop 828–840. Render: `out/dynamic-pricing.mp4` (28s, vídeo+áudio confirmados).
+
+**Mapa de cenas:**
+
+| Cena | Frames | Tempo | Conteúdo |
+|------|--------|-------|----------|
+| 1 | 0–90 | 0–3s | Hook invertido — refresh: o mesmo ingresso saltou `R$ 350 → R$ 620` sozinho; "✗ mudou sozinho?!" |
+| 2 | 90–240 | 3–8s | "Não é aleatório" — 3 sinais (fila↑ · estoque↓ `78.838` · ritmo↑) fluem pro **motor de preço** (`FocusGroup`, um por vez) |
+| 3 | 240–420 | 8–14s | Curva de **demanda** — preço↑ ⇒ compradores↓ (`RevenueCurve mode="demand"`) |
+| 4 | 420–600 | 14–20s | **(virada = corte seco + drop @420) Payoff** — curva de receita `P×Q`; bolinha-preço assenta no **pico** (verde), `R$ 890`, `78.838 lugares no Maracanã` |
+| 5 | 600–720 | 20–24s | Contraste — preço fixo: baixo→esgota (`$` na mesa) / alto→sobra assento; a sobra vira lucro do **cambista** (`BarChart`) |
+| 6 | 720–840 | 24–28s | CTA — "Preço dinâmico: mercado justo ou exploração?" + fade pro loop |
+
+**Cores do tema:** `demand` `#f87171` (vermelho — calor de demanda) · `supply` `#38bdf8` (ciano — oferta/estoque) · `hero` `#fbbf24` (âmbar — preço-herói) · `peak` `#34d399` (verde — ponto ótimo) · `indigo` `#a78bfa` (roxo — cambista/perda)
+
+#### Carrossel-PDF irmão — `DynamicPricingCarousel`
+
+Peça irmã do vídeo (padrão "duas peças, um conceito"). MESMO conceito e ator (o
+preço-herói `<HeroToken>` âmbar→verde, `350→620→890`, mesmas âncoras BR), mas o
+**ângulo é deslocado para ENGENHARIA**: o vídeo dá a INTUIÇÃO (por que o preço
+sobe); o carrossel mostra **como se constrói o motor** (arquitetura/algoritmo,
+salvável pra dev). Decisão editorial do canal: **slides são técnicos** — o
+ângulo deslocado também é técnico, nunca pivota pro consumidor/lifestyle.
+Composição dirigida por prop `slide` (0–6) + `locale` (PT/EN/ES real,
+locale-aware como o `StoragePageCarousel` — **i18n compartilhado** com o vídeo:
+strings no bloco `carousel` do mesmo `i18n.ts`, sem fork). 7 slides estáticos.
+**Publicar staggered** (dias após o vídeo). Roteiro:
+`docs/carrosseis/dynamic-pricing-precificacao.md`.
+
+```bash
+# 7 PNGs + 1 PDF lossless por idioma (pt en es)
+npm run render:carousel -- DynamicPricingCarousel carrossel-dynamic-pricing 7 pt en es
+# saída: out/<locale>/carrossel-dynamic-pricing/slide-N.png + out/<locale>/carrossel-dynamic-pricing.pdf
+```
+
+| Slide | Conteúdo |
+|-------|----------|
+| 1 | Hook — o preço saltou `R$ 350 → R$ 620` sozinho no refresh; "tem um sistema decidindo em tempo real — como funciona por dentro?" |
+| 2 | Tese — preço não é coluna fixa numa tabela (`seat/price` riscada); é `preço = f(sinais)` rodando por request (computado, não armazenado) |
+| 3 | Sinais = features — os 3 sinais viram um vetor (`taxa de demanda`, `vendidos/78.838`, `velocidade`, `tempo até o evento`) em janela deslizante |
+| 4 | Otimização — loop ajusta P, mede conversão, reestima `R = P×Q` perseguindo `dR/dP = 0` (reusa `RevenueCurve`, pico verde) |
+| 5 | Guardrails — piso/teto, passo máximo por intervalo, rate-limit; sem clamp o preço dispara (vira lucro do cambista) |
+| 6 | **Coração** — a arquitetura ponta a ponta (`<AnimatedGraph>`): sinais → feature store (TTL) → pricing service (cacheado) → preço servido → **lock de preço no checkout com TTL** (gancho com `TicketSalesVideo`) |
+| 7 | Fecho — pergunta técnica de 2 lados ("regra de preço fixa ou motor adaptativo?") + recap do pipeline; hashtags na legenda |
+
+> **Gotcha de render (vale p/ TODA apresentação): nada de emoji colorido on-screen.**
+> No Chrome headless deste ambiente (WSL2) não há fonte de emoji colorido → emoji
+> vira "tofu" (□) no render. Use **`react-icons`** (SVG, sempre renderiza —
+> convenção do canal: `react-icons/fi` p/ UI, `/di`/`/si` p/ tecnologias/logos).
+> Símbolos Unicode comuns (`→ ↑ ↓ ⇒ ✗ ×`) renderizam normal — esses pode usar.
+> O `<HeroToken glyph>` aceita `React.ReactNode` (passe um `<FiX/>`, não um emoji).

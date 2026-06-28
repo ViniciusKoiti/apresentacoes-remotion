@@ -1,0 +1,33 @@
+O preço do ingresso saltou de R$ 350 pra R$ 620 entre um refresh e o outro.
+
+Não foi promoção. Não foi bug.
+
+Tem um sistema decidindo isso por request — e dá pra construir um.
+
+Essa série nasceu deste vídeo sobre o preço dos ingressos da Copa 👉 https://www.youtube.com/watch?v=FoIBk7TBEFU
+
+Lá a câmera é do comprador: por que o preço se move, por que existe um pico de receita (a curva P×Q, U invertido), por que preço fixo deixa dinheiro na mesa e a sobra vira lucro do cambista.
+
+Aqui eu viro a câmera pro engenheiro: como você CONSTRÓI o motor que persegue esse preço.
+
+O esqueleto:
+
+→ Preço não é uma coluna gravada numa tabela. É preço = f(sinais) rodando a cada request.
+
+→ Os sinais de demanda (fila, estoque, ritmo de venda, tempo até o evento) viram um vetor de features numa janela deslizante.
+
+→ Um loop ajusta P, mede conversão e reestima R = P×Q perseguindo dR/dP = 0 — o pico de receita.
+
+→ Sem guardrails (piso/teto, passo máximo por intervalo, rate-limit de reprecificação) o preço dispara e o caos vira lucro do cambista.
+
+→ E a arquitetura fecha em: feature store (TTL) → pricing service cacheado → preço servido → lock de preço no checkout com TTL. O preço que você viu é o que você paga, por X minutos.
+
+Esse lock+TTL é o mesmo do outro vídeo da série — a engenharia da venda de ingresso da Copa fecha aí.
+
+Agora a pergunta de engenharia:
+
+Você botaria em produção uma regra de preço fixa/escalonada (previsível, testável, não vira incidente às 2h da manhã) ou um motor adaptativo (rende mais e mata o cambista, mas exige feature store, observabilidade e guardrails sérios)?
+
+Comenta aí 👇
+
+#engenhariadesoftware #sistemasdistribuidos #backend #arquitetura #copadomundo #pricing #systemdesign

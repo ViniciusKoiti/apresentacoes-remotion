@@ -1,0 +1,9 @@
+500 mil pessoas no mesmo segundo. 20 mil lugares. Como a venda de ingresso da Copa não cai?
+
+Neste Short, 1 pedido atravessa o sistema: é esmagado no ERRO 503, salvo pela fila virtual na borda, passa pelo sorteio anti-bot (em vez de FIFO), crava o assento com lock distribuído (10.000 → 1) e segura a reserva com TTL até virar QR.
+
+A engenharia de alta demanda por trás de um lançamento estilo Ticketmaster.
+
+Ordem de chegada (FIFO) ou sorteio na fila? Comenta aí 👇
+
+#engenhariadesoftware #systemdesign #sistemasdistribuidos #backend #copadomundo #concorrencia

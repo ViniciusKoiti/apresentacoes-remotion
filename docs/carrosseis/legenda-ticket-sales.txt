@@ -1,0 +1,33 @@
+500 mil pessoas no mesmo segundo. 20 mil lugares. ERRO 503.
+
+Todo mundo chegando ao mesmo tempo — e o sistema NÃO pode cair.
+
+Como você constrói isso?
+
+Essa série nasceu deste vídeo sobre o preço dos ingressos da Copa 👉 https://www.youtube.com/watch?v=FoIBk7TBEFU
+
+O vídeo irmão no canal conta o fluxo: o que acontece com o seu pedido atravessando o sistema. Este carrossel é o build sheet — os mecanismos de engenharia que seguram a casa.
+
+A regra de ouro: a multidão nunca toca o estoque.
+
+Você põe uma BORDA entre a demanda e o checkout. O core nunca vê o pico.
+
+Como:
+
+→ Fila virtual com token bucket na borda, admitindo N por segundo. O 503 vira "espera", não "caiu".
+
+→ Na disputa por assento, sorteio uniforme em vez de FIFO. FIFO premia quem automatiza a chegada; o sorteio zera a vantagem do bot (p = 1/N pra todo mundo).
+
+→ Comprar 1 assento é uma seção crítica: acquire lock → reserva com TTL → confirma → libera. Sem Lock vira overselling; o TTL solta o assento de carrinho abandonado. (É o payoff 10.000 → 1: dez mil disputam, um crava.)
+
+→ Pagamento idempotente: o retry não cobra nem reserva duas vezes. Saída: QR.
+
+Esse mesmo Lock+TTL é o que segura o checkout no outro vídeo da série Copa.
+
+A decisão de design que sempre divide a engenharia:
+
+Você implementaria FIFO (simples, determinístico, auditável, sem mágica) ou sorteio na fila (justo sob bot, mas muito mais máquina de estado pra operar — pool, semente aleatória, observabilidade)?
+
+Comenta aí 👇
+
+#engenhariadesoftware #sistemasdistribuidos #backend #arquitetura #copadomundo #systemdesign #concorrencia

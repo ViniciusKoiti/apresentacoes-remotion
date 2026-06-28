@@ -1,0 +1,9 @@
+O preço do ingresso da Copa muda sozinho entre um refresh e o outro — de R$ 350 pra R$ 620. Não é promoção nem bug: é preço dinâmico (demand-based pricing).
+
+Neste Short: por que existe UM preço que maximiza a receita (a curva P×Q, o U invertido), como a fila, o estoque e o ritmo de venda empurram o preço pra cima, e por que preço fixo deixa dinheiro na mesa — sobra que vira lucro do cambista.
+
+Maracanã, 78.838 lugares, Brasil × Argentina.
+
+Preço dinâmico: mercado justo ou exploração? Comenta aí 👇
+
+#engenhariadesoftware #systemdesign #backend #pricing #copadomundo #tecnologia
