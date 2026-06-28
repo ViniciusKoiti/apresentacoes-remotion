@@ -18,6 +18,7 @@ export { PayoffReveal } from './components/PayoffReveal';
 export { CtaScene } from './components/CtaScene';
 export { StampMark } from './components/StampMark';
 export { CodeBlock } from './components/CodeBlock';
+export { HeroToken } from './components/HeroToken';
 
 // Tema — paleta e tokens base compartilhados entre apresentações
 export { palette, HUES, NEON, FONT, MONO } from './theme/palette';

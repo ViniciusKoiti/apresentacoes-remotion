@@ -28,7 +28,13 @@ interface Props {
   children: React.ReactNode;
   /** Margem superior (zona dos ícones do Reels). Default: 140. */
   top?: number;
-  /** Margem inferior (zona de legenda/ações do Reels). Default: 260. */
+  /**
+   * Margem inferior (zona de legenda/ações do Reels). Default: 360.
+   * O overlay inferior de IG/TikTok come ~340–480px (pesquisa: Meta ~35% da
+   * altura; docs/deep-research/melhorias-layout-videos.md, P1). Como o conteúdo
+   * tem a largura do frame, a `scale` fica em 1.0 até a base passar de ~430px —
+   * então subir de 260→360 tira o CTA da zona coberta sem encolher nada.
+   */
   bottom?: number;
   /** Cor de fundo das margens. Default: #111318 (dark). */
   bg?: string;
@@ -41,7 +47,7 @@ interface Props {
 export const ReelFrame: React.FC<Props> = ({
   children,
   top = 140,
-  bottom = 260,
+  bottom = 360,
   bg = '#111318',
   contentWidth = 1080,
   contentHeight = 1350,

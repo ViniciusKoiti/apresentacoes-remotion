@@ -9,8 +9,14 @@ import { CaptionText } from './CaptionText';
 interface Props {
   /** Pergunta de dois lados defensáveis. Ex.: "Postgres ou banco dedicado?". */
   question: string;
-  /** Chamada pra ação. Ex.: "Comenta aí 👇". */
+  /** Chamada pra ação. Ex.: "Comenta aí". */
   cta: string;
+  /**
+   * Ícone opcional ao lado do CTA — use `react-icons` (SVG). Emoji colorido
+   * (👇) vira "tofu" no Chrome headless deste ambiente, então o glifo de
+   * comentário/seta entra como ícone, não na string traduzível. Herda `ctaColor`.
+   */
+  ctaIcon?: React.ReactNode;
   /** Cor da linha de CTA. Default: âmbar (#fbbf24). */
   ctaColor?: string;
   /** Escala tipográfica da pergunta. Default: 'title'. */
@@ -40,6 +46,7 @@ interface Props {
 export const CtaScene: React.FC<Props> = ({
   question,
   cta,
+  ctaIcon,
   ctaColor = '#fbbf24',
   size = 'title',
   fadeOutAt = 46,
@@ -54,6 +61,11 @@ export const CtaScene: React.FC<Props> = ({
     [1, 0],
     { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' },
   );
+  // O ícone do CTA acompanha o fade-in do texto (delayIn=14 do <CaptionText>).
+  const iconOpacity = interpolate(frame, [14, 28], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
 
   return (
     <AbsoluteFill style={{ opacity: fadeOut }}>
@@ -72,7 +84,28 @@ export const CtaScene: React.FC<Props> = ({
             delayIn={0}
             fitWidth={fitWidth}
           />
-          <CaptionText text={cta} size="body" delayIn={14} color={ctaColor} />
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 14,
+            }}
+          >
+            <CaptionText text={cta} size="body" delayIn={14} color={ctaColor} />
+            {ctaIcon && (
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  color: ctaColor,
+                  fontSize: 36,
+                  opacity: iconOpacity,
+                }}
+              >
+                {ctaIcon}
+              </span>
+            )}
+          </div>
         </div>
       </SceneLayout>
     </AbsoluteFill>

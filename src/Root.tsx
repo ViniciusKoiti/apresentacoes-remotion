@@ -48,6 +48,20 @@ import {
   BigOExplainerVideo,
   bigOExplainerMeta,
 } from './presentations/big-o-explainer';
+import {
+  TicketSalesVideo,
+  TicketSalesCarousel,
+  carouselSchema as ticketSalesCarouselSchema,
+  ticketSalesMeta,
+  ticketSalesCarouselMeta,
+} from './presentations/ticket-sales';
+import {
+  DynamicPricingVideo,
+  DynamicPricingCarousel,
+  carouselSchema as dynamicPricingCarouselSchema,
+  dynamicPricingMeta,
+  dynamicPricingCarouselMeta,
+} from './presentations/dynamic-pricing';
 import { DEFAULT_LOCALE, localeSchema, type Locale } from './lib';
 import { NeighborSearchDemo } from './lib/nearest/NeighborSearchDemo';
 import { FxShowcase } from './lib/fx/FxShowcase';
@@ -64,6 +78,35 @@ const StoragePageVideoReel: React.FC<{ locale: Locale }> = ({ locale }) => (
     contentHeight={storagePageMeta.height}
   >
     <StoragePageVideo locale={locale} />
+  </ReelFrame>
+);
+
+/**
+ * Variante Reel (9:16) do TicketSalesVideo — locale-aware (repassa `locale` via
+ * schema/inputProps p/ os 3 idiomas). Renderiza já com a trilha embutida
+ * (regra 10) — herda `music` do default `true`. Fora do `.map` genérico de
+ * Reels por causa do locale.
+ */
+const TicketSalesVideoReel: React.FC<{ locale: Locale }> = ({ locale }) => (
+  <ReelFrame
+    contentWidth={ticketSalesMeta.width}
+    contentHeight={ticketSalesMeta.height}
+  >
+    <TicketSalesVideo locale={locale} />
+  </ReelFrame>
+);
+
+/**
+ * Variante Reel (9:16) do DynamicPricingVideo — locale-aware (repassa `locale`
+ * via schema/inputProps p/ os 3 idiomas), como o TicketSalesVideoReel. Renderiza
+ * já com a trilha embutida (regra 10) — herda `music` do default `true`.
+ */
+const DynamicPricingVideoReel: React.FC<{ locale: Locale }> = ({ locale }) => (
+  <ReelFrame
+    contentWidth={dynamicPricingMeta.width}
+    contentHeight={dynamicPricingMeta.height}
+  >
+    <DynamicPricingVideo locale={locale} />
   </ReelFrame>
 );
 
@@ -192,6 +235,83 @@ export const RemotionRoot: React.FC = () => {
         fps={storagePageMeta.fps}
         width={1080}
         height={1920}
+      />
+
+      {/* Venda de ingressos da Copa — engenharia de alta demanda (fila virtual,
+          sorteio anti-bot, lock distribuído, TTL). Feed 4:5, locale-aware. */}
+      <Composition
+        id={ticketSalesMeta.id}
+        component={TicketSalesVideo}
+        schema={localeSchema}
+        defaultProps={{ locale: DEFAULT_LOCALE }}
+        durationInFrames={ticketSalesMeta.durationInFrames}
+        fps={ticketSalesMeta.fps}
+        width={ticketSalesMeta.width}
+        height={ticketSalesMeta.height}
+      />
+
+      {/* Reel 9:16 do ticket-sales — locale-aware (render i18n). */}
+      <Composition
+        id={`${ticketSalesMeta.id}Reel`}
+        component={TicketSalesVideoReel}
+        schema={localeSchema}
+        defaultProps={{ locale: DEFAULT_LOCALE }}
+        durationInFrames={ticketSalesMeta.durationInFrames}
+        fps={ticketSalesMeta.fps}
+        width={1080}
+        height={1920}
+      />
+
+      {/* Preço dinâmico na Copa — peça irmã do ticket-sales. Feed 4:5, locale-aware. */}
+      <Composition
+        id={dynamicPricingMeta.id}
+        component={DynamicPricingVideo}
+        schema={localeSchema}
+        defaultProps={{ locale: DEFAULT_LOCALE }}
+        durationInFrames={dynamicPricingMeta.durationInFrames}
+        fps={dynamicPricingMeta.fps}
+        width={dynamicPricingMeta.width}
+        height={dynamicPricingMeta.height}
+      />
+
+      {/* Reel 9:16 do dynamic-pricing — locale-aware (render i18n). */}
+      <Composition
+        id={`${dynamicPricingMeta.id}Reel`}
+        component={DynamicPricingVideoReel}
+        schema={localeSchema}
+        defaultProps={{ locale: DEFAULT_LOCALE }}
+        durationInFrames={dynamicPricingMeta.durationInFrames}
+        fps={dynamicPricingMeta.fps}
+        width={1080}
+        height={1920}
+      />
+
+      {/* Carrossel-PDF irmão do dynamic-pricing — dirigido por prop `slide`
+          (0–6) + `locale`. i18n real PT/EN/ES (ver Carousel.tsx). Exporta 1
+          still por slide×idioma. */}
+      <Composition
+        id={dynamicPricingCarouselMeta.id}
+        component={DynamicPricingCarousel}
+        durationInFrames={dynamicPricingCarouselMeta.durationInFrames}
+        fps={dynamicPricingCarouselMeta.fps}
+        width={dynamicPricingCarouselMeta.width}
+        height={dynamicPricingCarouselMeta.height}
+        schema={dynamicPricingCarouselSchema}
+        defaultProps={{ slide: 0, locale: DEFAULT_LOCALE }}
+      />
+
+      {/* Carrossel-PDF irmão do ticket-sales — dirigido por prop `slide` (0–6)
+          + `locale`. i18n real PT/EN/ES (ver Carousel.tsx). Exporta 1 still por
+          slide×idioma. */}
+      <Composition
+        id={ticketSalesCarouselMeta.id}
+        component={TicketSalesCarousel}
+        durationInFrames={ticketSalesCarouselMeta.durationInFrames}
+        fps={ticketSalesCarouselMeta.fps}
+        width={ticketSalesCarouselMeta.width}
+        height={ticketSalesCarouselMeta.height}
+        schema={ticketSalesCarouselSchema}
+        defaultProps={{ slide: 0, locale: DEFAULT_LOCALE }}
       />
 
       {/* ── Variantes Reels/Stories (9:16) — mesmas cenas, área segura central ── */}

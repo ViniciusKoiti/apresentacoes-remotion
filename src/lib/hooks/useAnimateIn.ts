@@ -5,7 +5,7 @@
  * Produz os valores de opacity e translateY para um fade-in + slide-up
  * suave, prontos para aplicar via `style`.
  */
-import { interpolate, useCurrentFrame } from 'remotion';
+import { Easing, interpolate, useCurrentFrame } from 'remotion';
 
 interface AnimateInResult {
   opacity: number;
@@ -36,11 +36,17 @@ export function useAnimateIn(
   const frame = useCurrentFrame();
   const f = Math.max(0, frame - delay);
 
+  // Ease-out (desacelera ao chegar): curva de entrada do Material Design — lê
+  // mais natural que linear. Ver docs/deep-research/melhorias-layout-videos.md (P4).
+  const easing = Easing.out(Easing.cubic);
+
   const opacity = interpolate(f, [0, duration], [0, 1], {
     extrapolateRight: 'clamp',
+    easing,
   });
   const translateY = interpolate(f, [0, duration], [distance, 0], {
     extrapolateRight: 'clamp',
+    easing,
   });
 
   return {

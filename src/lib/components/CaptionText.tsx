@@ -1,4 +1,4 @@
-import { interpolate, useCurrentFrame } from 'remotion';
+import { Easing, interpolate, useCurrentFrame } from 'remotion';
 import { fitTextOnNLines } from '@remotion/layout-utils';
 import { neonText, neonIntensity } from '../fx/neon';
 
@@ -38,6 +38,8 @@ interface Props {
   /**
    * Glow neon no texto principal (look terminal high-tech). `true` = intensidade
    * 1; número = intensidade custom; default desligado. A cor do glow segue `color`.
+   * Ignorado quando a fonte renderizada fica abaixo de 40px (body/`fitWidth`
+   * encolhido): o halo borra a borda e custa legibilidade em texto pequeno.
    */
   neon?: boolean | number;
   style?: React.CSSProperties;
@@ -81,17 +83,25 @@ export const CaptionText: React.FC<Props> = ({
   const glow = neonIntensity(neon);
   const f = Math.max(0, frame - delayIn);
 
+  // Ease-out na entrada (curva de desaceleração do Material) — ver
+  // docs/deep-research/melhorias-layout-videos.md (P4).
+  const easing = Easing.out(Easing.cubic);
+
   const opacity = interpolate(f, [0, 18], [0, 1], {
     extrapolateRight: 'clamp',
+    easing,
   });
   const translateY = interpolate(f, [0, 18], [24, 0], {
     extrapolateRight: 'clamp',
+    easing,
   });
   const subOpacity = interpolate(f, [12, 28], [0, 1], {
     extrapolateRight: 'clamp',
+    easing,
   });
   const subTranslateY = interpolate(f, [12, 28], [16, 0], {
     extrapolateRight: 'clamp',
+    easing,
   });
 
   const typography = sizeMap[size];
@@ -122,7 +132,11 @@ export const CaptionText: React.FC<Props> = ({
           ...typography,
           fontSize: fitted,
           ...(fitWidth ? { fontFamily: FIT_FONT } : {}),
-          ...(glow > 0 ? neonText(color, glow) : {}),
+          // Glow só em texto grande (≥40px): o halo borra a borda e custa
+          // legibilidade em corpo pequeno (peer-reviewed) — abaixo de 40px,
+          // incluindo quando `fitWidth` encolhe a fonte, o glow é ignorado.
+          // Ver docs/deep-research/melhorias-layout-videos.md (P3).
+          ...(glow > 0 && fitted >= 40 ? neonText(color, glow) : {}),
         }}
       >
         {text}
