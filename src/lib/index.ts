@@ -28,11 +28,17 @@ export { NeighborSearch } from './nearest';
 export type { NeighborSearchProps, NeighborPoint } from './nearest';
 
 // FX kit — atmosfera, glitch e acabamento (genéricos a qualquer cena)
-export { SceneBackground, GlitchText, FilmGrain } from './fx';
+export {
+  SceneBackground,
+  GlitchText,
+  FilmGrain,
+  FootageBackground,
+} from './fx';
 export type {
   SceneBackgroundProps,
   GlitchTextProps,
   FilmGrainProps,
+  FootageBackgroundProps,
 } from './fx';
 
 // Neon kit — look "terminal high-tech": glow, foco dirigido, destaque, marcas

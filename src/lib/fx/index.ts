@@ -4,6 +4,8 @@ export { GlitchText } from './GlitchText';
 export type { GlitchTextProps } from './GlitchText';
 export { FilmGrain } from './FilmGrain';
 export type { FilmGrainProps } from './FilmGrain';
+export { FootageBackground } from './FootageBackground';
+export type { FootageBackgroundProps } from './FootageBackground';
 
 // Neon kit — look "terminal high-tech": glow, foco dirigido, destaque, marcas
 export {
