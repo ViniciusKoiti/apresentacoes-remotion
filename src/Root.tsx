@@ -38,6 +38,10 @@ import {
   storagePageCarouselMeta,
 } from './presentations/storage-page';
 import {
+  WalDurabilityVideo,
+  walDurabilityMeta,
+} from './presentations/wal-durability';
+import {
   OutputVsInputVideo,
   OutputVsInputCarousel,
   carouselSchema as outputVsInputCarouselSchema,
@@ -107,6 +111,20 @@ const DynamicPricingVideoReel: React.FC<{ locale: Locale }> = ({ locale }) => (
     contentHeight={dynamicPricingMeta.height}
   >
     <DynamicPricingVideo locale={locale} />
+  </ReelFrame>
+);
+
+/**
+ * Variante Reel (9:16) do WalDurabilityVideo — locale-aware (repassa `locale`
+ * via schema/inputProps p/ os 3 idiomas, como o StoragePageVideoReel) e com a
+ * trilha embutida (regra 10 — `music` herda o default `true`).
+ */
+const WalDurabilityVideoReel: React.FC<{ locale: Locale }> = ({ locale }) => (
+  <ReelFrame
+    contentWidth={walDurabilityMeta.width}
+    contentHeight={walDurabilityMeta.height}
+  >
+    <WalDurabilityVideo locale={locale} />
   </ReelFrame>
 );
 
@@ -233,6 +251,31 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ locale: DEFAULT_LOCALE }}
         durationInFrames={storagePageMeta.durationInFrames}
         fps={storagePageMeta.fps}
+        width={1080}
+        height={1920}
+      />
+
+      {/* WAL / durabilidade — Reel D5 da série "banco por dentro". Feed 4:5,
+          locale-aware, trilha embutida (regra 10). */}
+      <Composition
+        id={walDurabilityMeta.id}
+        component={WalDurabilityVideo}
+        schema={localeSchema}
+        defaultProps={{ locale: DEFAULT_LOCALE }}
+        durationInFrames={walDurabilityMeta.durationInFrames}
+        fps={walDurabilityMeta.fps}
+        width={walDurabilityMeta.width}
+        height={walDurabilityMeta.height}
+      />
+
+      {/* Reel 9:16 do wal-durability — locale-aware (render i18n) + trilha embutida. */}
+      <Composition
+        id={`${walDurabilityMeta.id}Reel`}
+        component={WalDurabilityVideoReel}
+        schema={localeSchema}
+        defaultProps={{ locale: DEFAULT_LOCALE }}
+        durationInFrames={walDurabilityMeta.durationInFrames}
+        fps={walDurabilityMeta.fps}
         width={1080}
         height={1920}
       />
