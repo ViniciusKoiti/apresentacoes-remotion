@@ -22,6 +22,10 @@ public/music/**/candidates/
 .env.*
 !.env.example
 
+# Segredos (cookies de sessão p/ analyze-reel etc.) — NUNCA commitar
+.secrets/
+*cookies*.txt
+
 # Logs
 *.log
 npm-debug.log*
