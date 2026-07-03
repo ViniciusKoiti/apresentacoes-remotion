@@ -31,7 +31,13 @@ export const Slide4Output: React.FC = () => (
         gap: 38,
       }}
     >
-      <CaptionText text={t.title} size="title" color={C.output} fitWidth={920} delayIn={2} />
+      <CaptionText
+        text={t.title}
+        size="title"
+        color={C.output}
+        fitWidth={920}
+        delayIn={2}
+      />
 
       <span
         style={{
@@ -56,7 +62,10 @@ export const Slide4Output: React.FC = () => (
         }}
       >
         {ANSWER.map((tok, i) => (
-          <span key={i} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <span
+            key={i}
+            style={{ display: 'flex', alignItems: 'center', gap: 10 }}
+          >
             {i > 0 && (
               <span
                 style={{

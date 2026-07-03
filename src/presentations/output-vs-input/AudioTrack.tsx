@@ -1,4 +1,4 @@
-import { Audio, Sequence, staticFile, interpolate } from 'remotion';
+import { Html5Audio, Sequence, staticFile, interpolate } from 'remotion';
 
 /**
  * Trilha do OutputVsInputVideo — REUSO da faixa calma da série "banco por
@@ -35,13 +35,23 @@ export const AudioTrack: React.FC<{ music?: boolean }> = ({ music = true }) => {
     <>
       {/* Bed único calmo — fade-in ~15f, corpo, dip leve na virada (250–270)
           e nas barras (504–576), fade-out ~18f pro silêncio (loop invisível). */}
-      <Audio
+      <Html5Audio
         src={staticFile('music/output-vs-input/main.mp3')}
         volume={(frame) =>
           interpolate(
             frame,
             [0, 15, 250, 270, 300, 504, 576, 642, 660],
-            [0, BED_BASE, BED_BASE, BED_DIP, BED_BASE, BED_BASE, BED_DIP, BED_BASE, 0],
+            [
+              0,
+              BED_BASE,
+              BED_BASE,
+              BED_DIP,
+              BED_BASE,
+              BED_BASE,
+              BED_DIP,
+              BED_BASE,
+              0,
+            ],
             { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' },
           )
         }
@@ -50,59 +60,59 @@ export const AudioTrack: React.FC<{ music?: boolean }> = ({ music = true }) => {
       {/* ── HOOK 0–104 ───────────────────────────────────────────────── */}
       {/* Pop seco — "1 request" se parte (~frame 8) */}
       <Sequence from={8} durationInFrames={20}>
-        <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.6} />
+        <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.6} />
       </Sequence>
       {/* Pop leve — os $ de input/output surgem (~frame 40) */}
       <Sequence from={40} durationInFrames={18}>
-        <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.45} />
+        <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.45} />
       </Sequence>
 
       {/* ── INPUT 105–269 ────────────────────────────────────────────── */}
       {/* Whoosh suave — corte de cena para input (frame 105) */}
       <Sequence from={102} durationInFrames={28}>
-        <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.42} />
+        <Html5Audio src={staticFile('sfx/whoosh.mp3')} volume={0.42} />
       </Sequence>
       {/* Whoosh suave — a seta única de input (~frame 130) */}
       <Sequence from={130} durationInFrames={26}>
-        <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.38} />
+        <Html5Audio src={staticFile('sfx/whoosh.mp3')} volume={0.38} />
       </Sequence>
 
       {/* ── OUTPUT 270–479 — a virada barato→caro ────────────────────── */}
       {/* Riser curto e suave terminando no corte (frames 250–270) */}
       <Sequence from={250} durationInFrames={20}>
-        <Audio src={staticFile('sfx/riser.mp3')} volume={0.5} />
+        <Html5Audio src={staticFile('sfx/riser.mp3')} volume={0.5} />
       </Sequence>
       {/* Toque seco no 270 — card-pop em volume baixo (NÃO network-break: agressivo) */}
       <Sequence from={270} durationInFrames={18}>
-        <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.52} />
+        <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.52} />
       </Sequence>
       {/* Geração token-a-token — um pop por token (~310, 344, 378) */}
       {[310, 344, 378].map((f) => (
         <Sequence key={`tok-${f}`} from={f} durationInFrames={14}>
-          <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.3} />
+          <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.3} />
         </Sequence>
       ))}
 
       {/* ── TABLE 480–599 — barras crescendo ─────────────────────────── */}
       {/* Whoosh suave — corte de cena para a tabela (frame 480) */}
       <Sequence from={477} durationInFrames={26}>
-        <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.4} />
+        <Html5Audio src={staticFile('sfx/whoosh.mp3')} volume={0.4} />
       </Sequence>
       {/* Pop escalonado por barra a partir de ~504, uma a cada ~9 frames */}
       {[504, 513, 522, 531, 540, 549, 558, 567, 576].map((f) => (
         <Sequence key={`bar-${f}`} from={f} durationInFrames={12}>
-          <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.36} />
+          <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.36} />
         </Sequence>
       ))}
 
       {/* ── TAKEAWAY 600–659 ─────────────────────────────────────────── */}
       {/* Whoosh suave — corte de cena para o CTA (frame 600) */}
       <Sequence from={597} durationInFrames={24}>
-        <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.36} />
+        <Html5Audio src={staticFile('sfx/whoosh.mp3')} volume={0.36} />
       </Sequence>
       {/* Click leve — CTA (~frame 600) */}
       <Sequence from={600} durationInFrames={18}>
-        <Audio src={staticFile('sfx/button-click.mp3')} volume={0.55} />
+        <Html5Audio src={staticFile('sfx/button-click.mp3')} volume={0.55} />
       </Sequence>
     </>
   );

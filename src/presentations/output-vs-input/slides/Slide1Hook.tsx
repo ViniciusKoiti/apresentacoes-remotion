@@ -33,7 +33,12 @@ export const Slide1Hook: React.FC = () => (
     >
       <CaptionText text={t.headline} size="title" fitWidth={960} delayIn={2} />
 
-      <CodeBadge value={t.actor} color={C.textPrimary} fontSize={26} delay={6} />
+      <CodeBadge
+        value={t.actor}
+        color={C.textPrimary}
+        fontSize={26}
+        delay={6}
+      />
 
       <div
         style={{
@@ -53,7 +58,12 @@ export const Slide1Hook: React.FC = () => (
         {/* Num still a "troca de cor" da ênfase é invisível (não há animação),
             então cravamos o âmbar direto: o 5× é O número protagonista, entre o
             ciano da pergunta e o vermelho da resposta. */}
-        <NeonText text={t.multiplier} fontSize={104} color={C.accent} delay={4} />
+        <NeonText
+          text={t.multiplier}
+          fontSize={104}
+          color={C.accent}
+          delay={4}
+        />
         <Money
           logo={<SiClaude />}
           logoColor={C.claude}
@@ -63,7 +73,12 @@ export const Slide1Hook: React.FC = () => (
         />
       </div>
 
-      <CaptionText text={t.sub} size="body" color={C.textSecondary} delayIn={14} />
+      <CaptionText
+        text={t.sub}
+        size="body"
+        color={C.textSecondary}
+        delayIn={14}
+      />
     </div>
   </SceneLayout>
 );
@@ -76,8 +91,21 @@ interface MoneyProps {
   dollars: string;
 }
 
-const Money: React.FC<MoneyProps> = ({ logo, logoColor, color, label, dollars }) => (
-  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
+const Money: React.FC<MoneyProps> = ({
+  logo,
+  logoColor,
+  color,
+  label,
+  dollars,
+}) => (
+  <div
+    style={{
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      gap: 14,
+    }}
+  >
     <span
       style={{
         fontSize: 64,

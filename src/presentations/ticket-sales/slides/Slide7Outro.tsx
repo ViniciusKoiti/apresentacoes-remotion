@@ -53,7 +53,10 @@ export const Slide7Outro: React.FC = () => {
         {/* Recap do pipeline: fila → sorteio → lock → QR (só ícones) */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           {recap.map((r, i) => (
-            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+            <div
+              key={i}
+              style={{ display: 'flex', alignItems: 'center', gap: 16 }}
+            >
               <div
                 style={{
                   width: 70,

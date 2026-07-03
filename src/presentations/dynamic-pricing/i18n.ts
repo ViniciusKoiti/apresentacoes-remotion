@@ -90,7 +90,8 @@ const DICT: Record<Locale, DynamicPricingStrings> = {
     carousel: {
       c1: {
         refresh: 'Você atualiza a página...',
-        shock: 'o preço saltou sozinho. Tem um sistema decidindo isso em tempo real.',
+        shock:
+          'o preço saltou sozinho. Tem um sistema decidindo isso em tempo real.',
       },
       c2: {
         title: 'Preço não é uma coluna fixa numa tabela.',
@@ -168,7 +169,8 @@ const DICT: Record<Locale, DynamicPricingStrings> = {
     carousel: {
       c1: {
         refresh: 'You refresh the page...',
-        shock: 'the price jumped on its own. A system is deciding this in real time.',
+        shock:
+          'the price jumped on its own. A system is deciding this in real time.',
       },
       c2: {
         title: "Price isn't a fixed column in a table.",
@@ -246,7 +248,8 @@ const DICT: Record<Locale, DynamicPricingStrings> = {
     carousel: {
       c1: {
         refresh: 'Actualizas la página...',
-        shock: 'el precio saltó solo. Hay un sistema decidiéndolo en tiempo real.',
+        shock:
+          'el precio saltó solo. Hay un sistema decidiéndolo en tiempo real.',
       },
       c2: {
         title: 'El precio no es una columna fija en una tabla.',

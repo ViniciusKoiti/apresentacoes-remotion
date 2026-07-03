@@ -1,4 +1,4 @@
-import { Audio, Sequence, staticFile, interpolate } from 'remotion';
+import { Html5Audio, Sequence, staticFile, interpolate } from 'remotion';
 
 /**
  * Mapa de frames (30fps):
@@ -16,7 +16,7 @@ const SCENE_STARTS = [120, 285, 450, 615, 780];
 export const AudioTrack: React.FC = () => {
   return (
     <>
-      <Audio
+      <Html5Audio
         src={staticFile('music/db-internals/main.mp3')}
         startFrom={2280}
         volume={(frame) =>
@@ -33,13 +33,13 @@ export const AudioTrack: React.FC = () => {
           from={start - 3}
           durationInFrames={30}
         >
-          <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.32} />
+          <Html5Audio src={staticFile('sfx/whoosh.mp3')} volume={0.32} />
         </Sequence>
       ))}
 
       {/* Pop — card do overview (entra ~6f após o início, delay=6 do AnimatedCard) */}
       <Sequence from={6} durationInFrames={20}>
-        <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.42} />
+        <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.42} />
       </Sequence>
     </>
   );

@@ -1,3 +1,4 @@
+import { AbsoluteFill } from 'remotion';
 import {
   SceneLayout,
   SceneBackground,
@@ -5,6 +6,7 @@ import {
   BarChart,
   CodeBadge,
   BrandCard,
+  CameraRig,
 } from '../../../lib';
 import { SiOpenai, SiClaude } from 'react-icons/si';
 import { theme } from '../theme';
@@ -38,75 +40,90 @@ export const Scene4Table: React.FC = () => {
     <SceneLayout bg="transparent" justify="center">
       <SceneBackground variant="grid" accents={[theme.colors.accent]} />
 
-      <div
-        style={{
-          position: 'relative',
-          zIndex: 1,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-        }}
-      >
-        <CaptionText
-          text={t.title}
-          size="title"
-          color={theme.colors.textPrimary}
-          delayIn={4}
-        />
-
-        {/* Linha-legenda compacta: os logos rotulam as cores (input × output). */}
-        <div
+      {/* Câmera: push-in sutil por cena. O rig (AbsoluteFill c/ transform) é
+          pintado depois do SceneBackground → fica acima; o zIndex:1 interno segue
+          garantindo o BarChart (svg cru) acima da grade. */}
+      <CameraRig zoom={0.1} rampFrames={120} driftX={16} driftY={10}>
+        <AbsoluteFill
           style={{
-            marginTop: 24,
             display: 'flex',
+            flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: 40,
+            padding: '72px 64px',
           }}
         >
-          <BrandCard
-            logo={<SiOpenai />}
-            name={t.inputTag}
-            color={theme.colors.openai}
-            logoSize={70}
-            width={188}
-            delay={10}
-            floatSeed={0}
-          />
-          <BrandCard
-            logo={<SiClaude />}
-            name={t.outputTag}
-            color={theme.colors.claude}
-            logoSize={70}
-            width={188}
-            delay={14}
-            floatSeed={1}
-          />
-        </div>
+          <div
+            style={{
+              position: 'relative',
+              zIndex: 1,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+            }}
+          >
+            <CaptionText
+              text={t.title}
+              size="title"
+              color={theme.colors.textPrimary}
+              delayIn={4}
+            />
 
-        <div style={{ marginTop: 24 }}>
-          <BarChart
-            width={760}
-            height={380}
-            bars={bars}
-            max={28}
-            delay={24}
-            stagger={9}
-            growDuration={26}
-            maxBarThickness={64}
-            labelSize={17}
-          />
-        </div>
+            {/* Linha-legenda compacta: os logos rotulam as cores (input × output). */}
+            <div
+              style={{
+                marginTop: 24,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 40,
+              }}
+            >
+              <BrandCard
+                logo={<SiOpenai />}
+                name={t.inputTag}
+                color={theme.colors.openai}
+                logoSize={70}
+                width={188}
+                delay={10}
+                floatSeed={0}
+              />
+              <BrandCard
+                logo={<SiClaude />}
+                name={t.outputTag}
+                color={theme.colors.claude}
+                logoSize={70}
+                width={188}
+                delay={14}
+                floatSeed={1}
+              />
+            </div>
 
-        <div style={{ marginTop: 18 }}>
-          <CodeBadge
-            value={t.seal}
-            color={theme.colors.accent}
-            fontSize={20}
-            delay={80}
-          />
-        </div>
-      </div>
+            <div style={{ marginTop: 24 }}>
+              <BarChart
+                width={760}
+                height={380}
+                bars={bars}
+                max={28}
+                delay={24}
+                stagger={9}
+                growDuration={26}
+                maxBarThickness={64}
+                labelSize={17}
+              />
+            </div>
+
+            <div style={{ marginTop: 18 }}>
+              <CodeBadge
+                value={t.seal}
+                color={theme.colors.accent}
+                fontSize={20}
+                delay={80}
+              />
+            </div>
+          </div>
+        </AbsoluteFill>
+      </CameraRig>
     </SceneLayout>
   );
 };

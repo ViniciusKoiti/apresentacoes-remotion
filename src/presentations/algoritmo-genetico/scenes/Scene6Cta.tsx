@@ -2,19 +2,15 @@
  * Cena 6 — CTA (26.5–30s).
  * Pergunta de dois lados + fade pro fundo nos últimos frames (loop do Reel).
  */
-import { AbsoluteFill, useCurrentFrame, interpolate } from 'remotion';
-import { CaptionText } from '../../../lib';
+import { AbsoluteFill } from 'remotion';
+import { CaptionText, useFadeToLoop } from '../../../lib';
 import { theme } from '../theme';
 
 // Duração da cena: 105 frames (3.5s). Fade nos últimos ~12 frames.
 const SCENE_LEN = 105;
 
 export const Scene6Cta: React.FC = () => {
-  const frame = useCurrentFrame();
-  const fade = interpolate(frame, [SCENE_LEN - 12, SCENE_LEN], [1, 0], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const fade = useFadeToLoop(SCENE_LEN - 12, 12);
 
   return (
     <AbsoluteFill

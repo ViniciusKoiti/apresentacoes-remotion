@@ -155,7 +155,9 @@ export const Slide6Architecture: React.FC = () => {
                       state="lock"
                       delay={30}
                     />
-                    <span style={{ fontSize: 28, color: C.peak, display: 'flex' }}>
+                    <span
+                      style={{ fontSize: 28, color: C.peak, display: 'flex' }}
+                    >
                       <FiClock />
                     </span>
                   </>

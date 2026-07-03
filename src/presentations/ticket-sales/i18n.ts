@@ -91,7 +91,8 @@ const DICT: Record<Locale, TicketSalesStrings> = {
       c5: {
         title: 'Comprar 1 assento é uma seção crítica.',
         sub: 'acquire lock → reserva com TTL → confirma → libera.',
-        badge: 'sem lock = overselling · o TTL solta o assento de carrinho abandonado',
+        badge:
+          'sem lock = overselling · o TTL solta o assento de carrinho abandonado',
       },
       c6: {
         title: 'O caminho de 1 compra, ponta a ponta.',
@@ -146,7 +147,8 @@ const DICT: Record<Locale, TicketSalesStrings> = {
       c5: {
         title: 'Buying one seat is a critical section.',
         sub: 'acquire lock → reserve with TTL → confirm → release.',
-        badge: 'no lock = overselling · the TTL frees the seat from an abandoned cart',
+        badge:
+          'no lock = overselling · the TTL frees the seat from an abandoned cart',
       },
       c6: {
         title: 'One purchase, end to end.',
@@ -183,7 +185,8 @@ const DICT: Record<Locale, TicketSalesStrings> = {
     comment: 'Comenta abajo',
     carousel: {
       c1: {
-        question: 'Todos llegan en el mismo segundo. ¿Cómo no se cae el sistema?',
+        question:
+          'Todos llegan en el mismo segundo. ¿Cómo no se cae el sistema?',
       },
       c2: {
         title: 'Regla de oro: la multitud nunca toca el stock.',
@@ -200,7 +203,8 @@ const DICT: Record<Locale, TicketSalesStrings> = {
       c5: {
         title: 'Comprar un asiento es una sección crítica.',
         sub: 'acquire lock → reserva con TTL → confirma → libera.',
-        badge: 'sin lock = overselling · el TTL libera el asiento de un carrito abandonado',
+        badge:
+          'sin lock = overselling · el TTL libera el asiento de un carrito abandonado',
       },
       c6: {
         title: 'Una compra, de punta a punta.',

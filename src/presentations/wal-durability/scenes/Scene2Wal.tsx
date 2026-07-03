@@ -7,6 +7,7 @@ import {
   CaptionText,
   CodeBadge,
   HeroToken,
+  CameraRig,
 } from '../../../lib';
 import { WalLog } from '../components/WalLog';
 import { useStrings } from '../i18n';
@@ -30,51 +31,57 @@ export const Scene2Wal: React.FC = () => {
 
   return (
     <SceneSlide enter exitAt={170}>
-      <AbsoluteFill>
-        <SceneBackground variant="grid" accents={[C.wal, C.hero]} />
-        <SceneLayout justify="center" bg="transparent">
-          <div
-            style={{
-              position: 'relative',
-              zIndex: 1,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: 30,
-            }}
-          >
-            <CaptionText text={t.scene2.headline} size="title" fitWidth={980} />
-
-            <HeroToken size={72} glyph={<FiSave />} delay={20} />
-            <span
+      <CameraRig zoom={0.1} rampFrames={180} driftX={16} driftY={10}>
+        <AbsoluteFill>
+          <SceneBackground variant="grid" accents={[C.wal, C.hero]} />
+          <SceneLayout justify="center" bg="transparent">
+            <div
               style={{
-                display: 'inline-flex',
-                color: `${C.hero}cc`,
-                fontSize: 34,
-                opacity: arrow,
+                position: 'relative',
+                zIndex: 1,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: 30,
               }}
             >
-              <FiArrowDown />
-            </span>
+              <CaptionText
+                text={t.scene2.headline}
+                size="title"
+                fitWidth={980}
+              />
 
-            <WalLog records={5} delay={48} heroIndex={4} width={760} />
+              <HeroToken size={72} glyph={<FiSave />} delay={20} />
+              <span
+                style={{
+                  display: 'inline-flex',
+                  color: `${C.hero}cc`,
+                  fontSize: 34,
+                  opacity: arrow,
+                }}
+              >
+                <FiArrowDown />
+              </span>
 
-            <CodeBadge
-              value={t.scene2.badge}
-              color={C.wal}
-              delay={120}
-              fontSize={20}
-            />
+              <WalLog records={5} delay={48} heroIndex={4} width={760} />
 
-            <CaptionText
-              text={t.scene2.sub}
-              size="body"
-              delayIn={132}
-              color={C.textSecondary}
-            />
-          </div>
-        </SceneLayout>
-      </AbsoluteFill>
+              <CodeBadge
+                value={t.scene2.badge}
+                color={C.wal}
+                delay={120}
+                fontSize={20}
+              />
+
+              <CaptionText
+                text={t.scene2.sub}
+                size="body"
+                delayIn={132}
+                color={C.textSecondary}
+              />
+            </div>
+          </SceneLayout>
+        </AbsoluteFill>
+      </CameraRig>
     </SceneSlide>
   );
 };

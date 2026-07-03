@@ -80,7 +80,12 @@ export const Slide4Draw: React.FC = () => {
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <Bot flagged />
               <Bot />
-              <HeroToken size={48} glyph={<PiTicketFill />} delay={6} pulse={false} />
+              <HeroToken
+                size={48}
+                glyph={<PiTicketFill />}
+                delay={6}
+                pulse={false}
+              />
             </div>
             <span style={{ fontSize: 26, color: C.danger }}>→</span>
           </Panel>
@@ -102,10 +107,20 @@ export const Slide4Draw: React.FC = () => {
             </span>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <Bot />
-              <HeroToken size={48} glyph={<PiTicketFill />} delay={8} pulse={false} />
+              <HeroToken
+                size={48}
+                glyph={<PiTicketFill />}
+                delay={8}
+                pulse={false}
+              />
               <Bot />
             </div>
-            <CodeBadge value="p = 1/N" color={C.lock} fontSize={22} delay={10} />
+            <CodeBadge
+              value="p = 1/N"
+              color={C.lock}
+              fontSize={22}
+              delay={10}
+            />
           </Panel>
         </div>
 

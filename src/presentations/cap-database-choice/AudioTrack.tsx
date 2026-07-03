@@ -1,4 +1,4 @@
-import { Audio, Sequence, staticFile, interpolate } from 'remotion';
+import { Html5Audio, Sequence, staticFile, interpolate } from 'remotion';
 
 /**
  * Toda a lógica de áudio em um componente separado.
@@ -30,7 +30,7 @@ export const AudioTrack: React.FC = () => {
           Fade in no 1s inicial, fade out no 1s final.
           O silêncio dramático da partição é natural da música — sem duck.
       ─────────────────────────────────────────────────────────────── */}
-      <Audio
+      <Html5Audio
         src={staticFile('music/cap-database-choice/main.mp3')}
         startFrom={2010}
         volume={(frame) =>
@@ -45,27 +45,27 @@ export const AudioTrack: React.FC = () => {
 
       {/* ── Whoosh — transição Cena 1 → 2 (frame 120) ───────────────── */}
       <Sequence from={116} durationInFrames={30}>
-        <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.5} />
+        <Html5Audio src={staticFile('sfx/whoosh.mp3')} volume={0.5} />
       </Sequence>
 
       {/* ── Whoosh — transição Cena 3 → 4 (frame 390) ───────────────── */}
       <Sequence from={386} durationInFrames={30}>
-        <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.4} />
+        <Html5Audio src={staticFile('sfx/whoosh.mp3')} volume={0.4} />
       </Sequence>
 
       {/* ── Corte elétrico — rede se parte (frame 427 = breakDelay 30 + breakProgress 0.3×25 ≈ 37 frames após Cena 4) */}
       <Sequence from={427} durationInFrames={15}>
-        <Audio src={staticFile('sfx/network-break.mp3')} volume={0.8} />
+        <Html5Audio src={staticFile('sfx/network-break.mp3')} volume={0.8} />
       </Sequence>
 
       {/* ── Pop — card Consistência surge (frame 540 + delay 8) ──────── */}
       <Sequence from={548} durationInFrames={20}>
-        <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.55} />
+        <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.55} />
       </Sequence>
 
       {/* ── Pop — card Disponibilidade surge (frame 540 + delay 28) ──── */}
       <Sequence from={568} durationInFrames={20}>
-        <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.55} />
+        <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.55} />
       </Sequence>
     </>
   );

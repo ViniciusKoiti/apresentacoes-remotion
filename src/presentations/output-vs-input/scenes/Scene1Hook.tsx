@@ -1,4 +1,4 @@
-import { interpolate } from 'remotion';
+import { interpolate, AbsoluteFill } from 'remotion';
 import {
   SceneLayout,
   SceneBackground,
@@ -8,6 +8,8 @@ import {
   CaptionText,
   useCountUp,
   useSpringIn,
+  CameraRig,
+  CameraShake,
 } from '../../../lib';
 import { SiOpenai, SiClaude } from 'react-icons/si';
 import { theme } from '../theme';
@@ -38,64 +40,99 @@ export const Scene1Hook: React.FC = () => {
     <SceneLayout bg="transparent" justify="center">
       <SceneBackground variant="grid" accents={[theme.colors.input]} />
 
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 44 }}>
-        {/* O ator: "1 request" no topo — já presente no frame 0 (delay negativo
+      {/* Câmera: push-in sutil por cena + shake leve no beat do "split" (o 5× acende
+          e os dois lados se separam ~frame 18). Fundo fica fora do rig (parallax). */}
+      <CameraRig zoom={0.11} rampFrames={105} driftX={16} driftY={10}>
+        <CameraShake at={18} amplitude={10} decayFrames={16}>
+          <AbsoluteFill
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '72px 64px',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: 44,
+              }}
+            >
+              {/* O ator: "1 request" no topo — já presente no frame 0 (delay negativo
             pré-adianta a entrada de useAnimateIn). */}
-        <CodeBadge value={t.actor} color={theme.colors.textPrimary} fontSize={26} delay={-8} />
+              <CodeBadge
+                value={t.actor}
+                color={theme.colors.textPrimary}
+                fontSize={26}
+                delay={-8}
+              />
 
-        {/* Os dois lados + logos flanqueando o 5× no centro. Largura travada
+              {/* Os dois lados + logos flanqueando o 5× no centro. Largura travada
             dentro da área segura (≈80px de margem por lado em 1080). */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: cardGap,
-            maxWidth: 920,
-          }}
-        >
-          {/* INPUT — pergunta, barata. Logo OpenAI à esquerda. */}
-          <Side
-            color={theme.colors.input}
-            label={t.input}
-            dollar={inDollar}
-            scale={0.7}
-            logo={<SiOpenai />}
-            logoColor={theme.colors.openai}
-            logoSide="left"
-          />
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: cardGap,
+                  maxWidth: 920,
+                }}
+              >
+                {/* INPUT — pergunta, barata. Logo OpenAI à esquerda. */}
+                <Side
+                  color={theme.colors.input}
+                  label={t.input}
+                  dollar={inDollar}
+                  scale={0.7}
+                  logo={<SiOpenai />}
+                  logoColor={theme.colors.openai}
+                  logoSide="left"
+                />
 
-          {/* 5× — destaque que acende e troca de cor na ênfase. */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
-            <NeonText
-              text={t.multiplier}
-              fontSize={88}
-              color={theme.colors.input}
-              emphasisColor={theme.colors.accent}
-              delay={-16}
-              emphasisAt={18}
-            />
-          </div>
+                {/* 5× — destaque que acende e troca de cor na ênfase. */}
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    gap: 8,
+                  }}
+                >
+                  <NeonText
+                    text={t.multiplier}
+                    fontSize={88}
+                    color={theme.colors.input}
+                    emphasisColor={theme.colors.accent}
+                    delay={-16}
+                    emphasisAt={18}
+                  />
+                </div>
 
-          {/* OUTPUT — resposta, cara. Logo Claude à direita. */}
-          <Side
-            color={theme.colors.output}
-            label={t.output}
-            dollar={outDollar}
-            scale={1.18}
-            logo={<SiClaude />}
-            logoColor={theme.colors.claude}
-            logoSide="right"
-          />
-        </div>
+                {/* OUTPUT — resposta, cara. Logo Claude à direita. */}
+                <Side
+                  color={theme.colors.output}
+                  label={t.output}
+                  dollar={outDollar}
+                  scale={1.18}
+                  logo={<SiClaude />}
+                  logoColor={theme.colors.claude}
+                  logoSide="right"
+                />
+              </div>
 
-        <CaptionText
-          text={t.sub}
-          size="body"
-          color={theme.colors.textSecondary}
-          delayIn={16}
-        />
-      </div>
+              <CaptionText
+                text={t.sub}
+                size="body"
+                color={theme.colors.textSecondary}
+                delayIn={16}
+              />
+            </div>
+          </AbsoluteFill>
+        </CameraShake>
+      </CameraRig>
     </SceneLayout>
   );
 };
@@ -110,12 +147,41 @@ interface SideProps {
   logoSide: 'left' | 'right';
 }
 
-const Side: React.FC<SideProps> = ({ color, label, dollar, scale, logo, logoColor, logoSide }) => {
+const Side: React.FC<SideProps> = ({
+  color,
+  label,
+  dollar,
+  scale,
+  logo,
+  logoColor,
+  logoSide,
+}) => {
   const order = logoSide === 'left' ? 'row' : 'row-reverse';
   return (
-    <div style={{ display: 'flex', flexDirection: order, alignItems: 'center', gap: 18 }}>
-      <BrandCard logo={logo} color={logoColor} logoSize={74} width={138} delay={-6} floatSeed={logoSide === 'left' ? 0 : 1} />
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: order,
+        alignItems: 'center',
+        gap: 18,
+      }}
+    >
+      <BrandCard
+        logo={logo}
+        color={logoColor}
+        logoSize={74}
+        width={138}
+        delay={-6}
+        floatSeed={logoSide === 'left' ? 0 : 1}
+      />
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: 10,
+        }}
+      >
         <span
           style={{
             fontFamily: theme.mono,

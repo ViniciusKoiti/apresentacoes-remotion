@@ -63,7 +63,9 @@ export const Slide5Guardrails: React.FC = () => {
             >
               ✗
             </span>
-            <span style={{ fontSize: 56, color: C.demand, lineHeight: 1 }}>↑</span>
+            <span style={{ fontSize: 56, color: C.demand, lineHeight: 1 }}>
+              ↑
+            </span>
           </div>
 
           {/* Faixa piso–teto (clamp) com o token contido */}
@@ -124,7 +126,9 @@ const GuardrailBar: React.FC<{ icon: React.ReactNode }> = ({ icon }) => (
       justifyContent: 'center',
     }}
   >
-    <span style={{ fontSize: 30, color: C.supply, display: 'flex' }}>{icon}</span>
+    <span style={{ fontSize: 30, color: C.supply, display: 'flex' }}>
+      {icon}
+    </span>
     <div
       style={{
         flex: 1,

@@ -31,7 +31,13 @@ export const Slide3Input: React.FC = () => (
         gap: 38,
       }}
     >
-      <CaptionText text={t.title} size="title" color={C.input} fitWidth={920} delayIn={2} />
+      <CaptionText
+        text={t.title}
+        size="title"
+        color={C.input}
+        fitWidth={920}
+        delayIn={2}
+      />
 
       {/* Os tokens da pergunta, todos presentes ao mesmo tempo (paralelo). */}
       <div

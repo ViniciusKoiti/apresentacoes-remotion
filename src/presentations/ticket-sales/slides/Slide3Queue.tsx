@@ -129,9 +129,19 @@ export const Slide3Queue: React.FC = () => {
         </div>
 
         <div style={{ display: 'flex', gap: 14 }}>
-          <CodeBadge value="token bucket" color={C.queue} fontSize={22} delay={8} />
+          <CodeBadge
+            value="token bucket"
+            color={C.queue}
+            fontSize={22}
+            delay={8}
+          />
           <CodeBadge value="rate" color={C.queue} fontSize={22} delay={10} />
-          <CodeBadge value="503 → fila" color={C.hero} fontSize={22} delay={12} />
+          <CodeBadge
+            value="503 → fila"
+            color={C.hero}
+            fontSize={22}
+            delay={12}
+          />
         </div>
 
         <CaptionText

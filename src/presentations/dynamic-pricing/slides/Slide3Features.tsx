@@ -1,4 +1,10 @@
-import { FiUsers, FiPackage, FiZap, FiClock, FiDollarSign } from 'react-icons/fi';
+import {
+  FiUsers,
+  FiPackage,
+  FiZap,
+  FiClock,
+  FiDollarSign,
+} from 'react-icons/fi';
 import {
   SceneLayout,
   SceneBackground,
@@ -80,7 +86,9 @@ export const Slide3Features: React.FC = () => {
                   border: `1.5px solid ${C.supply}55`,
                 }}
               >
-                <span style={{ fontSize: 28, color: C.supply, display: 'flex' }}>
+                <span
+                  style={{ fontSize: 28, color: C.supply, display: 'flex' }}
+                >
                   {f.icon}
                 </span>
                 <span

@@ -1,4 +1,4 @@
-import { Audio, Sequence, staticFile, interpolate } from 'remotion';
+import { Html5Audio, Sequence, staticFile, interpolate } from 'remotion';
 
 interface Props {
   /** Inclui as trilhas de fundo. Desligar nas variantes Reel (música entra
@@ -39,7 +39,7 @@ export const AudioTrack: React.FC<Props> = ({ music = true }) => {
       {/* ── Faixa 1: tensão (problema) — corta no drop ─────────────────── */}
       {music && (
         <Sequence from={0} durationInFrames={420}>
-          <Audio
+          <Html5Audio
             src={staticFile('music/vector-db-performance/tension.mp3')}
             startFrom={240}
             volume={(f) =>
@@ -54,7 +54,7 @@ export const AudioTrack: React.FC<Props> = ({ music = true }) => {
       {/* ── Faixa 2: drop (solução) — entra no tempo forte, frame 420 ──── */}
       {music && (
         <Sequence from={420}>
-          <Audio
+          <Html5Audio
             src={staticFile('music/vector-db-performance/drop.mp3')}
             startFrom={414}
             volume={(f) =>
@@ -71,12 +71,12 @@ export const AudioTrack: React.FC<Props> = ({ music = true }) => {
 
       {/* ── Snap — carimbo ✗ no LIKE (cena 1) ──────────────────────────── */}
       <Sequence from={10} durationInFrames={20}>
-        <Audio src={staticFile('sfx/network-break.mp3')} volume={0.4} />
+        <Html5Audio src={staticFile('sfx/network-break.mp3')} volume={0.4} />
       </Sequence>
 
       {/* ── Riser — 23 frames subindo até o drop no 420 ────────────────── */}
       <Sequence from={397} durationInFrames={24}>
-        <Audio src={staticFile('sfx/riser.mp3')} volume={0.65} />
+        <Html5Audio src={staticFile('sfx/riser.mp3')} volume={0.65} />
       </Sequence>
 
       {/* ── Ticks — um pop curto a cada salto do HNSW ───────────────────
@@ -84,26 +84,26 @@ export const AudioTrack: React.FC<Props> = ({ music = true }) => {
           (PATH_START + i·HOP_GAP + HOP_DRAW) → 477, 491, 505, 519, 533. */}
       {[477, 491, 505, 519, 533].map((from) => (
         <Sequence key={from} from={from} durationInFrames={12}>
-          <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.4} />
+          <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.4} />
         </Sequence>
       ))}
 
       {/* ── Pop — chip '"sapato esportivo" ✓' (frame 420 + 129) ────────── */}
       <Sequence from={549} durationInFrames={20}>
-        <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.7} />
+        <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.7} />
       </Sequence>
 
       {/* ── Pops — cards Velocidade e Recall (frame 600 + 8 / + 28) ───── */}
       <Sequence from={608} durationInFrames={20}>
-        <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.7} />
+        <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.7} />
       </Sequence>
       <Sequence from={628} durationInFrames={20}>
-        <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.7} />
+        <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.7} />
       </Sequence>
 
       {/* ── Click — CTA "Comenta aí" (frame 750 + 14) ──────────────────── */}
       <Sequence from={764} durationInFrames={16}>
-        <Audio src={staticFile('sfx/button-click.mp3')} volume={0.5} />
+        <Html5Audio src={staticFile('sfx/button-click.mp3')} volume={0.5} />
       </Sequence>
     </>
   );

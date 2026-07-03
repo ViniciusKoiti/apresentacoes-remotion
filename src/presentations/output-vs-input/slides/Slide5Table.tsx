@@ -46,7 +46,12 @@ export const Slide5Table: React.FC = () => {
           alignItems: 'center',
         }}
       >
-        <CaptionText text={t.title} size="title" color={C.textPrimary} delayIn={2} />
+        <CaptionText
+          text={t.title}
+          size="title"
+          color={C.textPrimary}
+          delayIn={2}
+        />
 
         <div
           style={{

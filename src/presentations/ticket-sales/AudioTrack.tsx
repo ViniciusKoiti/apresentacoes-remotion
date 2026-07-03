@@ -1,4 +1,4 @@
-import { Audio, Sequence, staticFile, interpolate } from 'remotion';
+import { Html5Audio, Sequence, staticFile, interpolate } from 'remotion';
 
 interface Props {
   /** Inclui a trilha embutida (regra 10). Ligado por padrão, inclusive no Reel. */
@@ -39,7 +39,7 @@ export const AudioTrack: React.FC<Props> = ({ music = true }) => {
       {/* ── Faixa 1: tensão (problema) — corta no drop @150 ────────────── */}
       {music && (
         <Sequence from={0} durationInFrames={150}>
-          <Audio
+          <Html5Audio
             src={staticFile('music/ticket-sales/tension.mp3')}
             startFrom={0}
             volume={(f) =>
@@ -54,7 +54,7 @@ export const AudioTrack: React.FC<Props> = ({ music = true }) => {
       {/* ── Faixa 2: drop (solução) — tempo forte no corte seco, frame 150 ─ */}
       {music && (
         <Sequence from={150}>
-          <Audio
+          <Html5Audio
             src={staticFile('music/ticket-sales/drop.mp3')}
             startFrom={450}
             volume={(f) =>
@@ -72,74 +72,74 @@ export const AudioTrack: React.FC<Props> = ({ music = true }) => {
 
       {/* ── network-break — servidor afunda, ERRO 503 (hook @30) ───────── */}
       <Sequence from={30} durationInFrames={22}>
-        <Audio src={staticFile('sfx/network-break.mp3')} volume={0.5} />
+        <Html5Audio src={staticFile('sfx/network-break.mp3')} volume={0.5} />
       </Sequence>
 
       {/* ── Whoosh — push 1→2 (SceneSlide, hook sai @50) ───────────────── */}
       <Sequence from={50} durationInFrames={26}>
-        <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.5} />
+        <Html5Audio src={staticFile('sfx/whoosh.mp3')} volume={0.5} />
       </Sequence>
 
       {/* ── Pop — barra gigante da demanda (500.000) ───────────────────── */}
       <Sequence from={90} durationInFrames={20}>
-        <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.6} />
+        <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.6} />
       </Sequence>
 
       {/* ── Riser — 20 frames subindo até o corte seco/drop no 150 ─────── */}
       <Sequence from={130} durationInFrames={22}>
-        <Audio src={staticFile('sfx/riser.mp3')} volume={0.65} />
+        <Html5Audio src={staticFile('sfx/riser.mp3')} volume={0.65} />
       </Sequence>
 
       {/* ── Pop — fila virtual admite o herói (token entregue) ─────────── */}
       <Sequence from={210} durationInFrames={20}>
-        <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.6} />
+        <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.6} />
       </Sequence>
 
       {/* ── Whoosh — push 3→4 (SceneSlide, fila sai @252) ──────────────── */}
       <Sequence from={252} durationInFrames={26}>
-        <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.5} />
+        <Html5Audio src={staticFile('sfx/whoosh.mp3')} volume={0.5} />
       </Sequence>
 
       {/* ── Ticks — o sorteio embaralha os pacotes ─────────────────────── */}
       {[290, 308, 326].map((from) => (
         <Sequence key={from} from={from} durationInFrames={12}>
-          <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.4} />
+          <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.4} />
         </Sequence>
       ))}
 
       {/* ── Pop — herói é o sorteado ───────────────────────────────────── */}
       <Sequence from={390} durationInFrames={20}>
-        <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.7} />
+        <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.7} />
       </Sequence>
 
       {/* ── Whoosh — push 4→5 (SceneSlide, sorteio sai @402) ───────────── */}
       <Sequence from={402} durationInFrames={26}>
-        <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.5} />
+        <Html5Audio src={staticFile('sfx/whoosh.mp3')} volume={0.5} />
       </Sequence>
 
       {/* ── Click/lock — herói crava o assento, 10.000→1 (âmbar→verde) ──── */}
       <Sequence from={476} durationInFrames={18}>
-        <Audio src={staticFile('sfx/button-click.mp3')} volume={0.7} />
+        <Html5Audio src={staticFile('sfx/button-click.mp3')} volume={0.7} />
       </Sequence>
 
       {/* ── Whoosh — push 5→6 (SceneSlide, lock sai @552) ──────────────── */}
       <Sequence from={552} durationInFrames={26}>
-        <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.5} />
+        <Html5Audio src={staticFile('sfx/whoosh.mp3')} volume={0.5} />
       </Sequence>
 
       {/* ── Pop — pedido vira QR dentro da janela do TTL ───────────────── */}
       <Sequence from={636} durationInFrames={20}>
-        <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.7} />
+        <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.7} />
       </Sequence>
 
       {/* ── Whoosh — push 6→7 (SceneSlide, TTL sai @672) ───────────────── */}
       <Sequence from={672} durationInFrames={26}>
-        <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.5} />
+        <Html5Audio src={staticFile('sfx/whoosh.mp3')} volume={0.5} />
       </Sequence>
 
       {/* ── Click — CTA (pergunta de 2 lados) ──────────────────────────── */}
       <Sequence from={704} durationInFrames={16}>
-        <Audio src={staticFile('sfx/button-click.mp3')} volume={0.5} />
+        <Html5Audio src={staticFile('sfx/button-click.mp3')} volume={0.5} />
       </Sequence>
     </>
   );

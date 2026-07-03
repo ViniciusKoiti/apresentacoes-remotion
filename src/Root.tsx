@@ -41,6 +41,7 @@ import {
   WalDurabilityVideo,
   walDurabilityMeta,
 } from './presentations/wal-durability';
+import { BTreeIndexVideo, bTreeIndexMeta } from './presentations/btree-index';
 import {
   OutputVsInputVideo,
   OutputVsInputCarousel,
@@ -66,10 +67,61 @@ import {
   dynamicPricingMeta,
   dynamicPricingCarouselMeta,
 } from './presentations/dynamic-pricing';
+import {
+  CompressionRleHuffmanVideo,
+  compressionRleHuffmanMeta,
+} from './presentations/compression-rle-huffman';
+import {
+  EntendendoBuscaBinariaVideo,
+  EntendendoBuscaBinariaCarousel,
+  carouselSchema as entendendoBuscaBinariaCarouselSchema,
+  entendendoBuscaBinariaMeta,
+  entendendoBuscaBinariaCarouselMeta,
+} from './presentations/entendendo-busca-binaria';
+import {
+  EntendendoSelectionSortVideo,
+  EntendendoSelectionSortCarousel,
+  carouselSchema as entendendoSelectionSortCarouselSchema,
+  entendendoSelectionSortMeta,
+  entendendoSelectionSortCarouselMeta,
+} from './presentations/entendendo-selection-sort';
+import {
+  UnitWaterAiVideo,
+  unitWaterAiMeta,
+} from './presentations/unit-water-ai';
+import {
+  AkitaPerfilVideo,
+  akitaPerfilMeta,
+} from './presentations/akita-perfil';
 import { DEFAULT_LOCALE, localeSchema, type Locale } from './lib';
 import { NeighborSearchDemo } from './lib/nearest/NeighborSearchDemo';
 import { FxShowcase } from './lib/fx/FxShowcase';
 import { NeonShowcase } from './lib/fx/NeonShowcase';
+import { UnitShowcase } from './lib/components/UnitShowcase';
+import { MemoryStripShowcase } from './lib/components/MemoryStripShowcase';
+import { CinematicShowcase } from './lib/three/CinematicShowcase';
+import {
+  Cinematic3DDemo,
+  CINEMATIC_3D_DEMO_FRAMES,
+} from './lib/three/Cinematic3DDemo';
+import {
+  NovosComponentesDemo,
+  NOVOS_COMPONENTES_DEMO_FRAMES,
+} from './lib/components/NovosComponentesDemo';
+import {
+  ComponentesLote2Demo,
+  COMPONENTES_LOTE2_DEMO_FRAMES,
+} from './lib/components/ComponentesLote2Demo';
+import {
+  ComponentesLote3Demo,
+  COMPONENTES_LOTE3_DEMO_FRAMES,
+} from './lib/components/ComponentesLote3Demo';
+import {
+  ComponentesLote4Demo,
+  COMPONENTES_LOTE4_DEMO_FRAMES,
+} from './lib/components/ComponentesLote4Demo';
+import { MotionDemo } from './lib/motion/MotionDemo';
+import { HeroCharacterDemo } from './lib/motion/HeroCharacterDemo';
 
 /**
  * Variante Reel (9:16) do StoragePageVideo — diferente das outras, repassa
@@ -125,6 +177,36 @@ const WalDurabilityVideoReel: React.FC<{ locale: Locale }> = ({ locale }) => (
     contentHeight={walDurabilityMeta.height}
   >
     <WalDurabilityVideo locale={locale} />
+  </ReelFrame>
+);
+
+/**
+ * Variante Reel (9:16) do BTreeIndexVideo — locale-aware (repassa `locale` via
+ * schema/inputProps p/ os 3 idiomas, como o WalDurabilityVideoReel) e com a
+ * trilha embutida (regra 10 — `music` herda o default `true`).
+ */
+const BTreeIndexVideoReel: React.FC<{ locale: Locale }> = ({ locale }) => (
+  <ReelFrame
+    contentWidth={bTreeIndexMeta.width}
+    contentHeight={bTreeIndexMeta.height}
+  >
+    <BTreeIndexVideo locale={locale} />
+  </ReelFrame>
+);
+
+/**
+ * Variante Reel (9:16) do CompressionRleHuffmanVideo — locale-aware (repassa
+ * `locale` via schema/inputProps p/ os 3 idiomas, como o StoragePageVideoReel)
+ * e com a trilha embutida (regra 10 — `music` herda o default `true`).
+ */
+const CompressionRleHuffmanVideoReel: React.FC<{ locale: Locale }> = ({
+  locale,
+}) => (
+  <ReelFrame
+    contentWidth={compressionRleHuffmanMeta.width}
+    contentHeight={compressionRleHuffmanMeta.height}
+  >
+    <CompressionRleHuffmanVideo locale={locale} />
   </ReelFrame>
 );
 
@@ -280,6 +362,135 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
       />
 
+      {/* B-Tree / O(log n) — Reel D9 da série "banco por dentro" (Semana 2,
+          "como o dado é achado"). Feed 4:5, locale-aware, trilha embutida
+          (regra 10). v2 cortado: 4 cenas / 20s. Profundidade variada: 3D
+          (hook+reframe/payoff) · 2.5D (descida) · 2D (CTA). */}
+      <Composition
+        id={bTreeIndexMeta.id}
+        component={BTreeIndexVideo}
+        schema={localeSchema}
+        defaultProps={{ locale: DEFAULT_LOCALE }}
+        durationInFrames={bTreeIndexMeta.durationInFrames}
+        fps={bTreeIndexMeta.fps}
+        width={bTreeIndexMeta.width}
+        height={bTreeIndexMeta.height}
+      />
+
+      {/* Reel 9:16 do btree-index — locale-aware (render i18n) + trilha embutida. */}
+      <Composition
+        id={`${bTreeIndexMeta.id}Reel`}
+        component={BTreeIndexVideoReel}
+        schema={localeSchema}
+        defaultProps={{ locale: DEFAULT_LOCALE }}
+        durationInFrames={bTreeIndexMeta.durationInFrames}
+        fps={bTreeIndexMeta.fps}
+        width={1080}
+        height={1920}
+      />
+
+      {/* Compressão: RLE × Huffman — Reel standalone. Feed 4:5, locale-aware,
+          trilha embutida por padrão (regra 10 — AudioTrack placeholder por ora). */}
+      <Composition
+        id={compressionRleHuffmanMeta.id}
+        component={CompressionRleHuffmanVideo}
+        schema={localeSchema}
+        defaultProps={{ locale: DEFAULT_LOCALE }}
+        durationInFrames={compressionRleHuffmanMeta.durationInFrames}
+        fps={compressionRleHuffmanMeta.fps}
+        width={compressionRleHuffmanMeta.width}
+        height={compressionRleHuffmanMeta.height}
+      />
+
+      {/* Série "Entendendo Algoritmos" (canal YouTube novo) — Cap 1: Busca
+          Binária + Big O. Short nativo 9:16, ator `root` (<Unit>), locale-aware
+          (render i18n) + trilha embutida (regra 10). */}
+      <Composition
+        id={entendendoBuscaBinariaMeta.id}
+        component={EntendendoBuscaBinariaVideo}
+        schema={localeSchema}
+        defaultProps={{ locale: DEFAULT_LOCALE }}
+        durationInFrames={entendendoBuscaBinariaMeta.durationInFrames}
+        fps={entendendoBuscaBinariaMeta.fps}
+        width={entendendoBuscaBinariaMeta.width}
+        height={entendendoBuscaBinariaMeta.height}
+      />
+
+      {/* Série "Entendendo Algoritmos" — Cap 2: Selection Sort. Short nativo
+          9:16, ator `root` (<Unit>) + herói array (<MemoryStrip>) + kit de
+          movimento 2.5D. INGLÊS-only (strings.ts); trilha embutida (regra 10). */}
+      <Composition
+        id={entendendoSelectionSortMeta.id}
+        component={EntendendoSelectionSortVideo}
+        durationInFrames={entendendoSelectionSortMeta.durationInFrames}
+        fps={entendendoSelectionSortMeta.fps}
+        width={entendendoSelectionSortMeta.width}
+        height={entendendoSelectionSortMeta.height}
+      />
+
+      {/* UnitWaterAiVideo — primeiro vídeo do formato narrado (ver CLAUDE.md
+          "Formato longo (narrado)"). Unit fala com a própria voz (KittenTTS,
+          narration.mp3) sobre o consumo de água de IA. Short nativo 9:16,
+          cena única contínua, EN-only (sem i18n — exceção documentada). */}
+      <Composition
+        id={unitWaterAiMeta.id}
+        component={UnitWaterAiVideo}
+        durationInFrames={unitWaterAiMeta.durationInFrames}
+        fps={unitWaterAiMeta.fps}
+        width={unitWaterAiMeta.width}
+        height={unitWaterAiMeta.height}
+      />
+
+      {/* Carrossel-PDF irmão do Cap 1 (Busca Binária) — LinkedIn 4:5, dirigido
+          por prop `slide` (0–6) + `locale`. Ângulo de engenharia (gotchas). */}
+      <Composition
+        id={entendendoBuscaBinariaCarouselMeta.id}
+        component={EntendendoBuscaBinariaCarousel}
+        durationInFrames={entendendoBuscaBinariaCarouselMeta.durationInFrames}
+        fps={entendendoBuscaBinariaCarouselMeta.fps}
+        width={entendendoBuscaBinariaCarouselMeta.width}
+        height={entendendoBuscaBinariaCarouselMeta.height}
+        schema={entendendoBuscaBinariaCarouselSchema}
+        defaultProps={{ slide: 0, locale: DEFAULT_LOCALE }}
+      />
+
+      {/* Carrossel-PDF irmão do Cap 2 (Selection Sort) — LinkedIn 4:5, dirigido
+          por prop `slide` (0–6). Ângulo de engenharia (gotchas). PT-only:
+          `locale` só existe no schema por compat. com render-carousel.sh. */}
+      <Composition
+        id={entendendoSelectionSortCarouselMeta.id}
+        component={EntendendoSelectionSortCarousel}
+        durationInFrames={entendendoSelectionSortCarouselMeta.durationInFrames}
+        fps={entendendoSelectionSortCarouselMeta.fps}
+        width={entendendoSelectionSortCarouselMeta.width}
+        height={entendendoSelectionSortCarouselMeta.height}
+        schema={entendendoSelectionSortCarouselSchema}
+        defaultProps={{ slide: 0, locale: DEFAULT_LOCALE }}
+      />
+
+      {/* DEMO do pipeline de vídeo COM IMAGENS (ImageBackground + stock Pixabay)
+          — perfil/homenagem ao Fabio Akita. PT-only (PoC). */}
+      <Composition
+        id={akitaPerfilMeta.id}
+        component={AkitaPerfilVideo}
+        durationInFrames={akitaPerfilMeta.durationInFrames}
+        fps={akitaPerfilMeta.fps}
+        width={akitaPerfilMeta.width}
+        height={akitaPerfilMeta.height}
+      />
+
+      {/* Reel 9:16 do compression — locale-aware (render i18n) + trilha embutida. */}
+      <Composition
+        id={`${compressionRleHuffmanMeta.id}Reel`}
+        component={CompressionRleHuffmanVideoReel}
+        schema={localeSchema}
+        defaultProps={{ locale: DEFAULT_LOCALE }}
+        durationInFrames={compressionRleHuffmanMeta.durationInFrames}
+        fps={compressionRleHuffmanMeta.fps}
+        width={1080}
+        height={1920}
+      />
+
       {/* Venda de ingressos da Copa — engenharia de alta demanda (fila virtual,
           sorteio anti-bot, lock distribuído, TTL). Feed 4:5, locale-aware. */}
       <Composition
@@ -423,6 +634,110 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1350}
+      />
+
+      {/* Demo/preview do `root` (<Unit>) — robô-guia da série de algoritmos */}
+      <Composition
+        id="UnitShowcase"
+        component={UnitShowcase}
+        durationInFrames={120}
+        fps={30}
+        width={1080}
+        height={1350}
+      />
+
+      {/* Demo/preview do <MemoryStrip> — átomo do Cap 2 (array × lista) */}
+      <Composition
+        id="MemoryStripShowcase"
+        component={MemoryStripShowcase}
+        durationInFrames={120}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* Demo/preview do kit cinematográfico 3D (CinematicStage + CinematicCard) */}
+      <Composition
+        id="CinematicShowcase"
+        component={CinematicShowcase}
+        durationInFrames={120}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* Demo de COMPARAÇÃO da câmera 3D (Fase 3): dolly × órbita × DoF ×
+          entrada/saída — 4 cenas rotuladas pra escolher o look no Studio */}
+      <Composition
+        id="Cinematic3DDemo"
+        component={Cinematic3DDemo}
+        durationInFrames={CINEMATIC_3D_DEMO_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* Demo dos componentes NOVOS (Tier 1): TerminalWindow × CodeWalkthrough ×
+          CallStack × peso de aresta — 4 cenas rotuladas pra avaliar no Studio */}
+      <Composition
+        id="NovosComponentesDemo"
+        component={NovosComponentesDemo}
+        durationInFrames={NOVOS_COMPONENTES_DEMO_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* Demo do lote 2 (produção+acabamento): VersusSplit × Pipeline ×
+          Odometer+SparkBurst × MusicBed/SfxTrack — COM ÁUDIO (drop @360) */}
+      <Composition
+        id="ComponentesLote2Demo"
+        component={ComponentesLote2Demo}
+        durationInFrames={COMPONENTES_LOTE2_DEMO_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* Demo do lote 3 (dirigidos por pauta): MemoryStrip swap/ponteiros ×
+          TokenStream × ContextWindow × TxTimeline × DpGrid — trilha única */}
+      <Composition
+        id="ComponentesLote3Demo"
+        component={ComponentesLote3Demo}
+        durationInFrames={COMPONENTES_LOTE3_DEMO_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* Demo do lote 4 (@remotion/paths): Marker (traço de caneta) × Gauge */}
+      <Composition
+        id="ComponentesLote4Demo"
+        component={ComponentesLote4Demo}
+        durationInFrames={COMPONENTES_LOTE4_DEMO_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* Demo/preview do kit de movimento 2.5D (CameraRig + Tilt2p5D + LightSweep) */}
+      <Composition
+        id="MotionDemo"
+        component={MotionDemo}
+        durationInFrames={120}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* Demo — personagem (root) + herói (array) + movimento (embrião Cap 2) */}
+      <Composition
+        id="HeroCharacterDemo"
+        component={HeroCharacterDemo}
+        durationInFrames={150}
+        fps={30}
+        width={1080}
+        height={1920}
       />
 
       {/* Comparações temporárias Antes | Depois do kit de grafos */}

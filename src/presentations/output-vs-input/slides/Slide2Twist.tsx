@@ -53,7 +53,12 @@ export const Slide2Twist: React.FC = () => (
         align="center"
       />
 
-      <CaptionText text={t.sub} size="body" color={C.textSecondary} delayIn={14} />
+      <CaptionText
+        text={t.sub}
+        size="body"
+        color={C.textSecondary}
+        delayIn={14}
+      />
     </div>
   </SceneLayout>
 );

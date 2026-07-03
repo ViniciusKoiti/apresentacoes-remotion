@@ -8,6 +8,8 @@ import {
   CodeBadge,
   HeroToken,
   StampMark,
+  CameraRig,
+  CameraShake,
   MONO,
 } from '../../../lib';
 import { useStrings } from '../i18n';
@@ -43,68 +45,77 @@ export const Scene1Hook: React.FC = () => {
 
   return (
     <SceneSlide exitAt={108}>
-      <AbsoluteFill>
-        <SceneBackground variant="grid" accents={[C.hero, C.lost]} />
-        <SceneLayout justify="center" bg="transparent">
-          <div
-            style={{
-              position: 'relative',
-              zIndex: 1,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: 40,
-            }}
-          >
-            <CaptionText text={t.scene1.headline} size="title" fitWidth={960} />
-
-            {/* A escrita confirmada, viva só na RAM — carimbada ✗ no apagão. */}
-            <StampMark mark="✗" at={crashAt + 4} color={C.lost} rotate={-9}>
+      {/* Push-in por cena; tremor no apagão (crash/perda do dado na RAM). */}
+      <CameraShake at={crashAt} amplitude={14} decayFrames={20} rotate={0.6}>
+        <CameraRig zoom={0.1} rampFrames={120} driftX={16} driftY={10}>
+          <AbsoluteFill>
+            <SceneBackground variant="grid" accents={[C.hero, C.lost]} />
+            <SceneLayout justify="center" bg="transparent">
               <div
                 style={{
+                  position: 'relative',
+                  zIndex: 1,
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
-                  gap: 14,
-                  padding: '26px 40px',
-                  borderRadius: 18,
-                  background: C.card,
-                  border: `2px solid ${C.cardBorder}`,
+                  gap: 40,
                 }}
               >
-                <span
-                  style={{
-                    fontFamily: MONO,
-                    fontSize: 18,
-                    fontWeight: 700,
-                    color: C.textSecondary,
-                    letterSpacing: '0.08em',
-                  }}
-                >
-                  RAM
-                </span>
-                <div style={{ opacity: tokenOpacity }}>
-                  <HeroToken size={92} glyph={<FiSave />} delay={12} />
-                </div>
+                <CaptionText
+                  text={t.scene1.headline}
+                  size="title"
+                  fitWidth={960}
+                />
+
+                {/* A escrita confirmada, viva só na RAM — carimbada ✗ no apagão. */}
+                <StampMark mark="✗" at={crashAt + 4} color={C.lost} rotate={-9}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      gap: 14,
+                      padding: '26px 40px',
+                      borderRadius: 18,
+                      background: C.card,
+                      border: `2px solid ${C.cardBorder}`,
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontFamily: MONO,
+                        fontSize: 18,
+                        fontWeight: 700,
+                        color: C.textSecondary,
+                        letterSpacing: '0.08em',
+                      }}
+                    >
+                      RAM
+                    </span>
+                    <div style={{ opacity: tokenOpacity }}>
+                      <HeroToken size={92} glyph={<FiSave />} delay={12} />
+                    </div>
+                  </div>
+                </StampMark>
+
+                <CodeBadge
+                  value={t.scene1.badge}
+                  color={C.hero}
+                  delay={crashAt + 12}
+                  fontSize={20}
+                />
+
+                <CaptionText
+                  text={t.scene1.question}
+                  size="body"
+                  delayIn={86}
+                  color={C.textSecondary}
+                />
               </div>
-            </StampMark>
-
-            <CodeBadge
-              value={t.scene1.badge}
-              color={C.hero}
-              delay={crashAt + 12}
-              fontSize={20}
-            />
-
-            <CaptionText
-              text={t.scene1.question}
-              size="body"
-              delayIn={86}
-              color={C.textSecondary}
-            />
-          </div>
-        </SceneLayout>
-      </AbsoluteFill>
+            </SceneLayout>
+          </AbsoluteFill>
+        </CameraRig>
+      </CameraShake>
     </SceneSlide>
   );
 };

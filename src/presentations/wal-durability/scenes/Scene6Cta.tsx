@@ -5,6 +5,8 @@ import {
   SceneBackground,
   CaptionText,
   HeroToken,
+  CameraRig,
+  useFadeToLoop,
 } from '../../../lib';
 import { useStrings } from '../i18n';
 import { theme } from '../theme';
@@ -20,10 +22,7 @@ export const Scene6Cta: React.FC = () => {
   const t = useStrings();
   const frame = useCurrentFrame();
 
-  const fadeOut = interpolate(frame, [108, 120], [1, 0], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const fadeOut = useFadeToLoop(108, 12);
   const ctaOpacity = interpolate(frame, [28, 42], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
@@ -31,51 +30,59 @@ export const Scene6Cta: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ opacity: fadeOut }}>
-      <SceneBackground variant="grid" accents={[C.hero, C.wal]} />
-      <SceneLayout justify="center" bg="transparent">
-        <div
-          style={{
-            position: 'relative',
-            zIndex: 1,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: 34,
-          }}
-        >
-          {/* O ator em repouso — mesmo frame de abertura. */}
-          <HeroToken size={88} glyph={<FiSave />} delay={6} />
-
-          <CaptionText text={t.scene6.question} size="title" fitWidth={960} />
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <CaptionText
-              text={t.scene6.cta}
-              size="body"
-              delayIn={28}
-              color={C.hero}
-            />
-            <span
+      <CameraRig zoom={0.1} rampFrames={120} driftX={14} driftY={9}>
+        <AbsoluteFill>
+          <SceneBackground variant="grid" accents={[C.hero, C.wal]} />
+          <SceneLayout justify="center" bg="transparent">
+            <div
               style={{
-                display: 'inline-flex',
-                color: C.hero,
-                fontSize: 36,
-                opacity: ctaOpacity,
+                position: 'relative',
+                zIndex: 1,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: 34,
               }}
             >
-              <FiArrowDown />
-            </span>
-          </div>
+              {/* O ator em repouso — mesmo frame de abertura. */}
+              <HeroToken size={88} glyph={<FiSave />} delay={6} />
 
-          <CaptionText
-            text={t.scene6.next}
-            size="body"
-            delayIn={48}
-            color={C.textSecondary}
-            fitWidth={900}
-          />
-        </div>
-      </SceneLayout>
+              <CaptionText
+                text={t.scene6.question}
+                size="title"
+                fitWidth={960}
+              />
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                <CaptionText
+                  text={t.scene6.cta}
+                  size="body"
+                  delayIn={28}
+                  color={C.hero}
+                />
+                <span
+                  style={{
+                    display: 'inline-flex',
+                    color: C.hero,
+                    fontSize: 36,
+                    opacity: ctaOpacity,
+                  }}
+                >
+                  <FiArrowDown />
+                </span>
+              </div>
+
+              <CaptionText
+                text={t.scene6.next}
+                size="body"
+                delayIn={48}
+                color={C.textSecondary}
+                fitWidth={900}
+              />
+            </div>
+          </SceneLayout>
+        </AbsoluteFill>
+      </CameraRig>
     </AbsoluteFill>
   );
 };

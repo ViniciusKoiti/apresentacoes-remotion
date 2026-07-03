@@ -1,4 +1,4 @@
-import { Audio, Sequence, staticFile, interpolate } from 'remotion';
+import { Html5Audio, Sequence, staticFile, interpolate } from 'remotion';
 
 /**
  * Trilha do StoragePageVideo — REUSO da faixa calma da série "banco por dentro"
@@ -19,7 +19,7 @@ export const AudioTrack: React.FC<{ music?: boolean }> = ({ music = true }) => {
   if (!music) return null;
   return (
     <>
-      <Audio
+      <Html5Audio
         src={staticFile('music/storage-page/main.mp3')}
         startFrom={900}
         volume={(frame) =>
@@ -36,23 +36,23 @@ export const AudioTrack: React.FC<{ music?: boolean }> = ({ music = true }) => {
           from={start - 3}
           durationInFrames={30}
         >
-          <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.3} />
+          <Html5Audio src={staticFile('sfx/whoosh.mp3')} volume={0.3} />
         </Sequence>
       ))}
 
       {/* Pop — a página vazia entra no hook (Scene1: pageIn ~frame 46) */}
       <Sequence from={46} durationInFrames={20}>
-        <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.4} />
+        <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.4} />
       </Sequence>
 
       {/* Pop — a tupla acende em verde (ctid, conteúdo ~frame 526) */}
       <Sequence from={526} durationInFrames={20}>
-        <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.45} />
+        <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.45} />
       </Sequence>
 
       {/* Click — CTA (frame 780) */}
       <Sequence from={780} durationInFrames={20}>
-        <Audio src={staticFile('sfx/button-click.mp3')} volume={0.4} />
+        <Html5Audio src={staticFile('sfx/button-click.mp3')} volume={0.4} />
       </Sequence>
     </>
   );

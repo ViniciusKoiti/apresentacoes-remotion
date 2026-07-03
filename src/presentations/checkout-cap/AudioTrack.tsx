@@ -1,4 +1,4 @@
-import { Audio, Sequence, staticFile, interpolate } from 'remotion';
+import { Html5Audio, Sequence, staticFile, interpolate } from 'remotion';
 
 /**
  * Mapa de frames:
@@ -21,7 +21,7 @@ export const AudioTrack: React.FC = () => {
   return (
     <>
       {/* ── Música de fundo ───────────────────────────────────────────── */}
-      <Audio
+      <Html5Audio
         src={staticFile('music/checkout-cap/main.mp3')}
         startFrom={2100}
         volume={(frame) =>
@@ -33,32 +33,32 @@ export const AudioTrack: React.FC = () => {
 
       {/* ── Whoosh — entrada Cena 2 (frame 125) ─────────────────────── */}
       <Sequence from={125} durationInFrames={30}>
-        <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.4} />
+        <Html5Audio src={staticFile('sfx/whoosh.mp3')} volume={0.4} />
       </Sequence>
 
       {/* ── Clique no botão Pagar (frame 148) ───────────────────────── */}
       <Sequence from={148} durationInFrames={20}>
-        <Audio src={staticFile('sfx/button-click.mp3')} volume={0.7} />
+        <Html5Audio src={staticFile('sfx/button-click.mp3')} volume={0.7} />
       </Sequence>
 
       {/* ── Pop — gateway autorizado surge (frame 168) ──────────────── */}
       <Sequence from={168} durationInFrames={20}>
-        <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.5} />
+        <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.5} />
       </Sequence>
 
       {/* ── Corte de rede — X vermelho Cena 3 (frame 310) ───────────── */}
       <Sequence from={310} durationInFrames={20}>
-        <Audio src={staticFile('sfx/network-break.mp3')} volume={0.85} />
+        <Html5Audio src={staticFile('sfx/network-break.mp3')} volume={0.85} />
       </Sequence>
 
       {/* ── Pop — card Consistência surge (frame 496) ───────────────── */}
       <Sequence from={496} durationInFrames={20}>
-        <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.55} />
+        <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.55} />
       </Sequence>
 
       {/* ── Pop — card Disponibilidade surge (frame 516) ────────────── */}
       <Sequence from={516} durationInFrames={20}>
-        <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.55} />
+        <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.55} />
       </Sequence>
     </>
   );

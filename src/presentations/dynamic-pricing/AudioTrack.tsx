@@ -1,4 +1,4 @@
-import { Audio, Sequence, staticFile, interpolate } from 'remotion';
+import { Html5Audio, Sequence, staticFile, interpolate } from 'remotion';
 
 interface Props {
   /** Inclui a trilha embutida (regra 10). Ligado por padrão, inclusive no Reel. */
@@ -38,7 +38,7 @@ export const AudioTrack: React.FC<Props> = ({ music = true }) => {
       {/* ── Faixa 1: tensão (problema) — corta no drop @420 ────────────── */}
       {music && (
         <Sequence from={0} durationInFrames={420}>
-          <Audio
+          <Html5Audio
             src={staticFile('music/dynamic-pricing/tension.mp3')}
             startFrom={0}
             volume={(f) =>
@@ -53,7 +53,7 @@ export const AudioTrack: React.FC<Props> = ({ music = true }) => {
       {/* ── Faixa 2: drop (solução) — tempo forte no corte seco, frame 420 ─ */}
       {music && (
         <Sequence from={420}>
-          <Audio
+          <Html5Audio
             src={staticFile('music/dynamic-pricing/drop.mp3')}
             startFrom={450}
             volume={(f) =>
@@ -70,54 +70,54 @@ export const AudioTrack: React.FC<Props> = ({ music = true }) => {
 
       {/* ── Snap — carimbo ✗ "mudou sozinho?!" (hook) ──────────────────── */}
       <Sequence from={40} durationInFrames={20}>
-        <Audio src={staticFile('sfx/network-break.mp3')} volume={0.35} />
+        <Html5Audio src={staticFile('sfx/network-break.mp3')} volume={0.35} />
       </Sequence>
 
       {/* ── Whoosh — push 1→2 (SceneSlide) ─────────────────────────────── */}
       <Sequence from={80} durationInFrames={26}>
-        <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.5} />
+        <Html5Audio src={staticFile('sfx/whoosh.mp3')} volume={0.5} />
       </Sequence>
 
       {/* ── Pops — cada sinal acende (fila/estoque/ritmo) ──────────────── */}
       {[108, 150, 186].map((from) => (
         <Sequence key={from} from={from} durationInFrames={18}>
-          <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.6} />
+          <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.6} />
         </Sequence>
       ))}
 
       {/* ── Pop — motor de preço cospe o token (ator) ──────────────────── */}
       <Sequence from={220} durationInFrames={20}>
-        <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.7} />
+        <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.7} />
       </Sequence>
 
       {/* ── Whoosh — push 2→3 (SceneSlide) ─────────────────────────────── */}
       <Sequence from={222} durationInFrames={26}>
-        <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.5} />
+        <Html5Audio src={staticFile('sfx/whoosh.mp3')} volume={0.5} />
       </Sequence>
 
       {/* ── Riser — 20 frames subindo até o corte seco/drop no 420 ─────── */}
       <Sequence from={400} durationInFrames={22}>
-        <Audio src={staticFile('sfx/riser.mp3')} volume={0.65} />
+        <Html5Audio src={staticFile('sfx/riser.mp3')} volume={0.65} />
       </Sequence>
 
       {/* ── Ding/lock — bolinha-preço crava o pico (âmbar→verde) ~520 ──── */}
       <Sequence from={520} durationInFrames={20}>
-        <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.75} />
+        <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.75} />
       </Sequence>
 
       {/* ── Whoosh — push 4→5 (SceneSlide) ─────────────────────────────── */}
       <Sequence from={582} durationInFrames={26}>
-        <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.5} />
+        <Html5Audio src={staticFile('sfx/whoosh.mp3')} volume={0.5} />
       </Sequence>
 
       {/* ── Whoosh — push 5→6 (SceneSlide) ─────────────────────────────── */}
       <Sequence from={702} durationInFrames={26}>
-        <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.5} />
+        <Html5Audio src={staticFile('sfx/whoosh.mp3')} volume={0.5} />
       </Sequence>
 
       {/* ── Click — CTA "Comenta aí" ───────────────────────────────────── */}
       <Sequence from={734} durationInFrames={16}>
-        <Audio src={staticFile('sfx/button-click.mp3')} volume={0.5} />
+        <Html5Audio src={staticFile('sfx/button-click.mp3')} volume={0.5} />
       </Sequence>
     </>
   );

@@ -4,6 +4,7 @@ import {
   SceneBackground,
   CaptionText,
   NeonText,
+  CameraRig,
 } from '../../../lib';
 import { SiOpenai, SiClaude } from 'react-icons/si';
 import { theme } from '../theme';
@@ -34,31 +35,65 @@ export const Scene5Takeaway: React.FC = () => {
         <SceneLayout bg="transparent" justify="center">
           <SceneBackground variant="grid" accents={[theme.colors.output]} />
 
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 40 }}>
-            {/* Logos reaparecem discretos lado a lado (recorrência). */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 36 }}>
-              <span style={{ fontSize: 78, color: theme.colors.openai, filter: `drop-shadow(0 0 12px ${theme.colors.openai}aa)`, display: 'flex' }}>
-                <SiOpenai />
-              </span>
-              <span style={{ fontSize: 78, color: theme.colors.claude, filter: `drop-shadow(0 0 12px ${theme.colors.claude}aa)`, display: 'flex' }}>
-                <SiClaude />
-              </span>
-            </div>
+          {/* Câmera: push-in bem sutil no CTA (fundo fora do rig = parallax). */}
+          <CameraRig zoom={0.08} rampFrames={60} driftX={12} driftY={8}>
+            <AbsoluteFill
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '72px 64px',
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: 40,
+                }}
+              >
+                {/* Logos reaparecem discretos lado a lado (recorrência). */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: 36 }}>
+                  <span
+                    style={{
+                      fontSize: 78,
+                      color: theme.colors.openai,
+                      filter: `drop-shadow(0 0 12px ${theme.colors.openai}aa)`,
+                      display: 'flex',
+                    }}
+                  >
+                    <SiOpenai />
+                  </span>
+                  <span
+                    style={{
+                      fontSize: 78,
+                      color: theme.colors.claude,
+                      filter: `drop-shadow(0 0 12px ${theme.colors.claude}aa)`,
+                      display: 'flex',
+                    }}
+                  >
+                    <SiClaude />
+                  </span>
+                </div>
 
-            <NeonText
-              text={t.punch}
-              fontSize={58}
-              color={theme.colors.output}
-              align="center"
-            />
+                <NeonText
+                  text={t.punch}
+                  fontSize={58}
+                  color={theme.colors.output}
+                  align="center"
+                />
 
-            <CaptionText
-              text={t.cta}
-              size="title"
-              color={theme.colors.accent}
-              delayIn={14}
-            />
-          </div>
+                <CaptionText
+                  text={t.cta}
+                  size="title"
+                  color={theme.colors.accent}
+                  delayIn={14}
+                />
+              </div>
+            </AbsoluteFill>
+          </CameraRig>
         </SceneLayout>
       </AbsoluteFill>
     </AbsoluteFill>

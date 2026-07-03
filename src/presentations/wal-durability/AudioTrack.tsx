@@ -1,4 +1,4 @@
-import { Audio, Sequence, staticFile, interpolate } from 'remotion';
+import { Html5Audio, Sequence, staticFile, interpolate } from 'remotion';
 
 /**
  * Trilha do WalDurabilityVideo — PLACEHOLDER de duas faixas (handoff p/ o
@@ -27,7 +27,7 @@ export const AudioTrack: React.FC<{ music?: boolean }> = ({ music = true }) => {
     <>
       {/* Faixa de tensão — fase do problema (0–449), mergulha no riser. */}
       <Sequence from={0} durationInFrames={DROP_AT}>
-        <Audio
+        <Html5Audio
           src={staticFile(TENSION)}
           volume={(frame) =>
             interpolate(
@@ -42,7 +42,7 @@ export const AudioTrack: React.FC<{ music?: boolean }> = ({ music = true }) => {
 
       {/* Faixa de drop — virada/solução (450→fim). startFrom = downbeat (TODO sonoplasta). */}
       <Sequence from={DROP_AT}>
-        <Audio
+        <Html5Audio
           src={staticFile(DROP)}
           startFrom={0}
           volume={(frame) =>
@@ -55,7 +55,7 @@ export const AudioTrack: React.FC<{ music?: boolean }> = ({ music = true }) => {
 
       {/* network-break — o apagão do hook (crash ~f58). */}
       <Sequence from={56} durationInFrames={30}>
-        <Audio src={staticFile('sfx/network-break.mp3')} volume={0.5} />
+        <Html5Audio src={staticFile('sfx/network-break.mp3')} volume={0.5} />
       </Sequence>
 
       {/* Whooshes nos pushes de cena (SceneSlide) — 450 é corte seco, sem whoosh. */}
@@ -65,28 +65,28 @@ export const AudioTrack: React.FC<{ music?: boolean }> = ({ music = true }) => {
           from={start - 3}
           durationInFrames={30}
         >
-          <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.3} />
+          <Html5Audio src={staticFile('sfx/whoosh.mp3')} volume={0.3} />
         </Sequence>
       ))}
 
       {/* Pop — o token vira registro no WAL (cena 2, ~f180). */}
       <Sequence from={180} durationInFrames={20}>
-        <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.4} />
+        <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.4} />
       </Sequence>
 
       {/* Riser — sobe nos 20 frames antes do drop (430→450). */}
       <Sequence from={430} durationInFrames={24}>
-        <Audio src={staticFile('sfx/riser.mp3')} volume={0.5} />
+        <Html5Audio src={staticFile('sfx/riser.mp3')} volume={0.5} />
       </Sequence>
 
       {/* Pop verde — o token ressuscita no replay (cena 4, recoverAt → ~f490). */}
       <Sequence from={490} durationInFrames={20}>
-        <Audio src={staticFile('sfx/card-pop.mp3')} volume={0.5} />
+        <Html5Audio src={staticFile('sfx/card-pop.mp3')} volume={0.5} />
       </Sequence>
 
       {/* Click — CTA (frame 780). */}
       <Sequence from={780} durationInFrames={20}>
-        <Audio src={staticFile('sfx/button-click.mp3')} volume={0.4} />
+        <Html5Audio src={staticFile('sfx/button-click.mp3')} volume={0.4} />
       </Sequence>
     </>
   );

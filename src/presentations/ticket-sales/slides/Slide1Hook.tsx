@@ -91,7 +91,12 @@ export const Slide1Hook: React.FC = () => {
         }}
       >
         <AnimatedGraph width={W} height={H} nodes={nodes} edges={edges} />
-        <NeonText text={t.hook503} fontSize={56} color={C.danger} delay={BREAK_AT} />
+        <NeonText
+          text={t.hook503}
+          fontSize={56}
+          color={C.danger}
+          delay={BREAK_AT}
+        />
         <CaptionText
           text={t.carousel.c1.question}
           size="title"

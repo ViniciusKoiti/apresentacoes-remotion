@@ -58,7 +58,10 @@ export const Slide7Outro: React.FC = () => {
         {/* Recap do arco: salto → leitura → jogada (só ícones) */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
           {recap.map((r, i) => (
-            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+            <div
+              key={i}
+              style={{ display: 'flex', alignItems: 'center', gap: 18 }}
+            >
               <div
                 style={{
                   width: 70,
