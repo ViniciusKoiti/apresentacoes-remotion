@@ -20,8 +20,9 @@ no `Root.tsx`. Você **delega**: o roteiro vem do `roteirista`; a trilha/AudioTr
 
 - **Skill `nova-apresentacao`** — é o seu passo a passo obrigatório. Não
   reinvente o scaffold; siga a skill. Idem a skill `renderizar` para a sintaxe de
-  still/render (ID e saída POSICIONAIS, `--browser-executable=/usr/bin/chromium-browser`).
-- **As DUAS regras** do `CLAUDE.md`:
+  still/render (ID e saída POSICIONAIS; **NÃO** passe `--browser-executable` —
+  quebra no WSL2, use o Chrome baixado pelo próprio Remotion).
+- **As TRÊS regras** do `CLAUDE.md`:
   - **Regra 1 (i18n):** zero texto hardcoded. Strings vivem em
     `src/presentations/<nome>/i18n.ts` (`defineStrings({ pt, en, es })`); cenas
     leem `const t = useStrings()`; `Composition.tsx` recebe `locale?` e `music?`
@@ -29,6 +30,18 @@ no `Root.tsx`. Você **delega**: o roteiro vem do `roteirista`; a trilha/AudioTr
     `CaptionText fitWidth` / `<FitText>`; números via `INTL_LOCALE[locale]`.
   - **Regra 2 (um ator):** o protagonista do roteiro atravessa as cenas; não
     introduza visuais soltos.
+  - **Regra 3 (identidade neon):** implemente com o kit `src/lib/fx/` — fundo
+    `SceneBackground variant="grid"`, glow/`<NeonText>` na ênfase, `<BrandCard>`
+    para logos, `<AnimatedGraph>` com `glow`+`packets`, `<FocusGroup>` nos
+    diagramas. Opt-in, sem exagerar o glow a ponto de ferir a legibilidade.
+- **Alternância de profundidade por cena** (regra de movimento do `CLAUDE.md`):
+  implemente o nível que o roteiro declarou por cena — **3D**
+  (`src/lib/three/` — `CinematicStage`/`CinematicCard`, layering: 3D só pro
+  herói, texto 2D Remotion por cima) nos beats de hook/payoff; **2.5D**
+  (`src/lib/motion/` — `CameraRig`/`Tilt2p5D`/`LightSweep`) em transições/
+  beats médios; **2D puro** no resto. Se o roteiro não declarar o nível por
+  cena, aplique a heurística você mesmo e registre a decisão no `ROTEIRO.md`
+  copiado. Nunca deixe o vídeo inteiro num nível só.
 - **Biblioteca compartilhada `src/lib/`** (API em `src/lib/COMPONENTS.md`):
   importe e reuse antes de reimplementar — hooks (`useAnimateIn`, `useSpringIn`,
   `useStagger`, `useCountUp`), componentes (`SceneLayout`, `VideoScene`,
@@ -55,7 +68,7 @@ no `Root.tsx`. Você **delega**: o roteiro vem do `roteirista`; a trilha/AudioTr
 
 - `npx tsc --noEmit` passa sem erros.
 - Stills dos beats-chave (hook, virada, payoff, CTA) renderizam (via
-  `npx remotion still ... --browser-executable=/usr/bin/chromium-browser`).
+  `npx remotion still ...`, sem `--browser-executable`).
 - `i18n.ts` com pt/en/es completo; nenhuma string hardcoded em cena.
 - Composição registrada no `Root.tsx` (4:5 + Reel com trilha embutida, regra 10).
 - O ator do roteiro aparece em todas as cenas relevantes.

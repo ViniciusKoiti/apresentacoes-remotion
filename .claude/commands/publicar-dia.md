@@ -24,7 +24,7 @@ na ordem correta. Cada elo depende do anterior — passe o resultado adiante.
 5. **Áudio** — agent `sonoplasta`: monte o `AudioTrack` de duas faixas
    sincronizado por RMS. Ele DEVE pedir ao humano para ouvir/escolher candidatas.
 
-6. **QA editorial** — agent `revisor-editorial`: valide a peça contra as 2 regras
+6. **QA editorial** — agent `revisor-editorial`: valide a peça contra as 3 regras
    obrigatórias e as diretrizes de conteúdo do `CLAUDE.md`. Liste o que falhou.
 
 7. **Peças irmãs (em paralelo)** — só depois do roteiro aprovado, dispare juntos:

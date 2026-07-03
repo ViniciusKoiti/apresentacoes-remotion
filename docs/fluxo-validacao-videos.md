@@ -78,6 +78,7 @@ Dimensões adotadas (namespaced `dimensão:valor`):
 | `i18n:` | `i18n` · `pt-only` | `i18n` → sem hardcode + Fase 2 renderiza EN p/ overflow; `pt-only` → pula o gate de tradução |
 | `serie:` | `copa` · `cli-ia` · `banco-por-dentro` | rastreabilidade + ângulo deslocado do par |
 | `par:` | `video-irmao` · `carrossel-irmao` | "duas peças, um conceito" → checa o ângulo NOVO da irmã |
+| `funil:` | `topo` · `meio` · `fundo` | **informacional** — não liga nenhum check de rubric. `topo` = conceito único/hook forte/alcance amplo (a maioria dos Reels hoje); `meio` = aprofunda e constrói confiança (ex.: carrossel-PDF, ângulo deslocado do Reel irmão); `fundo` = alta intenção pra quem já segue (ex.: o "coração" do carrossel, conteúdo mais denso/tutorial). Serve pra rastrear o mix de produção do canal ao longo do tempo. |
 
 > **Áudio NÃO é tag.** O modo (duas-faixas × faixa-única) é **detectado do código**
 > (o validador lê `AudioTrack.tsx`: importa dois arquivos? tem `startFrom`?). Só

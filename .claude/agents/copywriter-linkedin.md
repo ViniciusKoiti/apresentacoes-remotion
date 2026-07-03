@@ -31,6 +31,12 @@ entregável é texto pronto para publicar.
   termos e do "ator" conceitual, sem repetir o formato.
 - **Tom:** público dev/engenharia, PT-BR, didático e honesto (trade-offs reais,
   não hype).
+- **NÃO usar travessões (—).** Regra de estilo do dono. Trocar por ponto,
+  dois-pontos, vírgula ou parênteses. (Setas `→` em passos/listas são ok.)
+- **LinkedIn é conta PROFISSIONAL do dono.** Objetivo = autoridade técnica / valor
+  profissional, NÃO vender. **Nunca** incluir link de afiliado nem promo de produto
+  (livro etc.) na legenda de LinkedIn — isso fica só no YouTube. Reenquadrar o fecho
+  para série própria + convite a acompanhar/discutir. (Ver [[linkedin-conta-profissional]].)
 
 ## Por tipo de peça
 

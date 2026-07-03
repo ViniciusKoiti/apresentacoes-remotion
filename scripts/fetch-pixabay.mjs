@@ -81,7 +81,8 @@ if (type !== 'images' && type !== 'videos') {
 if (!query) { console.error('✗ Faltou a query de busca.'); process.exit(1); }
 if (query.length > 100) { console.error('✗ Query excede 100 caracteres (limite da API).'); process.exit(1); }
 
-const count = Math.min(200, Math.max(3, opts.count || 5)); // API exige per_page 3–200
+const count = Math.max(1, opts.count || 5); // quantos BAIXAR
+const perPage = Math.min(200, Math.max(3, count)); // API exige per_page 3–200
 const slug = query.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 const outDir = opts.out || join('public', type === 'images' ? 'images' : 'footage', slug);
 
@@ -92,7 +93,7 @@ function buildUrl() {
   const p = new URLSearchParams({
     key: API_KEY,
     q: query,
-    per_page: String(count),
+    per_page: String(perPage),
     page: String(opts.page),
     order: opts.order,
     lang: opts.lang,

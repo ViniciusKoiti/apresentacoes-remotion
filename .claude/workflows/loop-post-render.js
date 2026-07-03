@@ -137,14 +137,14 @@ while (iter < MAX_ITER) {
   // ── Render (deliverable; já aprovado pelo humano antes deste workflow) ──────
   phase('Render')
   await agent(
-    `Renderize a composição ${compId} (slug ${slug}) usando a sintaxe POSICIONAL correta (ID e saída como argumentos posicionais) e \`--browser-executable=/usr/bin/chromium-browser\` — siga a skill renderizar / scripts/render-i18n.sh / render-carousel.sh conforme o formato. Idiomas: ${locales.join(' ')}. Reporte os caminhos de saída.`,
+    `Renderize a composição ${compId} (slug ${slug}) usando a sintaxe POSICIONAL correta (ID e saída como argumentos posicionais), SEM \`--browser-executable\` — siga a skill renderizar / scripts/render-i18n.sh / render-carousel.sh conforme o formato. Idiomas: ${locales.join(' ')}. Reporte os caminhos de saída.`,
     { agentType: 'general-purpose', phase: 'Render' }
   )
 
   // ── Captura de stills de QA (barata) p/ os juízes lerem por visão ───────────
   phase('QA')
   await agent(
-    `Capture os stills de QA da composição ${compId} em ${stillsDir} usando 'npx remotion still' (sintaxe posicional + --browser-executable=/usr/bin/chromium-browser) nos frames-chave: 0 (hook), 45 (~1,5s, gate de distribuição), o frame da virada/drop e o do CTA (veja o mapa de cenas no CLAUDE.md). Se a peça for estrutura:loop, capture TAMBÉM o último frame (durationInFrames-1). Se i18n:i18n, recapture o frame 45 com --props='{"locale":"en"}'. Apenas capture e liste os caminhos — não avalie.`,
+    `Capture os stills de QA da composição ${compId} em ${stillsDir} usando 'npx remotion still' (sintaxe posicional, SEM --browser-executable) nos frames-chave: 0 (hook), 45 (~1,5s, gate de distribuição), o frame da virada/drop e o do CTA (veja o mapa de cenas no CLAUDE.md). Se a peça for estrutura:loop, capture TAMBÉM o último frame (durationInFrames-1). Se i18n:i18n, recapture o frame 45 com --props='{"locale":"en"}'. Apenas capture e liste os caminhos — não avalie.`,
     { agentType: 'general-purpose', phase: 'QA' }
   )
 

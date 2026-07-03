@@ -18,8 +18,7 @@ Anote: `formato:` (reel/feed × carrossel), se tem `estrutura:loop`, e se é
 - **Vídeo (`formato:reel`/`feed`):** stills nos beats com a sintaxe POSICIONAL
   (trava do seletor interativo):
   ```bash
-  npx remotion still src/index.ts $1 out/_qa/$2/f<NNN>.png \
-    --frame=<N> --browser-executable=/usr/bin/chromium-browser
+  npx remotion still src/index.ts $1 out/_qa/$2/f<NNN>.png --frame=<N>
   ```
   Frames: **0** (hook), **45** (~1,5s, o gate da distribuição), **<virada>**,
   **<cta>**. Se `estrutura:loop`, capture **também o último frame**

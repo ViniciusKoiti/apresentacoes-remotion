@@ -21,12 +21,10 @@ npm run render   # Render completo (sem especificar composição → renderiza a
 # Render de uma composição específica — o ID e a saída são POSICIONAIS.
 # (NÃO use --composition=… : o Remotion ignora e cai no seletor interativo,
 #  travando o render. Mesma regra do `remotion still`.)
-npx remotion render src/index.ts CapDatabaseChoiceVideo out/cap-database-choice.mp4 \
-  --browser-executable=/usr/bin/chromium-browser
+npx remotion render src/index.ts CapDatabaseChoiceVideo out/cap-database-choice.mp4
 
 # Render da variante Reels/Stories (9:16) — sufixo "Reel" no id
-npx remotion render src/index.ts VectorDbPerformanceVideoReel out/vector-db-performance-reel.mp4 \
-  --browser-executable=/usr/bin/chromium-browser
+npx remotion render src/index.ts VectorDbPerformanceVideoReel out/vector-db-performance-reel.mp4
 
 # Verificar tipos TypeScript (sem emitir arquivos)
 npx tsc --noEmit
@@ -43,10 +41,14 @@ npm run check        # typecheck + lint + format:check (tudo de uma vez)
 > engenheiro-remotion → check → sonoplasta → revisor + peças irmãs) para um dia
 > do plano de conteúdo, parando antes do render.
 
-> **Importante:** o `npm run render` (sem args) embute `--browser-executable`, mas
-> para uma composição específica chame `npx remotion render` direto, passando
-> **ID e saída como argumentos posicionais** + o `--browser-executable`.
-> O Chrome Headless Shell baixado pelo Remotion não funciona neste ambiente (WSL2 — falta `libnspr4.so`).
+> **Importante:** NÃO passe `--browser-executable` — nem em `npm run render`,
+> nem em chamadas diretas de `npx remotion render`/`remotion still`. O
+> `/usr/bin/chromium-browser` deste ambiente é um wrapper **snap**, que falha no
+> WSL2 (erro de mount namespace do snapd). Use sempre o Chrome baixado pelo
+> próprio Remotion (`node_modules/.remotion/chrome-headless-shell`), que
+> funciona neste ambiente desde que as libs de sistema estejam instaladas
+> (`libnss3 libnspr4 libgbm1 libasound2t64` — em Ubuntu novo é `libasound2t64`,
+> não `libasound2`).
 
 ## Estrutura do projeto
 
@@ -69,12 +71,23 @@ public/
       main.mp3              ← trilha única confirmada — OU:
       tension.mp3           ← faixa da fase do problema (padrão duas-faixas)
       drop.mp3              ← faixa da virada/solução (padrão duas-faixas)
+  footage/, images/         ← b-roll/fotos Pixabay (gitignored — ver abaixo)
+  voice/                    ← narração TTS (gitignored — ver abaixo)
 out/                        ← MP4s renderizados (não versionar)
 ```
 
 Assets em `public/` são referenciados com `staticFile('sfx/whoosh.mp3')` dentro de `<Audio src={...} />`.
 
 Candidatos de música ficam em `music/<nome>/candidates/` durante avaliação — remover após escolher a trilha final.
+
+`public/footage/`, `public/images/` e `public/voice/` são **gitignored** (cache
+local, não versionado — `footage/` sozinho já passa de 250MB). Apresentações
+que os referenciam via `staticFile()` (ex.: `akita-perfil`, `unit-water-ai`) só
+renderizam depois de regenerar esses assets num clone novo:
+`npm run pixabay -- images "<query>" --count N` / `npm run pixabay -- videos "<query>" --count N`
+(o script baixa os arquivos **e** grava o `CREDITS.md` de atribuição junto,
+dentro de `public/images|footage/<slug>/`). Narração em `voice/` é gerada via
+KittenTTS local (ver "Formato longo (narrado)").
 
 ## Biblioteca compartilhada — `src/lib/`
 
@@ -109,6 +122,34 @@ API completa em [`src/lib/COMPONENTS.md`](src/lib/COMPONENTS.md).
 | `<NeonText text emphasisAt emphasisColor>` | Destaque grande/luminoso que acende e troca de cor na ênfase (look neon) |
 | `<BrandCard logo name color>` | Logo como protagonista (via `react-icons/si`) em card neon flutuante |
 | `<FocusGroup>` + `<Focusable id>` | Foco dirigido: esmaece tudo menos o bloco em foco + contorno brilhante |
+| `<MemoryStrip mode cells>` | "Prateleira da memória": fita de células (array contíguo × lista com setas-ponteiro) |
+| `<CinematicStage>` + `<CinematicCard>` | Herói 3D cinematográfico (Three.js) — material metálico/vidro, valor na face |
+
+> **Kit cinematográfico 3D (`src/lib/three/`) — acabamento "render de produto".**
+> Herói 3D via Three.js (`@remotion/three`) — materiais `copper`/`gold`/
+> `darkChrome`/`glass`, ambiente que vira reflexo (presets `neon`/`studio`/`warm`),
+> push-in de câmera e valor na face (o "dado"). **Opt-in e mais pesado que o 2D →
+> usar em beats de hook/payoff.** Princípio de layering: 3D só pro herói, texto
+> 2D Remotion POR CIMA. WebGL renderiza no headless (sem `--browser-executable`).
+> API em `COMPONENTS.md` (seção "Kit cinematográfico 3D"). Preview: `CinematicShowcase`.
+
+> **Kit movimento 2.5D (`src/lib/motion/`) — sensação de vídeo-propaganda em
+> PURO 2D.** `<CameraRig zoom driftX driftY>` (push-in lento + deriva
+> senoidal), `<ParallaxScene>`+`<ParallaxLayer depth>` (câmera compartilhada +
+> N camadas), `<Tilt2p5D delay fromDeg axis>` (entrada com rotação em
+> perspectiva que assenta reto) e `<LightSweep>` (glint varrendo). **Mais leve
+> que o 3D → usar em transições/revelações e em beats médios** (não precisa do
+> WebGL completo). API em `COMPONENTS.md`. Preview: composição `MotionDemo`.
+
+> **Alternância de profundidade entre cenas (regra de movimento).** Nenhum
+> vídeo novo fica 100% estático em 2D nem 100% em 3D — varie o nível de
+> profundidade por beat, seguindo a hierarquia de custo/impacto: **3D**
+> (`src/lib/three/`) só nos beats de maior impacto (hook e payoff); **2.5D**
+> (`src/lib/motion/`) em transições/revelações e beats médios (dá volume sem o
+> peso do WebGL); **2D puro** em beats secundários (trade-off, CTA). O
+> `roteirista` decide o nível por cena no roteiro (regra 3/notas para o
+> engenheiro); o `engenheiro-remotion` implementa. Referência: `BTreeIndexVideo`
+> (Reel D9, primeira peça a aplicar a alternância nas 3 camadas).
 
 > **Kit neon (`src/lib/fx/`) — identidade visual do canal.** Look "terminal
 > high-tech": fundo `SceneBackground variant="grid"`, glow (`neonText`/`neonBox`/
@@ -405,7 +446,9 @@ na tela muda.
 por idioma em `out/<locale>/<slug>.mp4`. Sem argumentos de idioma, renderiza os três.
 
 > **Não usar voz/TTS por idioma** enquanto o timing for travado na trilha: a
-> duração da narração muda por língua e desmonta o drop frame-locked.
+> duração da narração muda por língua e desmonta o drop frame-locked. Vale só
+> pro formato **curto** (Reels/Shorts) — ver "Formato longo (narrado)" abaixo
+> pra onde a narração entra.
 
 ## Áudio: reusar/transformar antes de gerar
 
@@ -421,6 +464,33 @@ npm run music:fx -- slowed public/music/<apr-A>/drop.mp3 public/music/<apr-B>/te
 ```
 
 Ordem de preferência: **reusar/transformar → royalty-free (Incompetech) → gerar por IA**.
+
+## Formato longo (narrado) — planejado
+
+**Ainda não implementado** — registro da decisão pra quando o formato for desenhado.
+Curto (Reels/Shorts) continua música-only, sem narração (regra acima). **Longo**
+é um formato/pipeline novo — vídeos com narração por voz — que nasce **em
+inglês**, via TTS local **KittenTTS** (github.com/KittenML/KittenTTS, ONNX,
+CPU-only, ~25-80MB). Requer `espeak-ng` como dependência de **sistema**
+(`sudo apt-get install espeak-ng`) — não entra no repo nem no venv sozinho (o
+`.so` embutido no pacote pip ignora `ESPEAK_DATA_PATH` na API legada que o
+`phonemizer` usa). Vozes escolhidas nos testes: `expr-voice-2-f` e
+`expr-voice-4-m` (amostras comparativas em `docs/tts-samples/`).
+
+**Requisito visual — Unit "falando":** em qualquer vídeo com som/narração, o
+ator `<Unit>` (`src/lib/components/Unit.tsx`, estados `pensando` · `procurando`
+· `achou` · `erro`) precisa parecer estar **falando** enquanto o áudio toca.
+A prop já existe: `speaking` sobrepõe uma boca-equalizador de 5 barras a
+qualquer `state` (padrão sintético sem áudio; `mouthLevels` [0..1 por frame]
+para dirigir pelo áudio real). O que AINDA FALTA é o sync automático: um
+`useMouthLevels(audioSrc)` que extraia o envelope RMS da narração TTS por frame
+e alimente `mouthLevels` — construir junto com o pipeline do formato longo.
+
+**Timing:** diferente do curto (áudio agnóstico de idioma, sync fixo por
+música/SFX), o longo precisa de **narração + timing dinâmico** — gerar o áudio
+TTS por frase/trecho, medir a duração real (varia por texto, ao contrário da
+trilha), e derivar os frames de cada `<Sequence>` (texto na tela + estado
+"falando" do Unit) a partir dessa duração, em vez de segundos fixos no roteiro.
 
 ## Geração de música por IA (Suno API)
 
@@ -453,71 +523,18 @@ RMS (ffmpeg) e montar o `AudioTrack` de duas faixas (ver diretrizes 8–9).
 
 ## Apresentações existentes
 
-### `CheckoutCapVideo`
+**Formatos legados** (anteriores às 3 regras obrigatórias — sem i18n e/ou sem
+identidade neon completa): catálogo detalhado movido para o `README.md` de
+cada apresentação, para não inflar este arquivo com apresentações que não
+seguem mais o padrão atual. Índice:
 
-- **Arquivo:** `src/presentations/checkout-cap/`
-- **Formato:** 1080×1350, 34s, 30fps
-- **Tema:** Teorema CAP aplicado a e-commerce — o que acontece num checkout quando a rede parte, e como bancos CP vs AP decidem de forma diferente
-- **Saída:** `out/checkout-cap.mp4`
-
-**Mapa de cenas:**
-
-| Cena | Frames | Tempo | Conteúdo |
-|------|--------|-------|----------|
-| 1 | 0–119 | 0–4s | Hook — o que acontece com o seu pedido quando a rede cai? |
-| 2 | 120–299 | 4–10s | Fluxo de checkout saudável — gateway→inventário→pagamento |
-| 3 | 300–479 | 10–16s | Partição de rede — nós divergem |
-| 4 | 480–659 | 16–22s | Decisão — recusar (CP) ou arriscar (AP)? |
-| 5 | 660–899 | 22–30s | Bancos reais — onde cada um se posiciona (Postgres, Cassandra, Redis…) |
-| 6 | 900–1019 | 30–34s | Conclusão / CTA |
-
-**Cores do tema:** mesmo tokens de `cap-database-choice` (`consistency` `#38bdf8` · `availability` `#fbbf24` · `partition` `#a78bfa`) mais `success` `#34d399` · `danger` `#f87171`
-
----
-
-### `DbInternalsVideo`
-
-- **Arquivo:** `src/presentations/db-internals/`
-- **Formato:** 1080×1350, 30s, 30fps
-- **Tema:** Internos de bancos de dados — propriedades ACID (A·C·I·D) uma por uma, por que existem e o que garantem
-- **Saída:** `out/db-internals.mp4`
-
-**Mapa de cenas:**
-
-| Cena | Frames | Tempo | Conteúdo |
-|------|--------|-------|----------|
-| 1 | 0–119 | 0–4s | Overview — ACID = 4 promessas |
-| 2 | 120–284 | 4–9.5s | Atomicidade — tudo ou nada |
-| 3 | 285–449 | 9.5–15s | Consistência — regras sempre válidas |
-| 4 | 450–614 | 15–20.5s | Isolamento — sem interferência entre transações |
-| 5 | 615–779 | 20.5–26s | Durabilidade — gravado para sempre |
-| 6 | 780–899 | 26–30s | Conclusão — ACID é confiança, não velocidade |
-
-**Cores do tema:** `btree` `#38bdf8` · `lsm` `#a78bfa` · `wal` `#34d399` · `memtable` `#fbbf24` · `sstable` `#818cf8`
-
----
-
-### `PgvectorVsMilvusVideo`
-
-- **Arquivo:** `src/presentations/pgvector-vs-milvus/`
-- **Formato:** 1080×1350, 30s, 30fps
-- **Tema:** pgvector vs Milvus — extensão embutida vs banco vetorial dedicado (arquitetura, consulta, escala, trade-off operacional)
-- **Saída:** `out/pgvector-vs-milvus.mp4`
-- **Áudio:** duas faixas (diretriz 8), geradas por IA (Suno). `tension.mp3` cobre frames 0–449 (fase do problema) e corta para `drop.mp3` no **frame 450** (`startFrom=15` — downbeat medido por RMS em 0.50s). Riser 430–450 + `network-break` no 450 (o nó "racha"). SFX: pops nos cards/shards, whooshes nos pushes do `SceneSlide`, click no CTA. Variante Reel renderiza com `music={false}`.
-- **Narrativa (redesenho Trilha A):** protagonista é o **dataset crescente** — `1.000.000 vetores` num nó Postgres suando (hook invertido, p99 escalando ao vermelho), que salta `1.000.000 → 1.000.000.000` na virada (cena 4 = drop), estourando o nó único → cluster de shards do Milvus. Hook invertido + payoff concentrado num beat + fusão trade-off/conclusão em payoff + CTA, seguindo as diretrizes.
-
-**Mapa de cenas:**
-
-| Cena | Frames | Tempo | Conteúdo |
-|------|--------|-------|----------|
-| 1 | 0–119 | 0–4s | Hook invertido — 1 nó Postgres com 1M vetores, p99 escalando → "extensão ou dedicado?" |
-| 2 | 120–299 | 4–10s | Arquitetura — app→PG único vs cluster (proxy/query/data/index) |
-| 3 | 300–449 | 10–15s | Consulta — SQL com `<=>` e JOIN vs `client.search()` com filtro escalar |
-| 4 | 450–629 | 15–21s | **Virada/drop** — payoff `~~1.000.000~~ → 1.000.000.000`; vertical (1 nó) vs horizontal (shards) |
-| 5 | 630–779 | 21–26s | Payoff do trade-off — simplicidade que você já opera vs escala dedicada (ToolCards) |
-| 6 | 780–899 | 26–30s | CTA — "Comece no pgvector ou já vai de dedicado?" + fade pro loop |
-
-**Cores do tema:** `pg` `#38bdf8` · `milvus` `#a78bfa` · `success` `#34d399` · `danger` `#f87171` · `warn` `#fbbf24`
+| Composição | Formato | Tema | Detalhes |
+|---|---|---|---|
+| `CheckoutCapVideo` | 1080×1350, 34s | Teorema CAP em checkout de e-commerce | [`src/presentations/checkout-cap/README.md`](src/presentations/checkout-cap/README.md) |
+| `DbInternalsVideo` | 1080×1350, 30s | ACID (A·C·I·D) explicado | [`src/presentations/db-internals/README.md`](src/presentations/db-internals/README.md) |
+| `PgvectorVsMilvusVideo` | 1080×1350, 30s | pgvector vs Milvus, escala 1M→1B vetores | [`src/presentations/pgvector-vs-milvus/README.md`](src/presentations/pgvector-vs-milvus/README.md) |
+| `CapDatabaseChoiceVideo` | 1080×1350, 30s | Teorema CAP — escolha de banco | [`src/presentations/cap-database-choice/README.md`](src/presentations/cap-database-choice/README.md) |
+| `AlgoritmoGeneticoVideo` | 1080×1350, 30s | Algoritmo genético vs força bruta | [`src/presentations/algoritmo-genetico/README.md`](src/presentations/algoritmo-genetico/README.md) |
 
 ### `VectorDbPerformanceVideo`
 
@@ -541,69 +558,6 @@ RMS (ffmpeg) e montar o `AudioTrack` de duas faixas (ver diretrizes 8–9).
 | 6 | 750–809 | 25–27s | CTA — "Postgres ou banco dedicado? Comenta aí 👇" + fade pro loop |
 
 **Cores do tema:** `query` `#38bdf8` · `vector` `#a78bfa` · `fast` `#34d399` · `slow` `#f87171` · `recall` `#fbbf24`
-
-### `CapDatabaseChoiceVideo`
-
-- **Arquivo:** `src/presentations/cap-database-choice/`
-- **Formato:** 1080×1350, 30s, 30fps
-- **Tema:** Teorema CAP — escolha de banco de dados como decisão arquitetural
-- **Saída:** `out/cap-database-choice.mp4`
-
-**Estrutura interna:**
-
-```
-cap-database-choice/
-  Composition.tsx     ← 6 Sequences (ver mapa abaixo)
-  theme.ts            ← cores e tokens
-  databaseIcons.ts    ← PostgreSQL, MongoDB, Redis, MySQL, Cassandra (fallback C*)
-  components/         ← visuais reutilizáveis da apresentação
-  scenes/             ← Scene1Intro … Scene6Cap
-```
-
-**Mapa de cenas:**
-
-| Cena | Frames | Tempo | Conteúdo |
-|------|--------|-------|----------|
-| 1 | 0–119 | 0–4s | Cards dos bancos — "não é escolher o mais popular" |
-| 2 | 120–239 | 4–8s | Nós de rede — "é sobre como o sistema falha" |
-| 3 | 240–389 | 8–13s | Replicação saudável — `pedido.status = "PAGO"` |
-| 4 | 390–539 | 13–18s | Partição de rede — dados divergem |
-| 5 | 540–749 | 18–25s | Trade-off: Consistência vs Disponibilidade |
-| 6 | 750–899 | 25–30s | Triângulo CAP — conclusão arquitetural |
-
-**Cores do tema:**
-
-| Token | Hex | Uso |
-|-------|-----|-----|
-| `bg` | `#111318` | fundo |
-| `card` | `#1b1f2a` | cards |
-| `textPrimary` | `#f5f7fa` | texto principal |
-| `textSecondary` | `#aab2c0` | texto secundário |
-| `consistency` | `#38bdf8` | azul/ciano — Consistência |
-| `availability` | `#fbbf24` | amarelo/âmbar — Disponibilidade |
-| `partition` | `#a78bfa` | roxo — Partição |
-
-### `AlgoritmoGeneticoVideo`
-
-- **Arquivo:** `src/presentations/algoritmo-genetico/`
-- **Formato:** 1080×1350, 30s, 30fps
-- **Tema:** Algoritmo genético — evoluir soluções (seleção → crossover → mutação) em vez de testar todas por força bruta
-- **Saída:** `out/algoritmo-genetico.mp4`
-- **Áudio:** sem trilha por enquanto (sem `AudioTrack`)
-- **Narrativa:** metáfora visual **gene verde = correto**. O protagonista é o cromossomo (`<Chromosome>`): a combinação-alvo toda verde aparece no hook, a população começa colorida (errada), a seleção destaca a elite verde, o crossover gera um filho mais verde e a convergência fecha tudo verde. Exercita os kits novos `genetic` (`Chromosome`/`Population`) e `charts` (`BarChart`).
-
-**Mapa de cenas:**
-
-| Cena | Frames | Tempo | Conteúdo |
-|------|--------|-------|----------|
-| 1 | 0–119 | 0–4s | Hook — força bruta explode (`8×10³⁸`) → combinação-alvo (toda verde) |
-| 2 | 120–284 | 4–9.5s | População inicial — `<Population>` com fitness baixo/variado |
-| 3 | 285–434 | 9.5–14.5s | Seleção — `highlightTop={2}` (glow de elite) + resto esmaecido |
-| 4 | 435–614 | 14.5–20.5s | Crossover — Pai A + Pai B → Filho com gene mutado (↺) |
-| 5 | 615–794 | 20.5–26.5s | Convergência — `<BarChart>` fitness G1→G20 + alvo resolvido (payoff `20 gerações, não 8×10³⁸`) |
-| 6 | 795–899 | 26.5–30s | CTA — "Algoritmo genético ou força bruta?" + fade pro loop |
-
-**Cores do tema:** `correct`/`elite` `#34d399` (verde — gene certo) · `geneRed` `#f87171` · `geneAmber` `#fbbf24` · `geneBlue` `#38bdf8` · `genePurple` `#a78bfa`
 
 ---
 
@@ -811,6 +765,190 @@ npm run render:carousel -- DynamicPricingCarousel carrossel-dynamic-pricing 7 pt
 | 5 | Guardrails — piso/teto, passo máximo por intervalo, rate-limit; sem clamp o preço dispara (vira lucro do cambista) |
 | 6 | **Coração** — a arquitetura ponta a ponta (`<AnimatedGraph>`): sinais → feature store (TTL) → pricing service (cacheado) → preço servido → **lock de preço no checkout com TTL** (gancho com `TicketSalesVideo`) |
 | 7 | Fecho — pergunta técnica de 2 lados ("regra de preço fixa ou motor adaptativo?") + recap do pipeline; hashtags na legenda |
+
+---
+
+### `CompressionRleHuffmanVideo`
+
+- **Arquivo:** `src/presentations/compression-rle-huffman/`
+- **Formato:** 1080×1350, 30s, 30fps (variante `CompressionRleHuffmanVideoReel` 9:16, locale-aware)
+- **Tema:** compressão de dados sem perda — **Run-Length Encoding × Huffman Coding**. Enquadramento "intuição visual + por que dá esse resultado": os dois mecanismos rodam **lado a lado, na mesma cena** (RLE colapsa corridas · Huffman monta a árvore de frequências), com o `<BarChart>` resolvendo **por que** cada um chega no seu tamanho.
+- **Saídas:** `out/<locale>/compression-rle-huffman.mp4` (4:5) + `out/<locale>/compression-rle-huffman-reel.mp4` (9:16)
+- **i18n:** PT/EN/ES (`i18n.ts` `defineStrings`). Termos crus fora do dicionário: `RLE`, `Huffman`, `AAAAA BBB CC`, `5A 3B 2C`, `5A`, símbolos `A`/`B`/`C`; bits via `INTL_LOCALE`. Render: `npm run render:i18n -- CompressionRleHuffmanVideo compression-rle-huffman` e `... CompressionRleHuffmanVideoReel compression-rle-huffman-reel`.
+- **Ator único:** a MESMA mensagem **`AAAAA BBB CC`** (`components/MessageBar.tsx`) — nasce como barra vermelha "gorda" (cada char = 1 byte), se divide nas duas colunas da cena de comparação e reaparece medida no `<BarChart>` (**80/48/15 bits** — só os 10 símbolos contam; os 2 espaços são `·` decorativos, fora da conta).
+- **Números (validados na Fase 2, consistentes):** Original **80** (10 símbolos × 8 bits) · RLE **48** (3 corridas × 16 bits: contagem+símbolo) · Huffman **15** (payload real: A=0/B=10/C=11, freq 5/3/2 → 5·1+3·2+2·2). Não usar 96/38 (inconsistentes — 96 contava os espaços que o RLE descarta; 38 não era derivável dos códigos).
+- **Estrutura (3 cenas):** a comparação é **uma cena única** — decisão do dono: RLE e Huffman processam a mesma mensagem **em paralelo, lado a lado** (não em cenas sequenciais), com o payoff (`<BarChart>`) embutido na mesma tela. Cena de comparação principal em `scenes/Scene2Compare.tsx`.
+- **Áudio:** **Path A** — par reusado do `vector-db-performance` (`tension.mp3` "Cipher" + `drop.mp3` "Voxel Revolution", Kevin MacLeod / Incompetech, **CC-BY 4.0 — creditar na legenda**). **Corte seco + drop no frame 120** (hook→comparação, `startFrom=0`, downbeat em 0.03s ≥80% do pico). Riser 100–120; SFX: `network-break` @120, pops dos merges do RLE (~190/230/270), ticks das fusões da árvore (~300/370), pops do count-up do `<BarChart>` (~606/622/638), click no CTA. **Sem whooshes internos** (a comparação é cena única). `AudioTrack` gated por `music`, ligado por padrão (inclusive Reel — regra 10).
+
+**Mapa de cenas:**
+
+| Cena | Frames | Tempo | Conteúdo |
+|------|--------|-------|----------|
+| 1 | 0–119 | 0–4s | Hook — `MessageBar` vermelha cheia `AAAAA BBB CC`, cada char = 1 byte (`96 bits`) → "encolher sem perder nada, por dois caminhos" |
+| 2 | 120–779 | 4–26s | **(corte seco + drop @120) Comparação lado a lado** — a mensagem se divide em duas colunas em paralelo: **RLE** (ciano) colapsa em `5A 3B 2C` → 48 bits · **Huffman** (roxo) monta a árvore (`<AnimatedGraph>`, `A=0`/`B=10`/`C=11`) → 15 bits; embaixo o `<BarChart>` Original 80 × RLE 48 × Huffman 15 + **causa** por coluna (`AAAAA → 5A` "corrida colapsada"; `A → 0` "mais frequente → menor código") |
+| 3 | 780–899 | 26–30s | CTA — `<NeonText>` "RLE ou Huffman?" + fade pro loop |
+
+**Cores do tema:** `full` `#f87171` (barra gorda/dor) · `run` `#38bdf8` (ciano — RLE/corridas) · `tree` `#a78bfa` (roxo — Huffman/árvore) · `win` `#34d399` (verde — payoff) · `accent` `#fbbf24` (âmbar — símbolo/contagem)
+
+---
+
+### `EntendendoBuscaBinariaVideo`
+
+- **Arquivo:** `src/presentations/entendendo-busca-binaria/`
+- **Formato:** **1080×1920 (9:16 nativo — Short de YouTube)**, 19s, 30fps
+- **Série:** Cap 1 de "Entendendo Algoritmos" (canal YouTube novo, afiliado do
+  livro). Plano da temporada: `docs/serie-entendendo-algoritmos.md`. Primeira
+  peça da série e primeira a usar o ator `root` (`<Unit>`).
+- **Tema:** busca binária + Big O — achar 1 nome em 1 bilhão. Força bruta O(n)
+  (conferir 1 por 1) × busca binária O(log n) (cortar a metade a cada passo).
+- **Saídas:** `out/<locale>/entendendo-cap01-busca-binaria.mp4` (PT/EN/ES)
+- **i18n:** PT/EN/ES (`i18n.ts` `defineStrings`). Termos crus fora do dicionário:
+  `O(n)`, `O(log n)`, `n`. Números via `INTL_LOCALE`. O alvo `MAYA` é o mesmo nos
+  três (nome próprio). Render: `npm run render:i18n -- EntendendoBuscaBinariaVideo entendendo-cap01-busca-binaria`.
+- **Ator único:** **`root`** (`<Unit>`, lib) — o robô-guia da série, que muda de
+  `state` por cena: `procurando` (hook, varrendo 1 bi) → `pensando` (cortando a
+  metade) → `achou` (verde ✓ no payoff e no CTA). Alvo-herói `MAYA` (âmbar)
+  atravessa as cenas.
+- **Componente novo:** `components/HalvingBar.tsx` — barra (lista ordenada) cuja
+  "janela" de busca pula pra metade com o alvo e encolhe (zoom) a cada corte;
+  mostra a FORMA do O(log n) sem escala numérica (anti-engano; a contagem vem nos
+  HUDs `passos↑`/`faltam↓`).
+- **Áudio:** tom calmo/educativo (sem esquema tensão→drop). Trilha ÚNICA reusada
+  da série "banco por dentro" (`storage-page/main.mp3` slowed) + SFX discretos
+  (whoosh nos cortes, pop a cada corte da busca, pop no payoff, click no CTA).
+  `AudioTrack` gated por `music`, ligado por padrão (regra 10). Como o Short é
+  nativo 9:16, **não há variante `Reel`** — a composição já é o Short.
+
+**Mapa de cenas:**
+
+| Cena | Frames | Tempo | Conteúdo |
+|------|--------|-------|----------|
+| 1 | 0–119 | 0–4s | Hook invertido — `root` procurando `MAYA` em 1 bilhão; contador linear vermelho subindo sem parar; "conferir de um em um? Leva uma vida." |
+| 2 | 120–329 | 4–11s | "Mas a lista está ORDENADA." `HalvingBar` dá zoom no alvo; HUDs `passos↑`/`faltam↓` (1bi→…) |
+| 3 | 330–479 | 11–16s | **Payoff** — `ComplexityChart` O(n) (vermelho) × O(log n) (verde) + `1.000.000.000 → 30 passos`; `root` acende verde |
+| 4 | 480–569 | 16–19s | CTA — "Busca binária ou força bruta?" + fade pro loop |
+
+**Cores do tema:** `space` `#38bdf8` (ciano — lista/espaço de busca) · `target` `#fbbf24` (âmbar — alvo `MAYA`) · `cut` `#a78bfa` (roxo — o corte/meio) · `slow` `#f87171` (vermelho — força bruta O(n)) · `fast` `#34d399` (verde — busca binária O(log n)/achou)
+
+#### Carrossel-PDF irmão — `EntendendoBuscaBinariaCarousel`
+
+Peça de **LinkedIn** (4:5, dirigida por `slide` 0–6 + `locale`), irmã do Short do
+Cap 1. **i18n compartilhado** com o vídeo (bloco `carousel` no mesmo `i18n.ts`, pt/en/es
+— sem fork). Ângulo **deslocado para engenharia** (slides técnicos): o vídeo dá a
+intuição (1 bi → 30 passos); o carrossel é o "por dentro + gotchas". Mesmo ator
+(`root`) e dado (a playlist, agora **ordenada** — gancho com o Cap 2). Slide 6 =
+**coração** (os bugs de implementação: `mid=lo+(hi−lo)/2`, precisa estar ordenado,
+bordas `<=`). Pergunta/hashtags vão na **legenda**, não no slide.
+
+```bash
+npm run render:carousel -- EntendendoBuscaBinariaCarousel carrossel-cap01-busca-binaria 7 pt en es
+# saída: out/<locale>/carrossel-cap01-busca-binaria/slide-N.png + .../carrossel-cap01-busca-binaria.pdf
+```
+
+| Slide | Conteúdo |
+|-------|----------|
+| 1 | Hook — achar 1 nome em 1 bilhão; um por um leva uma vida |
+| 2 | Tese — a lista está **ORDENADA** → não precisa olhar tudo |
+| 3 | Mecanismo — olhe o meio, descarte metade, repita (`lo`/`mid`/`hi`) |
+| 4 | Invariante — o alvo mora sempre entre `lo` e `hi` (por isso termina) |
+| 5 | A conta — `2³⁰ > 1 bi` → 30 passos = O(log n) |
+| 6 | **Coração** — gotchas de implementação (overflow, ordenado, bordas) |
+| 7 | Fecho — `1 bilhão → 30 passos`; "busca binária ou índice/hash?" (legenda) |
+
+---
+
+### `EntendendoSelectionSortVideo`
+
+- **Arquivo:** `src/presentations/entendendo-selection-sort/`
+- **Formato:** **1080×1920 (9:16 nativo — Short de YouTube)**, 19s, 30fps
+- **Série:** Cap 2 de "Entendendo Algoritmos" (`docs/serie-entendendo-algoritmos.md`).
+  Segunda peça da série; primeira a usar o **kit de movimento 2.5D** e o herói
+  `<MemoryStrip>`.
+- **Tema:** ordenação por seleção — varrer o array inteiro pra achar o menor, e
+  repetir → `O(n²)`. Recorte "só selection sort" (array×lista fica pro Short bônus).
+- **Saída:** `out/entendendo-cap02-selection-sort.mp4`
+- **Idioma:** **INGLÊS-only por enquanto** (decisão do dono) — strings em
+  `strings.ts` (não usa o kit i18n; migração futura pt/es é mecânica, como o
+  `output-vs-input`). Sem variante Reel (o Short já é 9:16 nativo).
+- **Ator único:** **`root`** (`<Unit>`, 2D), que muda de estado por cena
+  (`pensando` no hook → `procurando` varrendo → `achou` verde no menor/CTA). Herói:
+  o **array-playlist** `[320,540,110,700,230]` (`<MemoryStrip>`), o menor é `110`.
+- **Movimento:** kit 2.5D (`CameraRig`/`Tilt2p5D`/`LightSweep`) — push-in por cena
+  (via `rampFrames`), entrada em perspectiva e glint. Layering: herói no camera rig,
+  texto 2D nítido por cima.
+- **`root` fala (`<SpeechCard>`):** nas cenas Hook e CTA, `root` "fala" a linha do
+  beat num balão ancorado ao lado dele (cauda apontando pra cabeça) em vez de um
+  caption solto flutuando na tela — protótipo validado aqui e promovido pro kit
+  compartilhado (`src/lib/components/SpeechCard.tsx`), disponível pros próximos
+  capítulos da série.
+- **Áudio:** trilha ÚNICA reusada da série (`storage-page/main.mp3` slowed) + SFX
+  (whoosh nos cortes, pops na varredura, pop forte no menor@270, pop do payoff@432,
+  click no CTA). `AudioTrack` gated por `music`, ligado por padrão (regra 10).
+
+**Mapa de cenas:**
+
+| Cena | Frames | Tempo | Conteúdo |
+|------|--------|-------|----------|
+| 1 | 0–119 | 0–4s | Hook — `root` encara a playlist bagunçada; "sort by plays — where do you even start?" |
+| 2 | 120–359 | 4–12s | Mecânica — `root` varre o array (HUD `comparisons`↑), o menor `110` acende verde; "scan all → take the smallest … then do it again" |
+| 3 | 360–494 | 12–16.5s | **Payoff** — `O(n²)`: `5 songs → 10 checks` vs `1,000 → ~500,000` (estouro num beat) |
+| 4 | 495–569 | 16.5–19s | CTA — "Simple. But it scales badly. Know a faster sort?" + fade pro loop |
+
+**Cores do tema:** `array` `#38bdf8` (ciano — o array) · `scan` `#fbbf24` (âmbar — varredura/atual) · `done` `#34d399` (verde — menor/ordenado/achou) · `cost` `#f87171` (vermelho — O(n²)) · `accent` `#a78bfa` (roxo)
+
+#### Carrossel-PDF irmão — `EntendendoSelectionSortCarousel`
+
+Peça de **LinkedIn** (4:5, dirigida por prop `slide` 0–6), irmã do Short do Cap 2.
+**PT-BR only, sem i18n** (`locale` só existe no schema por compat. com
+`render-carousel.sh`, como o `OutputVsInputCarousel` — o Short é em inglês, mas o
+LinkedIn é PT-BR; strings do carrossel vivem em `carouselStrings.ts`, separadas do
+`strings.ts` em inglês do vídeo, sem fork/mistura de idioma). Mesmo ator (`root`)
+e dado (a playlist `[320,540,110,700,230]`, o menor `110`). Usa o **`<SpeechCard>`**
+no slide 1 (mesmo retrofit do Short). Ângulo **deslocado para engenharia** — slide 5
+= **coração** (os 3 gotchas técnicos: sem atalho pro melhor caso, `n-1` trocas,
+instabilidade). Pergunta/hashtags vão na **legenda** (`docs/carrosseis/cap02-selection-sort-linkedin.txt`), não no slide.
+
+```bash
+npm run render:carousel -- EntendendoSelectionSortCarousel carrossel-cap02-selection-sort 7 pt
+# saída: out/pt/carrossel-cap02-selection-sort/slide-N.png + out/pt/carrossel-cap02-selection-sort.pdf
+```
+
+| Slide | Conteúdo |
+|-------|----------|
+| 1 | Hook — `root` encara a playlist; fala "Por onde você começa?" via `<SpeechCard>` |
+| 2 | Tese — o sort mais ingênuo é o melhor professor de `O(n²)` |
+| 3 | Mecanismo — varre tudo, acha o menor (`110` acende verde), repete |
+| 4 | A conta que dói — `O(n²)`: `5→10` comparações vs `1.000→~500.000` |
+| 5 | **Coração** — 3 gotchas técnicos (melhor caso, trocas, estabilidade) |
+| 6 | Pergunta de 2 lados — reimplementar na mão vs `sort()` da lib |
+| 7 | Fecho — `O(log n)` (Cap 1) × `O(n²)` (Cap 2); gancho pro quicksort/mergesort |
+
+---
+
+### `BTreeIndexVideo`
+
+- **Arquivo:** `src/presentations/btree-index/` (roteiro versionado junto: `ROTEIRO.md`)
+- **Formato:** 1080×1350, **20s, 30fps (600 frames)** (variante `BTreeIndexVideoReel` 9:16, locale-aware). **v2 — cortado de 6 cenas/30s p/ 4 cenas/20s** (2026-07-03): o dono achou que a v1 diluía o foco tentando cobrir hook+mecanismo+Big-O+trade-off+CTA; v2 mantém só o mecanismo central. Cortes: hook+reframe fundidos numa cena; `ComplexityChart` fora do payoff; cena de trade-off do `INSERT` removida inteira.
+- **Série:** Dia 9 de "Banco por dentro" (Semana 2 — "como o dado é achado"). `funil:topo`. Entrega a promessa que o D5 (WAL) deixou no ar: *"como o banco ACHA esse dado tão rápido."* **Par:** carrossel-PDF irmão D11 reusa os stills destas cenas (`par:carrossel-irmao`).
+- **Tema:** como um **B-Tree** acha 1 linha em 1 milhão em **O(log n)** — sem índice é full scan O(n); com índice ordenado a busca desce raiz→interno→folha escolhendo um galho por nível (o espaço de busca despenca), e a folha aponta a linha (`ctid`, gancho com a página de 8 KB da Semana 1: cada salto ≈ 1 I/O).
+- **Saídas:** `out/<locale>/btree-index.mp4` (4:5) + `out/<locale>/btree-index-reel.mp4` (9:16)
+- **i18n:** PT/EN/ES (`i18n.ts` `defineStrings`, compartilhado com o carrossel D11 — sem fork). Termos crus fora do dicionário: `B-Tree`, `O(n)`, `O(log n)`, `ctid`, `id = 42` (`INSERT` saiu do vocabulário com a cena de trade-off). Único número por Intl: `1.000.000` (`1,000,000` em EN); o `3` é literal de contraste. Render: `npm run render:i18n -- BTreeIndexVideo btree-index` e `... BTreeIndexVideoReel btree-index-reel`.
+- **Ator único:** a chave `id = 42` (token âmbar, "sua busca") — parada enquanto o full scan vermelho a ignora e depois pousa na raiz ordenada (cena 1 fundida hook+reframe), desce raiz→interno→folha (protagonista do movimento), acende **verde ✓** na folha e aponta a linha (`ctid`). Aparece nas 4 cenas.
+- **Profundidade variada (movimento):** técnica de variedade visual alternando 2D × 2.5D × 3D — **3D** (`src/lib/three`) no hook+reframe e no payoff, **2.5D** (`src/lib/motion`) na descida, **2D puro** no CTA. Layering sempre 3D só pro herói + texto 2D por cima; WebGL roda no headless sem `--browser-executable`. Detalhamento por cena em `ROTEIRO.md`.
+- **Áudio:** duas faixas no padrão da série (`AudioTrack.tsx` **placeholder**, gated por `music`, ligado por padrão inclusive no Reel — regra 10). **CORTE SECO + drop no frame 150** (hook/reframe → descida na árvore; virada problema→solução). Riser 130–149; SFX: `network-break` @150, pops a cada salto da descida (~210/268/300), pop forte no leaf-found (~460), click no CTA (~520) — **sem whooshes internos** (v2 não usa `SceneSlide`, todos os cortes são secos). **Handoff pro `sonoplasta`:** produzir/reusar `public/music/btree-index/{tension,drop}.mp3` (reusar/transformar a sonoridade da série) e **RE-medir o downbeat por RMS pro novo corte @150** (ajustar `startFrom` — o `11` no placeholder é da v1 @210). Os arquivos de música ainda não existem — o render final só roda depois desse handoff.
+
+**Mapa de cenas (v2 — 4 cenas / 600 frames):**
+
+| Cena | Frames | Tempo | Profundidade | Conteúdo |
+|------|--------|-------|--------------|----------|
+| 1 | 0–149 | 0–5s | **3D** | Hook+Reframe (fundidos, crossfade interno sem corte) — full scan O(n) de 1.000.000 (contador vermelho + `FiX`) com `id = 42` parado (herói 3D dark chrome); o contador SOME e vira "mas o índice já está ORDENADO" (`NeonText`) + a **raiz** "10·30·60" revelada (`Tilt2p5D`+`LightSweep`) |
+| 2 | 150–389 | 5–13s | **2.5D** | **(corte seco + drop @150)** Descida — `<AnimatedGraph>` da árvore; a cada nível um galho (glow roxo + packets no caminho, irmãos dim); `CameraRig` push-in |
+| 3 | 390–509 | 13–17s | **3D** | **Payoff** — achou em 3 saltos (folha verde ✓, `ctid` → `8 KB`); só `NeonText 1.000.000 → 3` (âmbar→verde @~460), **sem `ComplexityChart`** |
+| 4 | 510–599 | 17–20s | **2D** | CTA — "Índice por precaução, ou só quando a query dói?" + fio condutor ("quando o B-Tree NÃO basta") + fade pro loop |
+
+**Cores do tema:** `hero` `#fbbf24` (âmbar — id = 42, a chave buscada) · `found` `#34d399` (verde — folha achada / O(log n)) · `scan` `#f87171` (vermelho — full scan O(n)) · `tree` `#38bdf8` (ciano — índice ordenado / raiz) · `path` `#a78bfa` (roxo — galho escolhido na descida) · `row` `#818cf8` (índigo — a linha apontada pelo ctid)
+
+---
 
 > **Gotcha de render (vale p/ TODA apresentação): nada de emoji colorido on-screen.**
 > No Chrome headless deste ambiente (WSL2) não há fonte de emoji colorido → emoji

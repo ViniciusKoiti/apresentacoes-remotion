@@ -1,0 +1,27 @@
+"Ordena essa playlist por número de plays." E você encara [320, 540, 110, 700, 230] sem saber por onde começar.
+
+O reflexo mais honesto que existe: procure o menor de todos. É exatamente isso que o Selection Sort faz. E é o algoritmo de ordenação mais ingênuo que dá pra escrever.
+
+No Cap 1 dessa série a gente viu busca binária cortar 1 bilhão em 30 passos (O(log n), lindo). Agora vou no outro extremo de propósito: o sort mais burro que existe. Porque é ele que ensina a enxergar O(n²) escondido no seu código.
+
+A mecânica é boba: varre o array inteiro pra achar o menor. Acha o 110, joga pra primeira posição. Agora ignora essa e varre o resto de novo pra achar o próximo menor. Repete até acabar. Cada elemento olha todos os outros.
+
+E aí mora a conta que dói. Com 5 músicas → 10 comparações. Parece nada. Mas com 1.000 músicas → ~500.000 comparações. Dobrar a lista não dobra o trabalho: quadruplica. Isso é O(n²) na prática, e é a mesma curva que aparece quando você faz um `.includes()` dentro de um loop sem perceber.
+
+A parte que interessa: por que estudar um algoritmo que você NUNCA vai usar em produção? Porque reconhecer O(n²) escondido vale mais que decorar o sort ótimo. Alguns detalhes que pegam gente boa:
+
+→ Selection sort faz O(n²) comparações SEMPRE, até com o array já ordenado. Não tem caminho rápido pro melhor caso (insertion sort e bubble sort com flag de parada têm; ele não).
+
+→ Em compensação, faz no máximo n-1 trocas. Quando ESCREVER é caro (memória flash, por exemplo) e ler é barato, poucas trocas às vezes compensam o custo em comparações.
+
+→ Ele não é estável por padrão: pode inverter a ordem relativa de elementos com o mesmo valor. Isso surpreende quando você ordena por um campo e esperava manter a ordem original dos empates.
+
+Saber a ideia é fácil. Perceber que aquele loop aninhado inocente é O(n²) antes da lista crescer é o que separa código que aguenta de código que trava em produção.
+
+Fica a pergunta com dois lados defensáveis: numa entrevista, você reimplementaria um sort na mão, ou iria direto no sort() da linguagem? Escrever na mão prova que você entende o mecanismo (e ninguém debuga o que não entende). Mas em produção reescrever sort é tiro no pé: a lib já é otimizada, testada e provavelmente O(n log n).
+
+Comenta aí qual é o teu default, e por quê.
+
+Faz parte da série "Entendendo Algoritmos", onde destrincho um clássico por vez nesse formato visual. Cap 1 foi busca binária, esse é o Cap 2, e vem quicksort/mergesort (O(n log n)) mais pra frente. Me acompanha que tem mais chegando.
+
+#algoritmos #selectionsort #bigo #estruturasdedados #ordenacao #programacao #engenhariadesoftware #cienciadacomputacao #devbr

@@ -30,10 +30,10 @@ escreve as peças de texto longo do LinkedIn (é do `copywriter-linkedin`).
   e os carrosséis-PDF do LinkedIn (D1, D8, D15, D22). **Reaproveite cenas
   existentes** quando o plano disser "slides da cena do DN" — não recrie visual.
 - **Exportar stills** com a sintaxe correta (skill `renderizar` / "Exportar slides"
-  do plano) — ID e saída POSICIONAIS, `--browser-executable=/usr/bin/chromium-browser`:
+  do plano) — ID e saída POSICIONAIS, sem `--browser-executable`:
   ```bash
   npx remotion still src/index.ts <Composicao> out/carrossel/slide-N.png \
-    --frame=<frame> --browser-executable=/usr/bin/chromium-browser
+    --frame=<frame>
   ```
   Escolha frames nos beats que se sustentam como quadro estático (legíveis sem
   movimento). Para IG, pense no formato nativo do post (4:5 / 1080×1350).

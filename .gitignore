@@ -17,6 +17,15 @@ docs/performance/snapshot-*.json
 # Candidatos de música em avaliação (remover após escolher a trilha final)
 public/music/**/candidates/
 
+# Assets royalty-free baixados sob demanda (Pixabay) — regenerar com
+# `npm run pixabay -- images "<query>" --count N` / `npm run pixabay -- videos ...`
+# (as queries usadas ficam registradas em CREDITS.md dentro de cada slug).
+public/footage/
+public/images/
+
+# Narração TTS gerada localmente (KittenTTS) — ver CLAUDE.md "Formato longo (narrado)".
+public/voice/
+
 # Variáveis de ambiente
 .env
 .env.*

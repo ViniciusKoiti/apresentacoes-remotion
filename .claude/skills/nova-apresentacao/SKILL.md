@@ -1,11 +1,11 @@
 ---
 name: nova-apresentacao
-description: Cria uma nova apresentação/vídeo Remotion neste repositório seguindo TODOS os padrões obrigatórios — multi-idioma (i18n) desde o início e um ator (protagonista visual único atravessando as cenas). Use quando o usuário pedir um vídeo/apresentação novo, ou para revisar um existente contra os padrões.
+description: Cria uma nova apresentação/vídeo Remotion neste repositório seguindo TODOS os padrões obrigatórios — multi-idioma (i18n) desde o início, um ator (protagonista visual único atravessando as cenas) e a identidade visual neon/terminal do canal. Use quando o usuário pedir um vídeo/apresentação novo, ou para revisar um existente contra os padrões.
 ---
 
 # Nova apresentação — padrão obrigatório do repositório
 
-Toda apresentação nova segue estas DUAS regras inegociáveis (ver também
+Toda apresentação nova segue estas TRÊS regras inegociáveis (ver também
 "Regras obrigatórias" no CLAUDE.md). Se uma cena precisar violar alguma,
 justifique no comentário da cena.
 
@@ -39,6 +39,17 @@ Ex.: a query `"tênis de corrida"` (vector-db); o dataset `1M→1B vetores`
 - protagoniza o payoff concentrado (um beat só).
 Cenas que não carregam o ator viram slides soltos — refaça.
 
+## Regra 3 — Identidade visual neon/terminal
+
+O canal tem uma cara fixa (diretriz 3 do CLAUDE.md). Toda apresentação nova
+liga conscientemente: fundo `SceneBackground variant="grid"`, destaques
+luminosos (`neonText`/`neonBox`/`neonStroke`), números/frases-chave em
+`<NeonText>` que trocam de cor na ênfase, logos como protagonistas em
+`<BrandCard>`, `<AnimatedGraph>` com arestas `glow`+`packets`, e foco dirigido
+(`<FocusGroup>`/`<Focusable>`) onde houver diagrama com partes a explicar.
+Componentes são opt-in — ligar sem exagerar o glow a ponto de ferir a
+legibilidade. Kit: `src/lib/fx/`. Referência: composição `NeonShowcase`.
+
 ## Passos
 
 1. **Defina o ator e o arco** (hook invertido → meio → payoff → CTA). Confirme
@@ -51,6 +62,10 @@ Cenas que não carregam o ator viram slides soltos — refaça.
    (dor no frame 0), 1 ideia por beat, payoff concentrado, sem conclusão
    redundante (última cena = CTA de 2 lados + fade pro loop). Transições com
    `SceneSlide` (push) — exceção: a virada problema→solução é corte seco + drop.
+   **Alternância de profundidade:** varie o nível por beat — 3D
+   (`src/lib/three/`) só no hook e no payoff, 2.5D (`src/lib/motion/`) em
+   transições/beats médios, 2D puro no resto. Nunca deixe o vídeo inteiro num
+   nível só.
 4. **Registre** em `src/Root.tsx` (composição 4:5 + variante `<id>Reel` dentro de
    `<ReelFrame contentWidth={meta.width} contentHeight={meta.height}>` — passe as
    dimensões pro fit sem distorção). **A variante Reel renderiza COM trilha**
@@ -58,7 +73,7 @@ Cenas que não carregam o ator viram slides soltos — refaça.
    **deprecado**. Só desligue se o dono pedir o Reel mudo explicitamente.
 5. **Áudio:** use a skill `gerar-musica` (duas faixas: tensão→drop na virada).
 6. **Valide:** `npx tsc --noEmit`, depois stills dos beats-chave
-   (`npx remotion still src/index.ts <Comp> out/_smoke/x.png --frame=N --browser-executable=/usr/bin/chromium-browser`).
+   (`npx remotion still src/index.ts <Comp> out/_smoke/x.png --frame=N`).
 7. **Render:** use a skill `renderizar`.
 8. **Documente** a apresentação no CLAUDE.md (mapa de cenas, ator, áudio, cores).
 9. **Peça irmã — carrossel-PDF (ativo primário do LinkedIn).** "Duas peças, um

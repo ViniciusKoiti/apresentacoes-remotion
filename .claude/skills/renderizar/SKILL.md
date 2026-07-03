@@ -9,27 +9,26 @@ description: Renderiza composições Remotion neste repositório com a sintaxe c
 
 NUNCA use `--composition=…` nem `--output=…`: o Remotion ignora, cai no seletor
 interativo e **trava esperando input** (já queimou horas de render aqui). O ID
-da composição e o caminho de saída são argumentos **posicionais**, e
-`--browser-executable` é obrigatório (o chrome-headless-shell do Remotion não
-roda neste WSL2 — falta `libnspr4.so`).
+da composição e o caminho de saída são argumentos **posicionais**. NÃO passe
+`--browser-executable` — o `/usr/bin/chromium-browser` deste ambiente é um
+wrapper snap que falha no WSL2; use sempre o Chrome baixado pelo próprio
+Remotion (`node_modules/.remotion/chrome-headless-shell`).
 
 ## Render de uma composição
 
 ```bash
-npx remotion render src/index.ts <CompId> out/<slug>.mp4 \
-  --browser-executable=/usr/bin/chromium-browser
+npx remotion render src/index.ts <CompId> out/<slug>.mp4
 ```
 
 Com idioma (apresentações multi-idioma):
 ```bash
 npx remotion render src/index.ts <CompId> out/en/<slug>.mp4 \
-  --props='{"locale":"en"}' --browser-executable=/usr/bin/chromium-browser
+  --props='{"locale":"en"}'
 ```
 
 Reel 9:16 (sufixo `Reel` no id — música entra pela biblioteca do Instagram):
 ```bash
-npx remotion render src/index.ts <CompId>Reel out/<slug>-reel.mp4 \
-  --browser-executable=/usr/bin/chromium-browser
+npx remotion render src/index.ts <CompId>Reel out/<slug>-reel.mp4
 ```
 
 ## Matriz multi-idioma (PT/EN/ES de uma vez)
@@ -48,5 +47,5 @@ Saída: `out/<locale>/<slug>.mp4`.
   Remotion usa `\r` — converta com `tr '\r' '\n'`). Se aparecer "Select
   composition", você usou `--composition=` por engano.
 - **Valide barato com stills** antes do render completo:
-  `npx remotion still src/index.ts <CompId> out/_smoke/x.png --frame=N --browser-executable=/usr/bin/chromium-browser`.
+  `npx remotion still src/index.ts <CompId> out/_smoke/x.png --frame=N`.
 - `out/` é gitignored — não versionar.
