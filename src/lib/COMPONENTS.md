@@ -4,37 +4,108 @@ Primitivos reutilizáveis entre apresentações. Importar sempre de `../../lib`.
 
 ## Hooks
 
-| Hook           | Assinatura                       | Retorna                                                             |
-| -------------- | -------------------------------- | ------------------------------------------------------------------- |
-| `useAnimateIn` | `(delay?, duration?, distance?)` | `{ opacity, translateY, style }`                                    |
-| `useSpringIn`  | `(delay?, config?)`              | `number 0→1` com física de mola                                     |
-| `useStagger`   | `(count, gap?, startDelay?)`     | `number[]` de delays em frames                                      |
-| `useCountUp`   | `(delay, duration, from, to)`    | `number` inteiro animado — contadores/HUDs sincronizados com a cena |
+| Hook            | Assinatura                                | Retorna                                                                                                                                    |
+| --------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `useAnimateIn`  | `(delay?, duration?, distance?, easing?)` | `{ opacity, translateY, style }` — easing default: ease-out cúbico (o seguro do guia)                                                      |
+| `useSpringIn`   | `(delay?, config?, durationInFrames?)`    | `number 0→1` com física de mola (duração default 40 frames)                                                                                |
+| `useStagger`    | `(count, gap?, startDelay?)`              | `number[]` de delays em frames                                                                                                             |
+| `useCountUp`    | `(delay, duration, from, to, easing?)`    | `number` inteiro animado — contadores/HUDs sincronizados com a cena                                                                        |
+| `useFadeToLoop` | `(fadeOutAt, duration?)`                  | `number 1→0` — fade pro fundo puro no fim da cena (loop invisível do Reel, diretriz 5). O `<CtaScene>` já embute; use em cena final custom |
 
 ## Componentes de cena
 
-| Componente                                             | Quando usar                                                                                                                                                                                               |
-| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<SceneLayout justify bg font>`                        | Container mínimo sem título — layout 100% custom                                                                                                                                                          |
-| `<VideoScene title sub>`                               | Layout com título animado fixo no topo                                                                                                                                                                    |
-| `<CaptionText text sub size>`                          | Texto animado (headline/title/body) em qualquer posição                                                                                                                                                   |
-| `<AnimatedCard delay accentColor>`                     | Card com spring entrance e radial glow                                                                                                                                                                    |
-| `<CodeBadge value color delay>`                        | Chip monospace para valores de dados                                                                                                                                                                      |
-| `<DatabaseCapCard db delay>`                           | Card de banco de dados com ícone e classificação CAP                                                                                                                                                      |
-| `<SequenceBuilder scenes fps>`                         | Monta `<Sequence>` automaticamente por duração em segundos                                                                                                                                                |
-| `<ReelFrame top bottom bg contentWidth contentHeight>` | Enquadra uma composição 4:5 na área segura de Reels/Stories (9:16) — escala preservando proporção (fit, sem stretch) e centraliza; passe `contentWidth/Height` (= `meta.width/height`) para o fit correto |
-| `<SceneSlide enter exitAt>`                            | Push horizontal entre cenas (entra da direita / sai pela esquerda) — casa com o whoosh (diretriz 7)                                                                                                       |
-| `<PayoffReveal oldValue newValue delay>`               | Beat de payoff `~~velho~~ → novo` (valor riscado → virada) num beat só (diretriz 3)                                                                                                                       |
-| `<CtaScene question cta>`                              | Cena final padrão: pergunta de dois lados + fade pro fundo pro loop do Reel (diretriz 5)                                                                                                                  |
-| `<StampMark mark at color>`                            | Carimbo ✓/✗ com snap-spring sobre o conteúdo (hook invertido, diretriz 1)                                                                                                                                 |
-| `<CodeBlock code highlight revealByLine>`              | Bloco de código mono com reveal por linha e highlight de token opcionais                                                                                                                                  |
+| Componente                                             | Quando usar                                                                                                                                                                                                 |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<SceneLayout justify bg font>`                        | Container mínimo sem título — layout 100% custom                                                                                                                                                            |
+| `<VideoScene title sub>`                               | Layout com título animado fixo no topo                                                                                                                                                                      |
+| `<CaptionText text sub size>`                          | Texto animado (headline/title/body) em qualquer posição                                                                                                                                                     |
+| `<AnimatedCard delay accentColor>`                     | Card com spring entrance e radial glow                                                                                                                                                                      |
+| `<CodeBadge value color delay>`                        | Chip monospace para valores de dados                                                                                                                                                                        |
+| `<DatabaseCapCard db delay>`                           | Card de banco de dados com ícone e classificação CAP                                                                                                                                                        |
+| `<SequenceBuilder scenes fps transition>`              | Monta `<Sequence>` automaticamente por duração em segundos; `transition="slide"` aplica o push horizontal entre TODAS as cenas (cena marca `transition: 'cut'` pra virada com drop — corte seco deliberado) |
+| `<ReelFrame top bottom bg contentWidth contentHeight>` | Enquadra uma composição 4:5 na área segura de Reels/Stories (9:16) — escala preservando proporção (fit, sem stretch) e centraliza; passe `contentWidth/Height` (= `meta.width/height`) para o fit correto   |
+| `<SceneSlide enter exitAt>`                            | Push horizontal entre cenas (entra da direita / sai pela esquerda) — casa com o whoosh (diretriz 7)                                                                                                         |
+| `<PayoffReveal oldValue newValue delay>`               | Beat de payoff `~~velho~~ → novo` (valor riscado → virada) num beat só (diretriz 3)                                                                                                                         |
+| `<CtaScene question cta>`                              | Cena final padrão: pergunta de dois lados + fade pro fundo pro loop do Reel (diretriz 5)                                                                                                                    |
+| `<StampMark mark at color>`                            | Carimbo ✓/✗ com snap-spring sobre o conteúdo (hook invertido, diretriz 1)                                                                                                                                   |
+| `<CodeBlock code highlight revealByLine>`              | Bloco de código mono com reveal por linha e highlight de token opcionais                                                                                                                                    |
+| `<SpeechCard text color delay tailSide>`               | Balão de fala ancorado ao lado de um ator (ex.: `<Unit>`) com cauda apontando pra ele — a linha do beat sai do personagem em vez de flutuar solta na tela                                                   |
+| `<Hud label value color>`                              | Chip de HUD: rótulo pequeno + valor grande com glow — o "contador que conta a história" (diretriz 6). Quem anima é o chamador (`useCountUp` + `toLocaleString`)                                             |
+| `<TerminalWindow lines title prompt>`                  | Janela de terminal com digitação caractere a caractere, output em bloco e cursor piscando — o dispositivo da identidade "terminal neon" (série CLI-IA)                                                      |
+| `<CodeWalkthrough code steps>`                         | Código com FOCO DIRIGIDO por passos: grupo de linhas acende (barra + tint) e o resto esmaece, com anotação por passo — o padrão Fireship                                                                    |
+| `<CallStack frames caption>`                           | Pilha de chamadas animada: push (spring) / pop (sobe e some), caso-base verde e valor de retorno no pop — recursão visível (série Entendendo Algoritmos)                                                    |
+| `<VersusSplit left right winner winnerAt>`             | O layout A × B do canal numa tag: dois painéis com título/cor, divisor, e o beat do VENCEDOR (acende + perdedor esmaece) — RLE×Huffman, pgvector×Milvus, input×output                                       |
+| `<Pipeline stages itemColor>`                          | Esteira horizontal de estágios com itens de luz fluindo (estilo ByteByteGo em 9:16) — movimento contínuo que segura o olho entre beats                                                                      |
+| `<Odometer to delay duration>`                         | Contador com dígitos que ROLAM (hodômetro): unidades rápidas, dezenas lentas, assenta no final — upgrade de todo payoff numérico; `groupSeparator` por locale                                               |
+| `<MemoryStrip mode cells swaps pointers>`              | "Prateleira da memória" (array × lista) + extensões de ALGORITMO: `swaps` em arco (a célula VIAJA — FLIP, endereços fixos) e `pointers` nomeados (lo/mid/hi) deslizando por keyframes                       |
+| `<TokenStream tokens mode>`                            | Tokens de LLM aparecendo: `sequential` (decode, um por vez — caro) ou `parallel` (prefill, todos juntos — barato); variant text/chip. Promovido do output-vs-input                                          |
+| `<ContextWindow capacity segments>`                    | A janela de contexto enchendo: segmentos cached (verde 0,1×) / new (âmbar) + beat de INVALIDAÇÃO (`invalidateFrom`/`invalidateAt` — o cache cai dali em diante)                                             |
+| `<TxTimeline lanes>`                                   | Transações paralelas no tempo: faixas T1/T2 com ops posicionadas (`t` 0–1), anomalia pulsando em vermelho + linha tracejada pra causa (`linkTo`) — isolamento/D19                                           |
+| `<DpGrid values highlights>`                           | Tabela de programação dinâmica preenchendo célula a célula (row-major) com beats de destaque (dependência âmbar → resposta verde) — Cap 9 mochila                                                           |
+| `<Gauge max to zones>`                                 | Medidor radial: zonas verde→âmbar→vermelho com draw-on (@remotion/paths), agulha varrendo de `from` a `to` e valor central pulsando na zona de perigo — a dor de hook analógica                             |
+| `<Marker kind at width>` (kit fx)                      | Anotação "de caneta" sobre qualquer alvo: `circle`/`underline`/`strike`/`arrow` com draw-on (`evolvePath`) e jitter de mão (`warpPath`) — o gesto humano na ênfase; usar 1–2 por vídeo                      |
 
 ### `<SceneSlide>` / `<PayoffReveal>` / `<CtaScene>` — props
 
 ```tsx
 // Transição: entra deslizando da direita, sai pela esquerda no frame exitAt
 <SceneSlide enter exitAt={172}>…</SceneSlide>
-// props: enter? (bool), exitAt? (frame), distance? (px, default 70)
+// props: enter? (bool), exitAt? (frame), distance? (px, default 70),
+//        axis? ('x'|'y', default 'x'), mode? ('push'|'dissolve'|'zoom', default 'push')
+// constantes exportadas: SLIDE_ENTER_FRAMES (10) / SLIDE_EXIT_FRAMES (8)
+// SequenceBuilder repassa via slideAxis/slideMode/slideDistance
+
+// Política de transição declarativa — o builder embrulha cada cena no
+// <SceneSlide> (entra da direita, sai pela esquerda); a virada marca 'cut'
+// e fica em corte seco pro drop musical (diretriz 7). Preferir isto a
+// embrulhar cena a cena à mão em apresentações novas.
+<SequenceBuilder transition="slide" scenes={[
+  { id: 'hook',     durationSec: 4, component: <Scene1 /> },
+  { id: 'problema', durationSec: 6, component: <Scene2 /> },
+  { id: 'virada',   durationSec: 6, component: <Scene3 />, transition: 'cut' },
+  { id: 'cta',      durationSec: 3, component: <Scene4 /> },
+]} />
+
+// HUD — rótulo + valor grande com glow; o número anima no chamador
+const steps = useCountUp(30, 90, 0, 30);
+<Hud label="passos" value={steps.toLocaleString(INTL_LOCALE[locale])}
+  color="#34d399" delay={12} />
+// props: label?, value, color?, labelColor?, size? (58), labelSize? (34),
+//        mono?, neon? (bool|0–1, default true), delay?, labelAfter?, style?
+
+// Terminal — timing AUTO-SEQUENCIAL (cada linha após a anterior); uma linha
+// pode fixar typeAt pra casar com um beat/SFX. Linhas `out` chegam prontas.
+<TerminalWindow title="~/projeto" lines={[
+  { text: 'claude "resuma este repo"' },              // digita char a char
+  { text: 'Lendo 42 arquivos…', out: true },          // output em bloco
+  { text: '✓ resposta em 3,2s', out: true, color: '#34d399' },
+]} />
+// props: lines, title?, prompt? ('$'), promptColor?, delay?, typeSpeed? (1.4
+//        chars/frame), lineGap? (8), width? (880), minBodyHeight?, fontSize?,
+//        neon? (0.35), cursor? (true), accent?, bg?, style?
+
+// Walkthrough — passos de foco (1-indexado, inclusivo); antes do 1º passo
+// tudo aceso. `highlight` colore tokens SEMPRE (como no CodeBlock).
+<CodeWalkthrough
+  code={`def busca(lista, alvo):\n  lo, hi = 0, len(lista) - 1`}
+  highlight={[{ token: 'mid', color: '#fbbf24' }]}
+  steps={[
+    { at: 45, lines: [2, 2], note: 'dois ponteiros' },
+    { at: 90, lines: [3, 4], note: 'corta a metade', color: '#a78bfa' },
+  ]}
+/>
+// props: code, steps, delay?, highlight?, dimOpacity? (0.28), accent?,
+//        lineNumbers? (true), fontSize? (22), bg?, style?
+
+// CallStack — a ordem do array É a ordem de push (frames[0] na base).
+<CallStack caption="call stack" frames={[
+  { label: 'fib(4)', pushAt: 10 },
+  { label: 'fib(3)', pushAt: 30 },
+  { label: 'fib(1)', pushAt: 70, base: true, popAt: 105, returns: '1' },
+]} />
+// props: frames ({label, pushAt, popAt?, base?, returns?, color?}), width?
+//        (460), frameHeight? (78), gap?, caption?, baseColor?, accent?,
+//        fontSize?, style?
 
 // Payoff concentrado — reusa <CodeBadge>; para contar, anime newValue com useCountUp
 <PayoffReveal
@@ -137,6 +208,8 @@ import { AnimatedGraph } from '../../lib';
 **`GraphEdgeDef`** — `from`, `to` (ids), `color?`, `strokeWidth?`, `dashed?`,
 `curve?` (px de curvatura; sinal controla o lado), `delay?`, `drawDuration?` (28),
 `packets?: boolean | { color?, count?, durationInFrames?, r?, delay? }`,
+`label?` (**peso/custo** no meio da aresta em chip — Dijkstra, latência, fluxo),
+`labelColor?`, `labelOffset?` (-20; sinal = lado), `labelFontSize?` (20),
 `breakAt?` (frame da quebra), `breakMark?` (true), `breakLabel?`, `breakColor?`.
 
 **`GraphChipDef`** — `text`, `color?` (success), `textColor?`, `delay?`,
@@ -454,6 +527,134 @@ import { SiNetflix, SiPostgresql } from 'react-icons/si';
 ```
 
 Preview: composição `NeonShowcase` (registrada no `Root.tsx`).
+
+## Kit cinematográfico 3D — `src/lib/three/`
+
+Herói com acabamento "render de produto" via **Three.js** (`@remotion/three` +
+`@react-three/fiber` + `drei` + `postprocessing`). Renderiza determinístico no
+Chrome headless (WebGL funciona — sem `--browser-executable`). **Opt-in como o
+kit neon** e mais pesado que o 2D → usar nos beats de **hook/payoff**, não no
+vídeo inteiro.
+
+**Princípio de layering:** o 3D é só o **herói** (a camada de fundo); títulos,
+HUDs e legendas continuam **2D Remotion POR CIMA** (`CaptionText`/`NeonText`,
+texto nítido, clareza didática). Por frame → sync de áudio/i18n preservado.
+
+```tsx
+<AbsoluteFill>
+  <CinematicStage env="neon" dolly={1.6}>
+    <CinematicCard
+      material="darkChrome"
+      face="320"
+      faceColor={HUES.cyan}
+      delay={6}
+    />
+  </CinematicStage>
+  <AbsoluteFill>
+    {/* overlay 2D nítido */}
+    <NeonText text="memória" />
+  </AbsoluteFill>
+</AbsoluteFill>
+```
+
+| Componente            | O que faz                                                                                                                             |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `<CinematicStage>`    | Envelope: canvas + tone mapping ACES + ambiente (reflexo) + sombra de contato + bloom/vinheta/DoF + câmera (dolly · órbita · target)  |
+| `<CinematicCard>`     | Herói: material `copper`/`gold`/`darkChrome`/`glass`, **valor na face** (o "dado"), entrada (spring) e SAÍDA (`exitAt`), rotação idle |
+| `<StudioEnvironment>` | Presets de iluminação `neon` (canal) · `studio` (neutro/premium) · `warm` (estádio)                                                   |
+
+**`<CinematicStage>` props:** `env` · `bloom` · `vignette` · `dof` (bokeh, 0 off) ·
+`dofTarget` (ponto de foco em mundo; default = `target`) · `shadow` · `shadowY` ·
+`shadowOpacity` · `cameraZ` · `cameraY` (câmera alta/baixa) · `target` (lookAt) ·
+`fov` · `dolly` (unidades extras de afastamento no frame 0) · `dollyFrames` ·
+`orbit` (arco em graus ao redor do target; negativo inverte) · `orbitFrames` ·
+`ambient` · `keyLight` (`{position, intensity, color}`) · `exposure` · `background`.
+
+> **Enquadramento em 9:16:** o campo HORIZONTAL é estreito (largura visível ≈
+> altura×9/16) — pra 2 heróis lado a lado, afaste a câmera (`cameraZ` 8–10) ou
+> aproxime os `position` do eixo X central.
+
+**`<CinematicCard>` props:** `material` · `size` · `radius` · `spin` (rotação idle) ·
+`spinAxis` (`'x'|'y'|'z'`) · `spinPeriod` (frames) · `tilt` (inclinação fixa em X) ·
+`delay` (entrada) · `exitAt`/`exitFrames` (saída — encolhe e some) · `position` ·
+`face` (valor exibido) · `faceColor` · `backdrop` (barras neon que o `glass`
+refrata; liga sozinho p/ material `glass`) · `backdropColors`.
+
+Previews: `CinematicShowcase` (layering herói+overlay) e **`Cinematic3DDemo`**
+(comparação lado a lado dos recursos de câmera: 1·dolly baseline · 2·órbita+target ·
+3·DoF em 2 planos · 4·entrada→saída), ambos no `Root.tsx`.
+
+## Kit de áudio — `src/lib/audio/`
+
+O padrão duas-faixas (diretrizes 8–10) e o mapa de SFX, componentizados — o
+sonoplasta continua dono do downbeat (medir por RMS!) e da mixagem fina; isto
+elimina as ~60 linhas de boilerplate de cada `AudioTrack`.
+
+```tsx
+<MusicBed
+  tension={staticFile('music/apr/tension.mp3')} tensionStartFrom={240}
+  drop={staticFile('music/apr/drop.mp3')} dropStartFrom={414} // downbeat RMS
+  dropAt={360}                       // frame da virada visual (corte seco)
+  riser={staticFile('sfx/riser.mp3')} // sobe nos 20 frames pré-drop
+/>
+// dip automático da tensão sob o riser (dipFrames=20 → dipTo=0.12);
+// sem `drop` = modo faixa-única calma (fade in/out). fadeOutAt default =
+// 12 frames antes do fim (loop invisível).
+
+<SfxTrack cues={[
+  { at: 50,  src: staticFile('sfx/whoosh.mp3'), volume: 0.4 },
+  { at: 120, src: staticFile('sfx/card-pop.mp3'), volume: 0.55 },
+]} />
+```
+
+`<SparkBurst at color radius>` (kit fx) — fagulhas neon radiais + anel de
+choque em ~16 frames no beat de conquista (lock, ✓, payoff); determinístico,
+posicione num wrapper `position:relative` sobre o herói.
+
+Demo com áudio: composição `ComponentesLote2Demo` (o `MusicBed`/`SfxTrack`
+tocam a própria demo — drop @360 na cena do Odometer).
+
+## Kit de movimento — `src/lib/motion/`
+
+Camada de **movimento "de vídeo-propaganda" em puro 2D** (sem 3D). Opt-in,
+compõe com qualquer cena. Determinístico por frame.
+
+```tsx
+<ParallaxScene zoom={0.16}>
+  <ParallaxLayer depth={0.3} blur={7}>
+    <SceneBackground variant="grid" />           {/* fundo: longe + DoF */}
+  </ParallaxLayer>
+  <ParallaxLayer depth={1}>
+    <Tilt2p5D delay={4}>
+      <MemoryStrip … />                           {/* herói: entra em 2.5D */}
+    </Tilt2p5D>
+    <LightSweep delay={34} duration={44} />       {/* glint varrendo */}
+  </ParallaxLayer>
+</ParallaxScene>
+```
+
+| Componente        | O que faz                                                                                                               |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `<ParallaxScene>` | A câmera compartilhada (push-in + deriva) via context: `zoom` · `driftX/Y` · `freqX/Y` (períodos da deriva)             |
+| `<ParallaxLayer>` | Camada por profundidade: `depth` (0 fundo parado … 1 frente cheia) · `blur` (DoF) · `opacity` · `phase` (dessincroniza) |
+| `<CameraRig>`     | Câmera virtual avulsa (push-in + deriva) p/ 1 camada — equivale a um `ParallaxLayer depth=1`; `freqX/Y`/`phase` opt-in  |
+| `<CameraShake>`   | Tremor de impacto: `at` (frame ou array) · `amplitude` · `decayFrames` · `rotate` · `seed` — pro beat do 503/✗/partição |
+| `<Tilt2p5D>`      | Entrada com rotação em perspectiva que assenta reto: `delay` · `fromDeg` · `axis`                                       |
+| `<LightSweep>`    | Faixa de brilho que varre a área: `delay` · `duration` · `angle` · `color` · `loop`                                     |
+
+Helpers: `cameraDrift(frame, opts)` — a deriva senoidal compartilhada (era
+duplicada em CameraRig/ParallaxLayer); `PARALLAX_DEPTHS` — profundidades
+canônicas `{ far: 0.25, mid: 0.6, near: 1 }` pra receita de 3 camadas sem
+engenharia por cena.
+
+> **Parallax = `<ParallaxScene>` + `<ParallaxLayer depth>`** (declarativo, uma
+> câmera / N camadas) em vez de aninhar `<CameraRig>` na mão. Preview: composição
+> `MotionDemo`; render de referência `out/motion-demo.mp4`.
+
+> **Receita de retrofit (o salto "slide → vídeo"):** herói/conteúdo central num
+> `<CameraRig zoom={0.10–0.14} rampFrames={duração da cena}>`, texto que precisa
+> ficar nítido FORA do rig (overlay 2D), `<CameraShake at>` só no beat de
+> impacto. Referência: `entendendo-selection-sort` (todas as cenas).
 
 ## Utils
 

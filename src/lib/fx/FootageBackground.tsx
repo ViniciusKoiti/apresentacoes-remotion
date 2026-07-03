@@ -19,7 +19,8 @@
  *   </FootageBackground>
  */
 import { AbsoluteFill, OffthreadVideo } from 'remotion';
-import { palette, HUES } from '../theme/palette';
+import { palette } from '../theme/palette';
+import { MediaOverlays } from './mediaOverlays';
 
 export interface FootageBackgroundProps {
   /** Caminho do vídeo — use staticFile('footage/<slug>/arquivo.mp4'). */
@@ -55,10 +56,9 @@ export const FootageBackground: React.FC<FootageBackgroundProps> = ({
   bg = palette.bg,
   children,
 }) => {
-  const gridColor = tint ?? HUES.cyan;
   return (
     <AbsoluteFill style={{ backgroundColor: bg, overflow: 'hidden' }}>
-      {/* 1) O footage (mudo — a trilha do canal é o AudioTrack) */}
+      {/* O footage (mudo — a trilha do canal é o AudioTrack) */}
       <OffthreadVideo
         src={src}
         muted
@@ -71,35 +71,15 @@ export const FootageBackground: React.FC<FootageBackgroundProps> = ({
         }}
       />
 
-      {/* 2) Scrim escuro — garante contraste pro primeiro plano */}
-      {scrim > 0 && (
-        <AbsoluteFill style={{ backgroundColor: `rgba(0,0,0,${scrim})` }} />
-      )}
-
-      {/* 3) Tint da paleta (opcional) */}
-      {tint && (
-        <AbsoluteFill
-          style={{
-            backgroundColor: tint,
-            opacity: tintIntensity,
-            mixBlendMode: 'color',
-          }}
-        />
-      )}
-
-      {/* 4) Grade neon sutil — amarra o footage à identidade do canal */}
-      {grid && (
-        <AbsoluteFill
-          style={{
-            backgroundImage: `linear-gradient(${gridColor}22 1px, transparent 1px), linear-gradient(90deg, ${gridColor}22 1px, transparent 1px)`,
-            backgroundSize: '48px 48px',
-            opacity: 0.5,
-          }}
-        />
-      )}
-
-      {/* 5) Primeiro plano — elevado pra não ser coberto pelos AbsoluteFill acima */}
-      <AbsoluteFill style={{ zIndex: 1 }}>{children}</AbsoluteFill>
+      {/* Tratamento neon comum (scrim + tint + grade) + primeiro plano elevado */}
+      <MediaOverlays
+        scrim={scrim}
+        tint={tint}
+        tintIntensity={tintIntensity}
+        grid={grid}
+      >
+        {children}
+      </MediaOverlays>
     </AbsoluteFill>
   );
 };

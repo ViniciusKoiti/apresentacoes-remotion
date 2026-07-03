@@ -14,6 +14,9 @@ import { Easing, interpolate, useCurrentFrame } from 'remotion';
  * @param duration  Duração da contagem em frames.
  * @param from      Valor inicial. Default: 0.
  * @param to        Valor final.
+ * @param easing    Curva custom. Default: ease-out cúbico (desacelera no fim —
+ *                  o olho lê o número final assentando). `Easing.linear` p/
+ *                  contadores que devem "correr" constantes até o corte.
  *
  * @example — contador de comparações O(N)
  * const n = useCountUp(40, 100, 0, 1_000_000);
@@ -24,13 +27,14 @@ export function useCountUp(
   duration: number,
   from: number,
   to: number,
+  easing: (t: number) => number = Easing.out(Easing.cubic),
 ): number {
   const frame = useCurrentFrame();
   return Math.round(
     interpolate(frame, [delay, delay + duration], [from, to], {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
-      easing: Easing.out(Easing.cubic),
+      easing,
     }),
   );
 }

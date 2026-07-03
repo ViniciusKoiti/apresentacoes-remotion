@@ -19,8 +19,9 @@ const DEFAULT_CONFIG: SpringConfig = {
  * Spring entrance — retorna um número `0→1` com física de mola.
  * Use para escalar, deslocar ou revelar elementos com animação orgânica.
  *
- * @param delay   Frame (relativo à cena atual) em que a mola começa. Default: 0.
- * @param config  Parâmetros da mola. Omita para usar o preset suave padrão.
+ * @param delay             Frame (relativo à cena atual) em que a mola começa. Default: 0.
+ * @param config            Parâmetros da mola. Omita para usar o preset suave padrão.
+ * @param durationInFrames  Frames até a mola assentar. Default: 40.
  *
  * @example
  * const scale = useSpringIn(10);
@@ -32,6 +33,7 @@ const DEFAULT_CONFIG: SpringConfig = {
 export function useSpringIn(
   delay = 0,
   config: Partial<SpringConfig> = {},
+  durationInFrames = 40,
 ): number {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -41,6 +43,6 @@ export function useSpringIn(
     fps,
     frame: f,
     config: { ...DEFAULT_CONFIG, ...config },
-    durationInFrames: 40,
+    durationInFrames,
   });
 }

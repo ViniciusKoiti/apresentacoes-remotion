@@ -22,6 +22,10 @@ export const FORMAT_TAGS = {
   serie: ['copa', 'cli-ia', 'banco-por-dentro'],
   // Peça irmã no padrão "duas peças, um conceito".
   par: ['video-irmao', 'carrossel-irmao'],
+  // Nível do funil que a peça alveja — informacional (não liga check de
+  // rubric), serve para rastrear o mix de produção do canal ao longo do
+  // tempo. Ver docs/fluxo-validacao-videos.md.
+  funil: ['topo', 'meio', 'fundo'],
 } as const;
 
 export type TagDimension = keyof typeof FORMAT_TAGS;

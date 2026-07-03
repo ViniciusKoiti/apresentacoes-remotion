@@ -41,6 +41,10 @@ export const GraphEdge: React.FC<GraphEdgeProps> = ({
   drawDuration = 28,
   packets = false,
   glow = false,
+  label,
+  labelColor,
+  labelOffset = -20,
+  labelFontSize = 20,
   breakAt,
   breakMark = true,
   breakLabel,
@@ -158,6 +162,50 @@ export const GraphEdge: React.FC<GraphEdgeProps> = ({
             />
           );
         })}
+
+      {label !== undefined &&
+        (() => {
+          // Chip do peso: entra junto com o fim do draw-on, some na quebra.
+          const lc = labelColor ?? color ?? c.textSecondary;
+          const labelIn = interpolate(
+            frame,
+            [delay + drawDuration - 8, delay + drawDuration + 8],
+            [0, 1],
+            { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' },
+          );
+          const opacity = labelIn * (1 - breakProgress);
+          if (opacity <= 0) return null;
+          const lx = apex.x - uy * labelOffset;
+          const ly = apex.y + ux * labelOffset;
+          const w = label.length * labelFontSize * 0.64 + 18;
+          const h = labelFontSize + 14;
+          return (
+            <g opacity={opacity}>
+              <rect
+                x={lx - w / 2}
+                y={ly - h / 2}
+                width={w}
+                height={h}
+                rx={h / 2}
+                fill="#111318"
+                stroke={lc}
+                strokeWidth={1.5}
+                opacity={0.92}
+              />
+              <text
+                x={lx}
+                y={ly + labelFontSize * 0.36}
+                textAnchor="middle"
+                fontSize={labelFontSize}
+                fontWeight={700}
+                fill={lc}
+                fontFamily={GRAPH_FONT}
+              >
+                {label}
+              </text>
+            </g>
+          );
+        })()}
 
       {breakAt !== undefined && breakMark && breakProgress > 0.05 && (
         <g opacity={markOpacity}>

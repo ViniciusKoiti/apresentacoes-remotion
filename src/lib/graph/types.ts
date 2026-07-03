@@ -97,6 +97,17 @@ export interface GraphEdgeDef {
   packets?: boolean | GraphPacketsDef;
   /** Glow neon na linha (look terminal). `true` = intensidade 1; número = custom. */
   glow?: boolean | number;
+  /**
+   * Rótulo no meio da aresta — o PESO/custo (Dijkstra, fluxo, latência).
+   * Aparece num chip pequeno junto com o draw-on da linha.
+   */
+  label?: string;
+  /** Cor do rótulo/chip. Default: a cor da aresta (ou textSecondary). */
+  labelColor?: string;
+  /** Deslocamento perpendicular do rótulo em px (sinal = lado). Default: -20. */
+  labelOffset?: number;
+  /** Tamanho da fonte do rótulo. Default: 20 (mono). */
+  labelFontSize?: number;
   /** Frame em que a aresta quebra: fade out + marca de ruptura. */
   breakAt?: number;
   /** Desenha as barras de ruptura ("//") no meio. Default: true. */

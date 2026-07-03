@@ -19,6 +19,8 @@ interface AnimateInResult {
  * @param delay     Frame (relativo à cena atual) em que a animação começa. Default: 0.
  * @param duration  Quantos frames até completar. Default: 18 (≈ 0.6s a 30fps).
  * @param distance  Deslocamento inicial em px (positivo = sobe de baixo). Default: 24.
+ * @param easing    Curva custom. Default: ease-out cúbico (NÃO troque sem motivo —
+ *                  é o default seguro do guia de animação).
  *
  * @example
  * const { style } = useAnimateIn(10);
@@ -32,13 +34,10 @@ export function useAnimateIn(
   delay = 0,
   duration = 18,
   distance = 24,
+  easing: (t: number) => number = Easing.out(Easing.cubic),
 ): AnimateInResult {
   const frame = useCurrentFrame();
   const f = Math.max(0, frame - delay);
-
-  // Ease-out (desacelera ao chegar): curva de entrada do Material Design — lê
-  // mais natural que linear. Ver docs/deep-research/melhorias-layout-videos.md (P4).
-  const easing = Easing.out(Easing.cubic);
 
   const opacity = interpolate(f, [0, duration], [0, 1], {
     extrapolateRight: 'clamp',

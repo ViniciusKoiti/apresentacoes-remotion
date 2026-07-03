@@ -4,8 +4,8 @@
   "description": "Apresentações com Remotion + React + TypeScript",
   "private": true,
   "scripts": {
-    "studio": "remotion studio src/index.ts --browser-executable=/usr/bin/chromium-browser",
-    "render": "remotion render src/index.ts --browser-executable=/usr/bin/chromium-browser",
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts",
     "render:i18n": "bash scripts/render-i18n.sh",
     "render:carousel": "bash scripts/render-carousel.sh",
     "publish": "node scripts/publish-postiz.mjs",
@@ -24,14 +24,22 @@
     "upgrade": "remotion upgrade"
   },
   "dependencies": {
+    "@react-three/drei": "^9.122.0",
+    "@react-three/fiber": "^8.18.0",
+    "@react-three/postprocessing": "^2.19.1",
     "@remotion/cli": "^4.0.0",
     "@remotion/layout-utils": "^4.0.473",
     "@remotion/media-utils": "^4.0.0",
+    "@remotion/paths": "^4.0.473",
     "@remotion/renderer": "^4.0.0",
+    "@remotion/three": "^4.0.484",
+    "@types/three": "^0.170.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-icons": "^5.6.0",
-    "remotion": "^4.0.0"
+    "remotion": "^4.0.0",
+    "three": "^0.170.0",
+    "zod": "^4.3.6"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
